@@ -2,6 +2,8 @@
 
 ## Sync log
 
+| 2026-11-28 | format | grok-to-repo | 463d1fe | Implement SC mode transformer to preserve existing capitals and small-cap only lowercase letters (v1.3); ChatGPT must re-upload format |
+
 | 2026-11-28 | zed | repo-to-hosts | 35ccd5a | Register new /ZED v2.0 checkpointed autonomous reconciliation skill (aliases Z, z, ZZZ, 😴 etc.); Grok installed from committed copy (no prior local); ChatGPT must re-upload zed |
 
 
