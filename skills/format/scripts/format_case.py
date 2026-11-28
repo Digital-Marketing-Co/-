@@ -5,8 +5,8 @@ Modes (aliases are case-insensitive):
   PC  Proper Case / ProperCase     first letter of each word upper, rest lower
   UC  UPPERCASE / AC / All Caps    every letter upper
   LC  lowercase                    every letter lower
-  SC  smallcaps / SmallCaps        first letter of each word full capital,
-                                   remaining letters of that word Unicode small caps
+  SC  smallcaps / SmallCaps        existing capital letters remain;
+                                   lowercase letters become Unicode small caps
 
 By default, separator characters (- _ • | ~ \\ / · – — etc.) are replaced with a single space.
 Pass any of the keep flags to preserve them unchanged.
@@ -165,6 +165,20 @@ def transform_word(word: str, mode: str) -> str:
     if mode == "lc":
         return word.lower()
 
+    if mode == "sc":
+        # Preserve existing capitals; convert only lowercase letters to small caps.
+        out: list[str] = []
+        for ch in word:
+            if not is_letter(ch):
+                out.append(ch)
+                continue
+            if ch.isupper():
+                out.append(ch)
+            else:
+                out.append(to_small_cap(ch))
+        return "".join(out)
+
+    # Proper Case: first letter of the word upper, rest lower.
     out: list[str] = []
     seen_letter = False
     for ch in word:
@@ -175,10 +189,7 @@ def transform_word(word: str, mode: str) -> str:
             out.append(ch.upper())
             seen_letter = True
             continue
-        if mode == "pc":
-            out.append(ch.lower())
-        else:  # sc
-            out.append(to_small_cap(ch))
+        out.append(ch.lower())
     return "".join(out)
 
 
@@ -225,12 +236,13 @@ def self_test() -> int:
         ("ProperCase", "a b", False, "A B"),
         ("ALL CAPS", "mix", False, "MIX"),
         ("small caps", "Qa", False, "Qᴀ"),
-        ("sc", "2026-spatial-semiotics", False, "2026 Sᴘᴀᴛɪᴀʟ Sᴇᴍɪᴏᴛɪᴄꜱ"),
+        ("sc", "2026-spatial-semiotics", False, "2026 ꜱᴘᴀᴛɪᴀʟ ꜱᴇᴍɪᴏᴛɪᴄꜱ"),
+        ("sc", "HoloPhone", False, "HᴏʟᴏPʜᴏɴᴇ"),
         ("pc", "file_name-test|one", False, "File Name Test One"),
         # keep behavior
         ("pc", "e-mail subject", True, "E-mail Subject"),
         ("pc", "don't stop", True, "Don't Stop"),
-        ("sc", "hello, world!", True, "Hᴇʟʟᴏ, Wᴏʀʟᴅ!"),
+        ("sc", "hello, world!", True, "ʜᴇʟʟᴏ, ᴡᴏʀʟᴅ!"),
     ]
     failed = 0
     for raw_mode, src, keep, expected in cases:
