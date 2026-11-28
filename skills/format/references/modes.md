@@ -9,4 +9,4 @@ By default the transformer replaces separator characters (`-`, `_`, `•`, `|`, 
 | `PC` | `PC`, `Proper`, `Proper Case`, `ProperCase`, `Proper-Case` | First letter of each word uppercase. Remaining letters in that word lowercase. Whitespace and (when kept) punctuation stay put. |
 | `UC` | `UC`, `UPPERCASE`, `Upper Case`, `AC`, `All Caps`, `AllCaps`, `Caps` | Every letter uppercase. |
 | `LC` | `LC`, `lowercase`, `Lower Case`, `Lower` | Every letter lowercase. |
-| `SC` | `SC`, `smallcaps`, `Small Caps`, `SmallCaps`, `small-caps` | First letter of each word a full capital. Remaining letters of that word Unicode small capitals. |
+| `SC` | `SC`, `smallcaps`, `Small Caps`, `SmallCaps`, `small-caps` | Existing capital letters remain. Lowercase letters become Unicode small capitals. |

@@ -3,7 +3,7 @@ name: format
 description: Reformat quoted text after the /format flag into Proper Case, UPPERCASE, lowercase, or Small Caps using case-insensitive acronyms PC, UC, AC, LC, and SC. By default replaces separator characters (- _ • | ~ \\ / etc.) with spaces unless a keep flag is present. Use when the user types /format, asks for Proper Case email subjects, All Caps, lowercase, or small-caps restyling of a quoted string.
 metadata:
   type: workflow
-  version: "1.2"
+  version: "1.3"
   flag: /format
   updatable: true
 ---
@@ -62,7 +62,7 @@ Locked behavior
 - `PC` — first letter of each whitespace-separated token uppercase; later letters lowercase
 - `UC` / `AC` — every letter uppercase
 - `LC` — every letter lowercase
-- `SC` — first letter of each token a full capital; later letters Unicode small capitals (`Hᴇʟʟᴏ`)
+- `SC` — existing capital letters remain; lowercase letters become Unicode small capitals (`HᴏʟᴏPʜᴏɴᴇ`)
 
 **Default:** separator characters (`-`, `_`, `•`, `|`, `~`, `\`, `/`, `·`, dashes, and common punctuation) are replaced with a single space before casing. Letters, digits, existing whitespace, and emoji are preserved.
 
