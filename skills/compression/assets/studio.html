@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>CMPRSS · Web Development Corporation</title>
+<style>
+:root{font-family:system-ui,sans-serif;color:#eefaff;background:#050c20;--cyan:#69edff;--line:#316584;--muted:#b1c9de}
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;background:radial-gradient(ellipse at 84% 15%,#103f6d 0,transparent 42%),radial-gradient(ellipse at 9% 80%,#113050,transparent 50%),#050c20}
+main{width:min(960px,100% - 32px);margin:auto;padding:clamp(24px,6vw,70px) 0}
+.hero{display:grid;grid-template-columns:1fr 150px;gap:14px;align-items:center;padding:0 0 26px}
+.brand{color:var(--cyan);font-size:.82rem;letter-spacing:.11em;font-weight:700}
+h1{margin:.12em 0 0;font-size:clamp(2.5rem,8vw,5.5rem);line-height:1;letter-spacing:-.065em}
+p{color:var(--muted);line-height:1.5}
+.orb{width:clamp(75px,15vw,150px);aspect-ratio:1;justify-self:end;border-radius:50%;position:relative;background:radial-gradient(circle at 34% 30%,#e3ffff,#45e9ff 8%,#0d88ce 24%,#081d4c 65%,#54e8ff 93%);box-shadow:inset 0 0 18px #a9fbff,0 0 42px #39c8ff55}
+.orb::before,.orb::after{content:"";position:absolute;inset:31% -17%;border-radius:50%;border:1px solid #a3f5ff;transform:rotate(-28deg);box-shadow:0 0 10px #4be9ff}
+.orb::after{inset:25% -8%;transform:rotate(35deg);opacity:.55}
+.panel{padding:clamp(17px,4vw,36px);border:1px solid var(--line);border-radius:26px;background:linear-gradient(145deg,#163651de,#09162bea 70%);box-shadow:inset 0 1px #86daff4a,0 20px 50px #0006}
+.upload{display:block;border:1px dashed #63b6d5;border-radius:15px;padding:17px;background:#0615299c}
+.upload span{display:block;font-weight:750;margin-bottom:8px}
+input,button,a{font:inherit}
+input[type=file]{width:100%;min-height:44px;color:var(--muted)}
+input::file-selector-button,button,.download{min-height:44px;border:1px solid #5cc7ed;border-radius:10px;padding:9px 15px;background:#112c47;color:#eefaff;font-weight:700;cursor:pointer}
+fieldset{padding:0;border:0;margin:22px 0}
+legend{font-weight:750;margin-bottom:10px}
+.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.option{display:grid;grid-template-columns:auto 1fr;align-content:start;gap:5px;padding:12px;border:1px solid var(--line);border-radius:12px;background:#06152999;cursor:pointer}
+.option:has(:checked){border-color:var(--cyan);background:#114367;box-shadow:0 0 16px #48d9ff25}
+.option small{grid-column:2;color:var(--muted);line-height:1.35}
+input[type=radio]{accent-color:#62e5ff}
+button,.download{background:linear-gradient(130deg,#a4f9ff,#45c8ff);color:#03162a;text-decoration:none}
+button:disabled{opacity:.65;cursor:wait}
+:focus-visible{outline:3px solid white;outline-offset:3px}
+#status{margin:14px 0 0}
+#status:empty{display:none}
+#result{margin-top:16px}
+#result p{margin-top:0}
+[hidden]{display:none}
+@media(max-width:600px){.hero{grid-template-columns:1fr 82px}.modes{grid-template-columns:1fr}.option{min-height:58px}}
+</style>
+<main>
+<header class="hero">
+<div><span class="brand">WEB DEVELOPMENT CORPORATION</span><h1>CMPRSS</h1><p>Compress files with control over size and quality.</p></div>
+<div class="orb" aria-hidden="true"></div>
+</header>
+<form class="panel" id="compress">
+<label class="upload"><span>Choose a file</span><input id="file" type="file" required></label>
+<fieldset>
+<legend>Compression mode</legend>
+<div class="modes">
+<label class="option"><input type="radio" name="mode" value="quality" checked><strong>Highest quality</strong><small>Keep video resolution, frames and audio. Check visual similarity.</small></label>
+<label class="option"><input type="radio" name="mode" value="exact"><strong>Bit-exact</strong><small>Restore the original bytes from the compressed file.</small></label>
+<label class="option"><input type="radio" name="mode" value="compact"><strong>Smallest video</strong><small>Reduce video resolution, frame rate and audio bitrate.</small></label>
+</div>
+</fieldset>
+<button>Compress file</button>
+<p id="status" role="status"></p>
+<section id="result" aria-label="Compression result" hidden>
+<p id="summary"></p>
+<a class="download" id="download">Download compressed file</a>
+</section>
+</form>
+</main>
+<script>
+const form = document.querySelector('#compress');
+const fileInput = document.querySelector('#file');
+const button = form.querySelector('button');
+const status = document.querySelector('#status');
+const result = document.querySelector('#result');
+const summary = document.querySelector('#summary');
+const download = document.querySelector('#download');
+let downloadUrl;
+const bytes = new Intl.NumberFormat(undefined, {style:'unit', unit:'megabyte',maximumFractionDigits:2});
+const size = count => count >= 100000 ? bytes.format(count / 1000000) : count.toLocaleString() + ' bytes';
+
+form.addEventListener('submit', async event => {
+  event.preventDefault();
+  const file = fileInput.files[0];
+  const mode = new FormData(form).get('mode');
+  const query = new URLSearchParams({name:file.name, mode});
+  if (downloadUrl) URL.revokeObjectURL(downloadUrl);
+  result.hidden = true;
+  button.disabled = true;
+  status.textContent = 'Compressing and verifying. Large videos may take several minutes.';
+  try {
+    const response = await fetch('/compress?' + query, {
+      method:'POST', headers:{'Content-Type':'application/octet-stream'}, body:file
+    });
+    if (!response.ok) throw Error('The file could not be processed.');
+    const report = JSON.parse(response.headers.get('X-Compression-Report'));
+    downloadUrl = URL.createObjectURL(await response.blob());
+    download.href = downloadUrl;
+    download.download = decodeURIComponent(response.headers.get('Content-Disposition').split("''")[1]);
+    download.textContent = report.retained_original ? 'Download original copy' : 'Download compressed file';
+    summary.textContent = size(report.original_bytes) + ' → ' + size(report.bytes) +
+      (report.selected?.ssim ? ' · SSIM ' + report.selected.ssim.toFixed(4) : '');
+    status.textContent = report.retained_original ? 'The original was the smallest verified option.' : 'Compression verified.';
+    result.hidden = false;
+  } catch (error) {
+    status.textContent = error.message;
+  } finally {
+    button.disabled = false;
+  }
+});
+</script>
+</html>

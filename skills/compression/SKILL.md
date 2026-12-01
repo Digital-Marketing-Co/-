@@ -1,6 +1,6 @@
 ---
 name: compression
-description: Compress and validate any file type. Trigger on /compression, /compress, /cmprss, /cmprs, /comp, /cmp, or /cm in any letter case, or requests to shrink files or directories. Defaults to lossless; supports smallest usable media copies when requested.
+description: Compress and validate any file type. Trigger on /compression, /compress, /cmprss, /cmprs, /comp, /cmp, or /cm in any letter case, or requests to shrink files or directories. Defaults to highest quality; provides an interactive holographic studio, bit-exact mode, and compact media mode.
 metadata:
   type: workflow
   version: "3.0"
@@ -29,11 +29,17 @@ Canonical command: /compression. CMPRSS is the codename. Match the complete lead
 
 No path — ask, or use the newest user-supplied files under `/workspace/artifacts/` after confirming they are the intended input.
 
+## Interactive studio and default
+
+Launch the navy-and-cyan browser interface with `python3 /root/.grok/server-skills/compression/scripts/studio.py` and open http://127.0.0.1:8765 on the host machine. It uses the same engine as `python3 /root/.grok/server-skills/compression/scripts/quality.py INPUT --out OUTPUT_FOLDER`. Python 3.11+ and FFmpeg with libx265 are needed for video. For an invocation with explicit files and no requested interaction, apply the same default directly and report the measured result.
+
+Highest quality is the default. For compatible single-video MP4 and MOV inputs, compare HEVC candidates without rescaling, dropping frames, or re-encoding audio. Verify source geometry, frame count, color, timing, copy-identical audio payload, full decode, and overall SSIM of at least 0.985 before selecting the smallest valid candidate. A higher SSIM reflects stronger measured similarity. Transcoding is lossy. For unsupported media and arbitrary files use lossless compression or retain the original. Explicit bit-exact and compact modes override the default. Use the existing packaging workflow when an archive container or directory was requested.
+
 ## Governing rule
 
 Minimize bytes subject to preservation. When maximum compression conflicts with preservation, preservation wins. When uncertain, keep the original. Originals are never modified in place.
 
-Use lossless compression unless the request authorizes loss, such as asking for the smallest usable media copy or selecting smallest-usable. Explicit bit-exact, archival, preservation, and compatibility requirements still apply. Never downsample, requantize, minify source, strip signatures, or generationally re-encode JPEG/MP3/MP4/AAC under the default policy.
+Use the highest-quality default for eligible media. Use lossless compression for exact data and when the user requests exact preservation. Select compact or smallest-usable only when the user asks for it. Explicit bit-exact, archival, preservation, and compatibility requirements still apply. Never downsample, requantize, minify source, strip signatures, or generationally re-encode JPEG/MP3/MP4/AAC in lossless or bit-exact mode.
 
 ## Smallest usable
 
