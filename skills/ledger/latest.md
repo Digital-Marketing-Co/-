@@ -2,6 +2,8 @@
 
 ## Sync log
 
+| 2026-12-01 | weekday-gather | checked | bccc45a | Compared 50 installed Grok custom skills against main. All 50 SKILL.md and supporting text files matched exactly (blob SHA). No new skill folders. No verified newer local skill text to push. ChatGPT and Grok should use the repository copy for all shared skills. |
+
 | 2026-11-30 | weekday-gather | checked | e52ff94 | Compared 50 installed Grok custom skills against main. All 50 SKILL.md and supporting text files matched exactly (blob SHA). No new skill folders. No verified newer local skill text to push. ChatGPT and Grok should use the repository copy for all shared skills. |
 
 | 2026-11-28 | format | grok-to-repo | 463d1fe | Implement SC mode transformer to preserve existing capitals and small-cap only lowercase letters (v1.3); ChatGPT must re-upload format |
