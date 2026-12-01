@@ -8,16 +8,16 @@ metadata:
   owner: Web Development Corporation
 ---
 
-# /compress v3.0
+# Compression (CMPRSS)
 
-Universal lossless optimization engine. Run real work when files exist. Do not stop at command advice.
+Universal file compression and verification. Run real work when files exist. Do not stop at command advice.
 
 `<skill>` resolves with `interop/scripts/resolve_root.py compression` (live host: `/root/.grok/server-skills/compression`)
 
 ## Invocation
 
 ```
-/compress [container] [profile] [options] [paths…]
+/compression [container] [profile] [options] [paths…]
 ```
 
 Containers — zip, tar, tarball, tar.gz, tar.bz2, tar.xz, tar.zst, 7z, directory.
