@@ -1,1 +1,1 @@
-$(cat /tmp/ledger_new.md)
+PLACEHOLDER
