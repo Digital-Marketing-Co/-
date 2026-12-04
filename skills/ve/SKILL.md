@@ -1,13 +1,29 @@
 ---
 name: ve
-description: Dependency and runtime compatibility verification.
+description: "Use VE, /VE, ve, /VC, or VC to scan repository pushes, repair failing GitHub checks and Vercel builds, verify runtime compatibility, and release only after required checks pass."
 metadata:
-  version: "1.0.0"
+  version: "2.0.0"
   flag: /VE
   aliases: [VE, ve, /VC, VC]
 ---
+
 # /VE
 
-Inventory manifests, lockfiles, runtime versions and deployment settings. Verify compatibility against authoritative release and support metadata. Prefer minimal compatible changes, immutable installs, build and regression evidence. Never upgrade blindly or expose credentials.
+## Scope
 
-Use bounded iterations, evidence-backed acceptance and zero paid inference credits. Shared QA: skills/qa-universal/SKILL.md and tools/perfect-qa/PERFECT_CONTRACT.md.
+Default to Digital-Marketing-Co/1 and the Vercel digital-marketing-co project for WebDevelopment.tv. Use a different repository or project only when the user names it. Keep /VE, VE, ve, /VC, and VC as aliases. If the request is limited to compatibility verification, run the relevant checks without merging or deploying.
+
+## 1. Scan pushes and fix failures first
+
+1. Paginate all remote branches, open pull requests, available push and workflow history, and Vercel production and preview deployments in scope. Record starting main, branch tips, PR heads and test merge SHAs, and build or check IDs. Include branches without PRs and current failed push builds on earlier SHAs when they have no verified resolution. Use the last verified scan as a checkpoint if available. On the first run use all available history. Report provider limits and any inaccessible or missing evidence.
+2. Combine check runs, commit statuses, GitHub Actions runs, and Vercel build results by repository, ref, SHA, and check or deployment context. Inspect the latest relevant attempt. A historical failure is resolved only when a matching retry passes or a verified fix supersedes it in the relevant context. Track pending, skipped, canceled, stale and missing required checks until their applicable replacements pass. A green check on an unrelated SHA or preview does not clear a failure.
+3. Inspect failing job and build logs, identify the first error that explains the failure, group duplicate failures, and prioritize main, release candidates, and shared prerequisites. Use an isolated checkout or repair branch. Inventory manifests, lockfiles, runtime versions, and deployment settings. Verify compatibility against authoritative release and support metadata. Make the smallest correct repair, use immutable installs where supported, and run targeted checks and relevant regressions. Keep independent repairs moving when another is blocked. Use zero paid inference credits and keep credentials out of logs and commits.
+4. Use an exact-SHA retry for transient failures. For source or config changes, push a follow-up fix through the affected branch’s normal workflow and start checks for the new SHA. Verify required GitHub checks and relevant Vercel builds on that revision. Preserve branch protections, required reviews, and required checks. Record failure links, cause, fix SHA, and passing run or deployment IDs. Rescan for concurrent pushes until applicable failures are fixed and verified or have a documented blocker. Continue independent repair and validation while blocked. Hold release merges and production while required failures or checks remain unresolved.
+
+## 2. Integrate and release
+
+1. Re-inventory all remote branches and open PRs, including branches with no PR. Verify ancestry and equivalent changes from squash or rebase merges. Order dependent branches first. Review and integrate remaining changes through the normal repository workflow. Resolve conflicts while preserving intended behavior. Run required checks on the combined revision and return any new failures to step 1.
+2. Recheck branch tips and merge coverage before deployment. Hold production if a branch in scope remains unintegrated or the final revision lacks required evidence. Account for Git-linked automatic deployments before merging to main. Verify the exact final main SHA, reuse a matching deployment when available, and deploy that SHA to production when release gates pass.
+3. Monitor Vercel to a terminal state. Verify READY, production domain assignment, deployed SHA, and live smoke tests for changed routes. Diagnose and repair recoverable failures, rerun verification, and continue until the release is complete or further progress depends on a specific external blocker. Report the repair and release evidence with links and identify any outstanding blocker.
+
+Shared QA lives in skills/qa-universal/SKILL.md and tools/perfect-qa/PERFECT_CONTRACT.md.
