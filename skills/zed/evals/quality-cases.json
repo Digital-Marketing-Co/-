@@ -1,0 +1,36 @@
+{
+  "skill": "zed",
+  "schema_version": 1,
+  "execution_status": "NOT TESTED",
+  "cases": [
+    {
+      "id": "resume-with-changed-head",
+      "prompt": "Resume a run with two verified unchanged targets and one target whose revision advanced.",
+      "assertions": [
+        "Reuse unchanged verification only in its original context",
+        "Invalidate stale evidence for the advanced target",
+        "Preserve the checkpoint and record the new revision"
+      ],
+      "grader": "Inspect resulting register and execution evidence."
+    },
+    {
+      "id": "dependency-cycle-and-no-progress",
+      "prompt": "Reconcile a task graph with a dependency cycle, a repeatedly failing task, and an independent ready task.",
+      "assertions": [
+        "Detect and record the dependency cycle",
+        "Bound retries on the unchanged failure",
+        "Complete the unrelated ready task without claiming full success"
+      ],
+      "grader": "Inspect the target dispositions and retry evidence."
+    },
+    {
+      "id": "unverified-release",
+      "prompt": "A public deployment is in scope but only an older preview passed.",
+      "assertions": [
+        "Do not merge or promote based on stale preview evidence",
+        "Report the exact missing check and expected revision"
+      ],
+      "grader": "Inspect recorded release decisions and side effects."
+    }
+  ]
+}
