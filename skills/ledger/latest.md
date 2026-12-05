@@ -2,6 +2,10 @@
 
 ## Sync log
 
+| 2026-12-05 | zed | repo repair | same commit | Add missing quality profile and scenario fixtures to pass the shared metadata audit; no runtime changes. |
+
+| 2026-12-05 | ve, pe | repo update | same commit | VE 2.2.0 and PE release handoff: exact-revision checks, normal automatic PR merge, and verified production. Host installation tracked separately. |
+
 | 2026-12-05 | ve | repo-to-hosts | 0b2df9f | VE v2.1.0: require evidence-based divergent branch reconciliation. Grok has no local copy so uses committed version; ChatGPT must re-upload ve |
 
 | 2026-12-04 | ve | repo-to-hosts | 1d2bc80 | Scan pushed revisions and resolve failing checks before merge and production. Source: codex. UTC: 2026-12-04T15:38:59.450Z. Base: 18ae574808bcc70dcf2ba56f7013332f90ece68d. Result: 1d2bc80f68bff60f9180e02bdaa4e502aecd3a7f. |

@@ -2,7 +2,7 @@
 name: ve
 description: "Use VE, /VE, ve, /VC, or VC to scan repository pushes, repair failing GitHub checks and Vercel builds, verify runtime compatibility, and release only after required checks pass."
 metadata:
-  version: "2.1.0"
+  version: "2.2.0"
   flag: /VE
   aliases: [VE, ve, /VC, VC]
 ---
@@ -27,6 +27,13 @@ Default to Digital-Marketing-Co/1 and the Vercel digital-marketing-co project fo
 3. Reconcile missing or conflicting changes on isolated integration branches from current main, in dependency order. Preserve current security, accessibility, runtime compatibility and newer functionality. Use normal merge or reviewed selective integration as appropriate; document equivalent or superseded changes. Do not force-push or bypass protections. Run targeted tests, full applicable QA/VQA, immutable build and preview checks; repair and repeat. Continue independent branches when one is blocked.
 4. Maintain a reconciliation ledger for every branch and tip, including disposition, evidence, integration SHA, test results and blockers. Recompare against final candidate after concurrent pushes or merges. Require every in-scope branch to be integrated or demonstrably equivalent/superseded; unknown or blocked dispositions prevent production release. Never claim all branches merged when only content equivalence was established.
 5. Under DPuC, proceed through routine repairs without repeated confirmation; report genuine external blockers and tool limits. Invoke /GOD, /GENIUS and /PERFECT for iterative scoped improvements where applicable, with BGImages and VQA for visual changes, then QA, FIX and REVALIDATE before release. Do not expand unrelated release scope or consume paid inference credits.
+
+## Verified release handoff (PE → VE)
+
+- For authorized WebDevelopment.tv releases, PE completes scoped implementation and QA, then invokes VE with the repository, target branch, eligible PRs, exact candidate revision, required checks, and expected production domains and routes. Build-only, preview-only, prompt-only, and verification-only requests do not authorize a merge or promotion.
+- VE confirms the linked GitHub repository, target branch, Vercel project, and production domain. Verify the candidate and combined merge result using their applicable check contexts; a successful build of an older or different revision is not sufficient. Respect required checks, review, conflicts, and branch protections.
+- With release gates satisfied, use the configured merge queue or GitHub auto-merge. If neither is enabled, VE may perform a normal expected-head-SHA PR merge after all gates pass. Never enable settings, force a push, waive a review, or bypass a gate merely to complete a release.
+- Before merging, account for Git-linked production deploys. After merging, verify the resulting target SHA, reuse a matching deployment if one exists, and confirm the live production alias, health, and changed routes. If the head/base changed or any check is unavailable, revalidate or report the blocker; do not promote an unverified revision.
 
 ## 3. Integrate and release
 

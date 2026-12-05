@@ -19,6 +19,9 @@ description: Prompt-engineer and specify or implement futuristic, accessible, pr
 9. Iterate technical, accessibility, security, visual, responsive, content, and performance QA. Fix reproducible failures, retest, and stop after two consecutive full passes show no material improvement or when blocked by tool access. Never claim an unrun test, commit, push, or deployment succeeded.
 10. If asked to commit or deploy, inspect the repository state, make minimal scoped changes, verify build/test results where possible, and report actual commit/deployment identifiers. Never expose or hardcode credentials.
 
+## Release handoff to VE
+For a release-authorized website or app change, PE passes its exact candidate SHA, scoped branch or PR, target repository and Vercel project, required QA evidence, and production smoke-test routes to [VE](../ve/SKILL.md). PE does not independently merge, promote, alter protections, or substitute a passing build for the required review or final-revision checks. Build-only, preview-only, verification-only, and specification-only runs stop at the requested deliverable.
+
 ## Output
 Deliver the requested real artifact (image, code, specification, or verified URL) plus concise implementation/QA status and unresolved limitations. Keep generated images distinct from executable software. For extensive documents, respect the requested /4629, /banner, /images, /textbook, and /expound workflows when available.
 
