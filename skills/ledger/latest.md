@@ -2,6 +2,8 @@
 
 ## Sync log
 
+| 2026-12-05 | ve | repo update | same commit | VE 2.3.0: automatically resume authorized releases with bounded retry, exact-revision checkpoints and unchanged approval gates. |
+
 | 2026-12-05 | zed | repo repair | same commit | Add missing quality profile and scenario fixtures to pass the shared metadata audit; no runtime changes. |
 
 | 2026-12-05 | ve, pe | repo update | same commit | VE 2.2.0 and PE release handoff: exact-revision checks, normal automatic PR merge, and verified production. Host installation tracked separately. |

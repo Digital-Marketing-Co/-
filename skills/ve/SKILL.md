@@ -2,7 +2,7 @@
 name: ve
 description: "Use VE, /VE, ve, /VC, or VC to scan repository pushes, repair failing GitHub checks and Vercel builds, verify runtime compatibility, and release only after required checks pass."
 metadata:
-  version: "2.2.0"
+  version: "2.3.0"
   flag: /VE
   aliases: [VE, ve, /VC, VC]
 ---
@@ -12,6 +12,13 @@ metadata:
 ## Scope
 
 Default to Digital-Marketing-Co/1 and the Vercel digital-marketing-co project for WebDevelopment.tv. Use a different repository or project only when the user names it. Keep /VE, VE, ve, /VC, and VC as aliases. If the request is limited to compatibility verification, run the relevant checks without merging or deploying.
+
+## Continue authorized work automatically
+
+- Release-mode VE automatically moves to the next authorized step when its gates pass. An explicit release-mode VE invocation or an authorized PE release handoff is enough; no separate Proceed, DPuC, or status prompt is needed for routine steps. Verification-only, preview-only, and build-only modes stop at their requested result and never merge or deploy.
+- If a gate fails, hold the merge or promotion. For a reproducible, in-scope defect, make the smallest safe repair and rerun affected checks on the new SHA. If a provider failure is transient, retry the same SHA with backoff at most twice unless a documented provider limit is stricter. Do not rerun the same deterministic failure unchanged. Make progress on independent work while a gate is held.
+- If work is queued or building, watch the existing job rather than launch duplicates. Before ending a turn, save a resumable follow-up when available. Carry forward the authorized repo/project, target and base/head SHAs, check and deployment IDs, merge state, deadlines, remaining gates, and exact permitted actions. On each wake re-read provider state and later instructions, invalidate stale verification, and make only the next eligible change. If no durable follow-up is available, disclose that rather than promise one.
+- Stop on completion, cancellation, an out-of-scope issue, exhausted retries, or a blocker that requires human action or new authorization. Missing required review, unavailable permissions or credentials, and unverifiable release evidence remain blockers. Keep independent work moving where possible. Report a specific blocker or verified outcome without redundant status messages. Never weaken security controls or change settings merely to get past a gate.
 
 ## 1. Scan pushes and fix failures first
 
@@ -26,7 +33,7 @@ Default to Digital-Marketing-Co/1 and the Vercel digital-marketing-co project fo
 2. For every divergent branch, inspect merge-base-to-tip changes, commit intent, renames, deletions, binary assets, dependencies and current main behavior. Check patch equivalence and squash/rebase history; verify semantic equivalence with targeted tests. Classify each change as already integrated, superseded with evidence, missing, conflicting, or blocked. Record paths, SHAs and rationale. Never blindly restore stale files or merge backup branches wholesale.
 3. Reconcile missing or conflicting changes on isolated integration branches from current main, in dependency order. Preserve current security, accessibility, runtime compatibility and newer functionality. Use normal merge or reviewed selective integration as appropriate; document equivalent or superseded changes. Do not force-push or bypass protections. Run targeted tests, full applicable QA/VQA, immutable build and preview checks; repair and repeat. Continue independent branches when one is blocked.
 4. Maintain a reconciliation ledger for every branch and tip, including disposition, evidence, integration SHA, test results and blockers. Recompare against final candidate after concurrent pushes or merges. Require every in-scope branch to be integrated or demonstrably equivalent/superseded; unknown or blocked dispositions prevent production release. Never claim all branches merged when only content equivalence was established.
-5. Under DPuC, proceed through routine repairs without repeated confirmation; report genuine external blockers and tool limits. Invoke /GOD, /GENIUS and /PERFECT for iterative scoped improvements where applicable, with BGImages and VQA for visual changes, then QA, FIX and REVALIDATE before release. Do not expand unrelated release scope or consume paid inference credits.
+5. Proceed through routine repairs without repeated confirmation; report genuine external blockers and tool limits. Invoke /GOD, /GENIUS and /PERFECT for iterative scoped improvements where applicable, with BGImages and VQA for visual changes, then QA, FIX and REVALIDATE before release. Do not expand unrelated release scope or consume paid inference credits.
 
 ## Verified release handoff (PE → VE)
 
