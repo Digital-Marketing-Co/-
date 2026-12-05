@@ -2,7 +2,7 @@
 name: ve
 description: "Use VE, /VE, ve, /VC, or VC to scan repository pushes, repair failing GitHub checks and Vercel builds, verify runtime compatibility, and release only after required checks pass."
 metadata:
-  version: "2.0.0"
+  version: "2.1.0"
   flag: /VE
   aliases: [VE, ve, /VC, VC]
 ---
@@ -20,7 +20,15 @@ Default to Digital-Marketing-Co/1 and the Vercel digital-marketing-co project fo
 3. Inspect failing job and build logs, identify the first error that explains the failure, group duplicate failures, and prioritize main, release candidates, and shared prerequisites. Use an isolated checkout or repair branch. Inventory manifests, lockfiles, runtime versions, and deployment settings. Verify compatibility against authoritative release and support metadata. Make the smallest correct repair, use immutable installs where supported, and run targeted checks and relevant regressions. Keep independent repairs moving when another is blocked. Use zero paid inference credits and keep credentials out of logs and commits.
 4. Use an exact-SHA retry for transient failures. For source or config changes, push a follow-up fix through the affected branch’s normal workflow and start checks for the new SHA. Verify required GitHub checks and relevant Vercel builds on that revision. Preserve branch protections, required reviews, and required checks. Record failure links, cause, fix SHA, and passing run or deployment IDs. Rescan for concurrent pushes until applicable failures are fixed and verified or have a documented blocker. Continue independent repair and validation while blocked. Hold release merges and production while required failures or checks remain unresolved.
 
-## 2. Integrate and release
+## 2. Mandatory divergent branch reconciliation
+
+1. Exhaust branch pagination and freeze the starting main SHA and each branch tip. Compare each tip against main; classify identical, ancestor, ahead, divergent, or unavailable. Record ahead/behind counts and merge base. Never equate a unique commit with a missing feature.
+2. For every divergent branch, inspect merge-base-to-tip changes, commit intent, renames, deletions, binary assets, dependencies and current main behavior. Check patch equivalence and squash/rebase history; verify semantic equivalence with targeted tests. Classify each change as already integrated, superseded with evidence, missing, conflicting, or blocked. Record paths, SHAs and rationale. Never blindly restore stale files or merge backup branches wholesale.
+3. Reconcile missing or conflicting changes on isolated integration branches from current main, in dependency order. Preserve current security, accessibility, runtime compatibility and newer functionality. Use normal merge or reviewed selective integration as appropriate; document equivalent or superseded changes. Do not force-push or bypass protections. Run targeted tests, full applicable QA/VQA, immutable build and preview checks; repair and repeat. Continue independent branches when one is blocked.
+4. Maintain a reconciliation ledger for every branch and tip, including disposition, evidence, integration SHA, test results and blockers. Recompare against final candidate after concurrent pushes or merges. Require every in-scope branch to be integrated or demonstrably equivalent/superseded; unknown or blocked dispositions prevent production release. Never claim all branches merged when only content equivalence was established.
+5. Under DPuC, proceed through routine repairs without repeated confirmation; report genuine external blockers and tool limits. Invoke /GOD, /GENIUS and /PERFECT for iterative scoped improvements where applicable, with BGImages and VQA for visual changes, then QA, FIX and REVALIDATE before release. Do not expand unrelated release scope or consume paid inference credits.
+
+## 3. Integrate and release
 
 1. Re-inventory all remote branches and open PRs, including branches with no PR. Verify ancestry and equivalent changes from squash or rebase merges. Order dependent branches first. Review and integrate remaining changes through the normal repository workflow. Resolve conflicts while preserving intended behavior. Run required checks on the combined revision and return any new failures to step 1.
 2. Recheck branch tips and merge coverage before deployment. Hold production if a branch in scope remains unintegrated or the final revision lacks required evidence. Account for Git-linked automatic deployments before merging to main. Verify the exact final main SHA, reuse a matching deployment when available, and deploy that SHA to production when release gates pass.
