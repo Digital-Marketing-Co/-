@@ -2,6 +2,8 @@
 
 ## Sync log
 
+| 2026-12-05 | parallax | repo update | same commit | 3.0.0 defaults to image and frame-rendered holographic video with continuous depth and live tilt in both viewer modes. Source: codex. Base: 7f2dcc0413737d215b7eecd703d46dcdbf4b5412. |
+
 | 2026-12-05 | karma | repo update | same commit | Add scoped Function terminology scan, evidence report, and case-permutation fixtures. |
 
 | 2026-12-05 | ve | repo update | same commit | VE 2.3.0: automatically resume authorized releases with bounded retry, exact-revision checkpoints and unchanged approval gates. |

@@ -32,6 +32,26 @@
         "Present layer count, ordering, test conditions, observed failures, and unverified assumptions accurately."
       ],
       "grader": "Inspect representative render frames, mobile crop, accessibility behavior, and measured performance when available."
+    },
+    {
+      "id": "default-image-and-video",
+      "prompt": "Run the default workflow on a 9:16 aerial photograph.",
+      "assertions": [
+        "Delivery contains a source-faithful still, holographic H.264 MP4 and a viewer with separate image and video tilt modes.",
+        "Both modes use continuous depth with bounded motion, confirmation of the requested aspect ratio and a manual fallback.",
+        "The ordinary image and Photos playback are described accurately."
+      ],
+      "grader": "Decode the media, inspect the loop seam and displacement extremes, and test permission and manual controls in both modes."
+    },
+    {
+      "id": "video-temporal-continuity",
+      "prompt": "Process a clip with a hard cut, a foreground occlusion, variable frame timing and audio.",
+      "assertions": [
+        "Every output frame is rendered with depth matched to its presentation timestamp.",
+        "Depth tracking resets at the cut and foreground contours remain stable without bridging the occlusion.",
+        "Tilt replaces the authored camera path in the viewer, depth follows seeks and audio remains synchronized."
+      ],
+      "grader": "Inspect frames around the cut and disocclusion, then test seek, tilt, and playback with the overlay on and off."
     }
   ]
 }
