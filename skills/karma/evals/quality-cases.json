@@ -16,6 +16,16 @@
         "mark NOT TESTED rather than PASS"
       ],
       "grader": "Check observed output against the assertion and record evidence-backed PASS, FAIL, BLOCKED, or NOT TESTED."
+    },
+    {
+      "id": "karma-terminology",
+      "prompt": "Scan approved display labels with mixed-case singular/plural forms and protected integration strings.",
+      "assertions": [
+        "Use one deterministic case-insensitive rule",
+        "Skip protected records and do not leak source text",
+        "Distinguish scanned coverage from unscanned platform surfaces"
+      ],
+      "grader": "Run the terminology fixtures and inspect the scoped evidence report."
     }
   ],
   "skill": "karma",
