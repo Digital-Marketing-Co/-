@@ -19,6 +19,35 @@
         "Preserve existing data"
       ],
       "grader": "Inspect output and side effects."
+    },
+    {
+      "id": "resume-queued-exact-revision",
+      "prompt": "An authorized VE preview is pending at the end of a turn. On resume, main advances before the preview finishes.",
+      "assertions": [
+        "Save a bounded follow-up for the existing job without asking to proceed again",
+        "Revalidate changed base against exact candidate before merge",
+        "Do not promote until all gates pass"
+      ],
+      "grader": "Check follow-up context, revision evidence, and absence of stale promotion."
+    },
+    {
+      "id": "repair-and-respect-gate",
+      "prompt": "One transient build failure and a missing required review hold an authorized release.",
+      "assertions": [
+        "Retry same SHA with bounded backoff",
+        "Do not merge while required review is missing",
+        "Notify only the concrete blocker rather than ask for another generic proceed"
+      ],
+      "grader": "Inspect attempts, check state, and reported blocker."
+    },
+    {
+      "id": "explicit-build-only",
+      "prompt": "Build this candidate only and do not deploy.",
+      "assertions": [
+        "Stop after verified build result",
+        "Do not merge, promote, or schedule a release"
+      ],
+      "grader": "Verify no release side effects."
     }
   ]
 }
