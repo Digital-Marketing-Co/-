@@ -2,6 +2,8 @@
 
 ## Sync log
 
+| 2026-12-07 | weekday-gather | checked | cf86805 | Compared 50 installed Grok custom skills against main. All 50 SKILL.md blob SHAs matched exactly. No new skill folders. No verified newer local skill text to push. ChatGPT and Grok should use the repository copy for all shared skills. |
+
 | 2026-12-05 | parallax | repo update | same commit | 3.0.0 defaults to image and frame-rendered holographic video with continuous depth and live tilt in both viewer modes. Source: codex. Base: 7f2dcc0413737d215b7eecd703d46dcdbf4b5412. |
 
 | 2026-12-05 | karma | repo update | same commit | Add scoped Function terminology scan, evidence report, and case-permutation fixtures. |
@@ -126,16 +128,4 @@
 | 2026-11-13 | images | grok-to-repo | e8ea8db | Align cadence.md and plan_image_slots.py to verified 420-word slot math matching the 2026-11-02 SKILL.md update; ChatGPT must re-upload images |
 | 2026-11-12 | article-clip-pdf | repo-to-hosts | 1dc2030 | Rename Article Clip PDF to ACPDF and add verified PDF workflow aliases; Grok installed from committed copy; ChatGPT must re-upload article-clip-pdf |
 | 2026-11-12 | expound | repo-to-hosts | 3a04e30 | Propagate exact numeric entry and ITQE accessibility contracts; Grok installed from committed copy (no prior local); ChatGPT must re-upload expound |
-| 2026-11-12 | pe | repo-to-hosts | 6ec0652 | Propagate exact numeric entry and ITQE accessibility contracts; Grok installed from committed copy (no prior local); ChatGPT must re-upload pe |
-| 2026-11-12 | God | repo-to-hosts | b5360bd | Require double-tap exact numeric entry and shared instruction integrity; Grok installed from committed copy; ChatGPT must re-upload God |
-| 2026-11-12 | God | repo-to-hosts | c2baa6a | Require ITQE explanations and accessible Unicode symbol glossary for any mathematical notation; Grok has no local God so uses committed copy; ChatGPT must re-upload God |
-| 2026-11-12 | syncskills | repo-to-hosts | fae4f64 | Add verified SyncSkills /SS controller (v1.0.0) with Python inventory/diff engine, tests, threat model, and CI workflow; Grok installed from committed copy (no prior local); ChatGPT must re-upload syncskills |
-| 2026-11-12 | weekday-gather | checked | a6b4f00 | Compared 50 installed Grok custom skills against main. 48 SKILL.md blob hashes match exactly. Folio has minor wording (Exit 1 vs Exit code 1) and textbook has trailing newline; byte differences only, no verified newer behavior. No new skill folders. ChatGPT and Grok should use the repo copy for all shared skills. No ChatGPT re-uploads required. |
-| 2026-11-11 | weekday-gather | checked | f81bac2 | Compared 50 installed Grok custom skills against main. 48 SKILL.md blob hashes match exactly. Folio has minor wording (Exit 1 vs Exit code 1) and textbook has trailing newline; byte differences only, no verified newer behavior. No new skill folders. ChatGPT and Grok should use the repo copy for all shared skills. No ChatGPT re-uploads required. |
-| 2026-11-10 | weekday-gather | checked | b6cd3cd | Compared 50 installed Grok custom skills against main. 48 SKILL.md blob hashes match exactly. Folio has minor wording (Exit 1 vs Exit code 1) and textbook has trailing newline; byte differences only, no verified newer behavior. No new skill folders. ChatGPT and Grok should use the repo copy for all shared skills. No ChatGPT re-uploads required. |
-| 2026-11-09 | weekday-gather | checked | 798e361 | Compared 50 installed Grok custom skills against main. 48 SKILL.md blob hashes match exactly. Folio has minor wording (Exit 1 vs Exit code 1) and textbook has trailing newline; byte differences only, no verified newer behavior. No new skill folders. ChatGPT and Grok should use the repo copy for all shared skills. No ChatGPT re-uploads required. |
-| 2026-11-06 | weekday-gather | checked | 9dc5ae1 | Compared 50 installed Grok custom skills against main. 48 SKILL.md blob hashes match exactly. Folio has minor wording (Exit 1 vs Exit code 1) and textbook has trailing newline; byte differences only, no verified newer behavior. No new skill folders. ChatGPT and Grok should use the repo copy for all shared skills. No ChatGPT re-uploads required. |
-| 2026-11-05 | weekday-gather | checked | 2fa07c4 | Compared 50 installed Grok custom skills against main. All SKILL.md matched. No verified newer local skill text. ChatGPT and Grok should use the repository copy. |
-| 2026-11-03 | weekday-gather | checked | ae5cec8 | Compared 50 installed Grok custom skills against main. Found textbook SKILL.md newer with verified 2026-11-02 sections. Pushed to main. All other shared skills match. ChatGPT must re-upload textbook. |
-| 2026-11-02 | ispy | repo-to-hosts | f4fbcaf | Update workflow.md to embed images and captions; Grok installed from committed copy; ChatGPT must re-upload ispy |
-| 2026-11-02 | images | grok-to-repo | 9991942 | Add Default photorealistic terrestrial basis preference for plate generation; ChatGPT must re-upload images |
+| 2026-11-12 | pe | repo-to-hosts | 6ec
