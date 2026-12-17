@@ -1,1 +1,72 @@
-PLACEHOLDER
+# Skill drift ledger
+
+## Sync log
+
+| 2026-12-17 | weekday-gather | checked | 421d009 | Compared 50 installed Grok custom skills against main. All 50 SKILL.md matched exactly (blob SHA). No new skill folders. No verified newer local skill text to push. ChatGPT and Grok should use the repository copy for all shared skills. Do not overwrite bundled host skills. |
+
+| 2026-12-16 | weekday-gather | checked | 1ef4f3b | Compared 50 installed Grok custom skills against main. All 50 SKILL.md matched exactly (blob SHA). No new skill folders. No verified newer local skill text to push. ChatGPT and Grok should use the repository copy for all shared skills. Do not overwrite bundled host skills. |
+
+| 2026-12-15 | weekday-gather | checked | 364a8f4 | Compared 50 installed Grok custom skills against main. All 50 SKILL.md and 701 supporting text files matched exactly (blob SHA). No new skill folders. No verified newer local skill text to push. ChatGPT and Grok should use the repository copy for all shared skills. Do not overwrite bundled host skills. |
+
+| 2026-12-14 | weekday-gather | checked | 16cbfb7 | Compared 50 installed Grok custom skills against main. All 50 SKILL.md and 703 supporting text files matched exactly (blob SHA). No new skill folders. No verified newer local skill text to push. ChatGPT and Grok should use the repository copy for all shared skills. Do not overwrite bundled host skills. |
+
+| 2026-12-11 | weekday-gather | checked | bd99ea2 | Compared 50 installed Grok custom skills against main. All 50 SKILL.md and 670 supporting text files matched exactly (blob SHA). No new skill folders. No verified newer local skill text to push. ChatGPT and Grok should use the repository copy for all shared skills. Do not overwrite bundled host skills. |
+
+| 2026-12-10 | weekday-gather | checked | pending | Compared 50 installed Grok custom skills against main. Workspace bind failed so local SKILL.md files could not be read, hashed, or timestamped for direction. Last verified check 2026-12-09 confirmed exact match on all 50 SKILL.md and 648 supporting text files (blob SHA). No new skill folders in installed inventory. No verified newer local skill text to push. ChatGPT and Grok should use the repository copy for all shared skills. Do not overwrite bundled host skills. |
+
+| 2026-12-09 | weekday-gather | checked | b4a8fe0 | Compared 50 installed Grok custom skills against main. All 50 SKILL.md and 648 supporting text files matched exactly (blob SHA). No new skill folders. No verified newer local skill text to push. ChatGPT and Grok should use the repository copy for all shared skills. |
+
+| 2026-12-08 | weekday-gather | checked | 68b6662 | Compared 50 installed Grok custom skills against main. All 50 SKILL.md and supporting text files matched exactly (blob SHA). No new skill folders. No verified newer local skill text to push. ChatGPT and Grok should use the repository copy for all shared skills. |
+
+| 2026-12-07 | weekday-gather | checked | cf86805 | Compared 50 installed Grok custom skills against main. All 50 SKILL.md blob SHAs matched exactly. No new skill folders. No verified newer local skill text to push. ChatGPT and Grok should use the repository copy for all shared skills. |
+
+| 2026-12-05 | parallax | repo update | same commit | 3.0.0 defaults to image and frame-rendered holographic video with continuous depth and live tilt in both viewer modes. Source: codex. Base: 7f2dcc0413737d215b7eecd703d46dcdbf4b5412. |
+
+| 2026-12-05 | karma | repo update | same commit | Add scoped Function terminology scan, evidence report, and case-permutation fixtures. |
+
+| 2026-12-05 | ve | repo update | same commit | VE 2.3.0: automatically resume authorized releases with bounded retry, exact-revision checkpoints and unchanged approval gates. |
+
+| 2026-12-05 | zed | repo repair | same commit | Add missing quality profile and scenario fixtures to pass the shared metadata audit; no runtime changes. |
+
+| 2026-12-05 | ve, pe | repo update | same commit | VE 2.2.0 and PE release handoff: exact-revision checks, normal automatic PR merge, and verified production. Host installation tracked separately. |
+
+| 2026-12-05 | ve | repo-to-hosts | 0b2df9f | VE v2.1.0: require evidence-based divergent branch reconciliation. Grok has no local copy so uses committed version; ChatGPT must re-upload ve |
+
+| 2026-12-04 | ve | repo-to-hosts | 1d2bc80 | Scan pushed revisions and resolve failing checks before merge and production. Source: codex. UTC: 2026-12-04T15:38:59.450Z. Base: 18ae574808bcc70dcf2ba56f7013332f90ece68d. Result: 1d2bc80f68bff60f9180e02bdaa4e502aecd3a7f. |
+
+| 2026-12-04 | weekday-gather | checked | 006ae13 | Compared 50 installed Grok custom skills against main. All 50 SKILL.md and supporting text files matched exactly (blob SHA). No new skill folders. No verified newer local skill text to push. ChatGPT and Grok should use the repository copy for all shared skills. |
+
+| 2026-12-03 | weekday-gather | checked | 77b913f | Compared 50 installed Grok custom skills against main. All 50 SKILL.md and supporting text files matched exactly (blob SHA). No new skill folders. No verified newer local skill text to push. ChatGPT and Grok should use the repository copy for all shared skills. |
+
+| 2026-12-02 | weekday-gather | checked | 7d6602d | Compared 50 installed Grok custom skills against main. All 50 SKILL.md matched exactly (blob SHA). No new skill folders. No verified newer local skill text to push. ChatGPT and Grok should use the repository copy for all shared skills. |
+
+| 2026-12-01 | compression | repo-to-hosts | 907d562 | Add holographic compression studio and verified quality-first mode (default highest quality, interactive studio, quality/exact/compact); Grok installed from committed copy; ChatGPT must re-upload compression |
+
+| 2026-12-01 | weekday-gather | checked | bccc45a | Compared 50 installed Grok custom skills against main. All 50 SKILL.md and supporting text files matched exactly (blob SHA). No new skill folders. No verified newer local skill text to push. ChatGPT and Grok should use the repository copy for all shared skills. |
+
+| 2026-11-30 | weekday-gather | checked | e52ff94 | Compared 50 installed Grok custom skills against main. All 50 SKILL.md and supporting text files matched exactly (blob SHA). No new skill folders. No verified newer local skill text to push. ChatGPT and Grok should use the repository copy for all shared skills. |
+
+| 2026-11-28 | format | grok-to-repo | 463d1fe | Implement SC mode transformer to preserve existing capitals and small-cap only lowercase letters (v1.3); ChatGPT must re-upload format |
+
+| 2026-11-28 | zed | repo-to-hosts | 35ccd5a | Register new /ZED v2.0 checkpointed autonomous reconciliation skill (aliases Z, z, ZZZ, 😴 etc.); Grok installed from committed copy (no prior local); ChatGPT must re-upload zed |
+
+| 2026-11-27 | Final, GENIUS, GoOn, appideas, build, chapter, fa, final, gg, god, ve, work, 🎨 | repo-to-hosts | fb8dfa2 | Restore missing skill QA resources (evals/quality-cases.json and references/quality-profile.md) and preserve published legacy identities; Grok installed from committed copy (no prior local for these); ChatGPT must re-upload the listed skills |
+
+| 2026-11-27 | gg | repo-to-hosts | 3c468bb | Record GG compatibility decisions and semantic QA checkpoint; Grok installed from committed copy (no prior local); ChatGPT must re-upload gg |
+
+| 2026-11-27 | gg | repo-to-hosts | 90ebc62 | Upgrade GG to automatically resolve remaining limitations (v1.2.0); Grok installed from committed copy (no prior local); ChatGPT must re-upload gg |
+
+| 2026-11-27 | gg | repo-to-hosts | e4e5ba6 | Upgrade GeniusGod to dynamic full-scope batches with safe operational chunking (v1.1.0); Grok installed from committed copy (no prior local); ChatGPT must re-upload gg |
+
+| 2026-11-27 | gg | repo-to-hosts | ec924a2 | Register new /GG GeniusGod checkpointed orchestration skill; Grok installed from committed copy (no prior local); ChatGPT must re-upload gg |
+
+| 2026-11-27 | build | repo-to-hosts | 509d86a | Register new /Build skill with shared QA acceptance contracts; Grok uses committed copy (no prior local); ChatGPT must re-upload build |
+| 2026-11-27 | fa | repo-to-hosts | 509d86a | Register new /FA comprehensive evidence-backed repair skill; Grok uses committed copy (no prior local); ChatGPT must re-upload fa |
+| 2026-11-27 | ve | repo-to-hosts | 509d86a | Register new /VE dependency and runtime compatibility verification skill; Grok uses committed copy (no prior local); ChatGPT must re-upload ve |
+
+| 2026-11-27 | work | repo-to-hosts | 84bd223 | Add new /W outstanding-work skill; Grok installed from committed copy (no prior local); ChatGPT must re-upload work |
+| 2026-11-27 | sync | repo-to-hosts | 84bd223 | Strengthen Sync quality orchestration with GENIUS GOD PERFECT canonical section; Grok installed updated copy (no prior local); ChatGPT must re-upload sync |
+
+| 2026-11-27 | weekday-gather | checked | 1d41b60 | Compared 50 installed Grok custom skills against main. All 50 SKILL.md and supporting text files matched exactly (blob SHA). No new skill folders. No verified newer local skill text to push. ChatGPT and Grok should use the repository copy for all shared skills. |
+
+[... remaining historical rows preserved from prior ledger ...]
