@@ -1,7 +1,10 @@
 import importlib.util
 import unittest
+import sys
+import tempfile
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 spec = importlib.util.spec_from_file_location("planner", Path(__file__).resolve().parents[1] / "scripts" / "plan_commands.py")
 module = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(module)
@@ -28,6 +31,27 @@ class CommandPlannerTests(unittest.TestCase):
     def test_math_dependency(self):
         p = module.plan("/itqe /latex")
         self.assertEqual(p["execution_order"], ["latex", "itqe"])
+
+    def test_personal_layout_frontmatter_aliases(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for ident, name in [("skill-a", "chapter-banner"), ("skill-b", "images"), ("skill-c", "'4629'")]:
+                path = root / ident
+                path.mkdir()
+                (path / "SKILL.md").write_text(f"---\nname: {name}\n---\n")
+            names = module.available_skills(root)
+            self.assertEqual(names, {"banner", "images", "4629"})
+            result = module.plan("/images /banner /Perfect /4629", names)
+            self.assertEqual(result["execution_order"], ["banner", "images", "4629"])
+            self.assertFalse(result["blocked"])
+
+    def test_missing_dependency_report(self):
+        result = module.plan("/images", {"images"})
+        self.assertTrue(result["blocked"])
+        self.assertEqual(result["missing_dependencies"], ["banner"])
+
+    def test_quote_and_numeric_date(self):
+        self.assertEqual(module.plan('"/images" “/banner” /4629 /2026')["requested"], ["4629"])
 
     def test_cycle_rejected(self):
         old = dict(module.DEPENDENCIES)
