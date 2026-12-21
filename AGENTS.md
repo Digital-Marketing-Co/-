@@ -2,6 +2,16 @@
 
 The user designates this repository as the canonical source for the newest code of every skill represented under `skills/`. Apply this preference across all skills, not only `/p`.
 
+## Universal Function quality, evidence, interaction and optimization (mandatory; v2.0.0)
+
+For every authorized Function invocation, resolve and read `skills/qa-universal/references/function-quality-orchestration.md` once at the same repository revision. Treat this as the shared global project policy; nested Functions reuse the run ID, source registry, decisions, single interactive design phase and accepted QA evidence. No duplicate presentation, intake, interface, artifact conversion or QA wrapper. Preserve specialist requirements and explicit user formats.
+
+Default suitable substantive reader-facing outputs to an accessible, verified PDF and an appropriate single interactive experience when supported. Use bright tropical, optimistic, natural-color translucent futuristic design with legible evidence, iPhone-first controls, reduced-motion alternatives and high contrast. Preserve source code, machine-readable data, media and requested non-PDF deliverables instead of replacing them.
+
+For research, prioritize directly relevant authoritative primary documents, official institutions and original peer-reviewed research; prefer original institutional/publisher PDFs when available. Include university/Ivy League sources when genuinely authoritative for the claim; never substitute prestige for methodological strength. Preserve claim-to-source/page locators. Keep stable source keys and regenerate contiguous first-appearance citation enumeration, notes, bibliography and links after every insertion, deletion or reordering. Verify against the final reading order and accessible evidence.
+
+Recover each Function from accessible creation and version records, compare actual requirements and dependency history, preserve verified newer features and classify omissions without claiming access to unavailable original prompts or attributing faults without evidence. Use `skills/qa-universal/scripts/quality_optimizer.py` as a zero-cost local optional learner with approved structured feedback, mandatory hard-gate eligibility, held-out project evaluation, deterministic fallback and reviewed promotion only. Never claim user-data training, live UI, runtime quality, or unsupervised changes without actual evidence and applicable authorization. Keep personal or private source material out of the repository and training data unless explicitly authorized; no paid inference.
+
 ## Resolve every invoked skill
 
 1. On every skill invocation, map the slash flag or named skill to its canonical frontmatter `name`. For example, `/p` maps to `skills/proceed/SKILL.md`.

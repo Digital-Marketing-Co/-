@@ -6,6 +6,7 @@ import json
 import re
 from collections import defaultdict
 from pathlib import Path
+from function_inventory import discover, inventory
 
 ABSOLUTE = re.compile(r"/root/\.grok/|/workspace/artifacts/|@(?:banner|images|atlas|latex|itqe)(?:/|\b)")
 DANGER = re.compile(r"(?i)(?:curl|wget)\s+[^\n|]*\|\s*(?:sh|bash)|rm\s+-rf\s+/|(?:eval|exec)\s*\(\s*(?:base64|decode)")
@@ -16,9 +17,15 @@ COMMAND = re.compile(r"(?<!\w)/(banner|images|atlas|itqe|latex|copyright)\b", re
 def audit(root):
     root = Path(root).resolve()
     files = [p for p in root.rglob("*") if p.is_file() and ".git" not in p.parts]
-    skills = sorted((root / "skills").glob("*/SKILL.md"))
+    skills = discover(root)
+    named, invalid = inventory(root)
     findings = []
     manifest = []
+    for name, paths in sorted(named.items()):
+        if len(paths) > 1:
+            findings.append({"severity": "review", "issue": "duplicate_function_name", "name": name, "paths": [str(p.relative_to(root)) for p in paths]})
+    for failure in invalid:
+        findings.append({"severity": "error", "issue": "invalid_function_manifest", **failure})
     for p in files:
         rel = str(p.relative_to(root))
         try:
@@ -43,7 +50,7 @@ def audit(root):
                 if (p.parent / ref).exists() or (root / "skills" / ref).exists():
                     continue
                 findings.append({"severity": "review", "file": rel, "issue": "unresolved_relative_reference", "reference": ref})
-    return {"schema_version": 1, "inventory": {"files": len(files), "skill_definitions": len(skills), "manifest": manifest},
+    return {"schema_version": 1, "inventory": {"files": len(files), "skill_definitions": len(skills), "unique_function_names": len(named), "manifest": manifest},
             "findings": findings, "finding_count": len(findings),
             "verification": "Static checks only; no document renders, image generations, or dynamic tests performed."}
 
