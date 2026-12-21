@@ -4,12 +4,14 @@ import argparse
 import json
 import re
 from pathlib import Path
+from function_inventory import inventory
 
-TOKEN = re.compile(r"(?<![\w/@])/(?!/)([A-Za-z][A-Za-z0-9_-]*)(?![\w/-])")
+TOKEN = re.compile(r"(?<![\w/@])/(?!/)([A-Za-z][A-Za-z0-9_-]*|4629|6429)(?![\w/-])")
 URL = re.compile(r"https?://\S+")
+QUOTED = re.compile(r'(?:"[^"\n]*"|“[^”\n]*”|(?<![\w])\'[^\'\n]*\'(?![\w]))')
 INLINE = re.compile(r"`[^`\n]*`")
 FENCE = re.compile(r"```[\s\S]*?```")
-ALIASES = {"banners": "banner", "image": "images", "wca": "wca-ivy-biblio", "qa": "qa-universal"}
+ALIASES = {"banners": "banner", "chapter-banner": "banner", "image": "images", "wca": "wca-ivy-biblio", "ivy-biblio": "wca-ivy-biblio", "academy-ivy-biblio": "wca-ivy-biblio", "qa": "qa-universal", "perfect": "4629", "prfct": "4629", "prf": "4629", "prfc": "4629", "per": "4629", "6429": "4629"}
 DEPENDENCIES = {"images": ["banner"], "atlas": ["banner"], "itqe": ["latex"], "qa-universal": []}
 STAGES = ["atlas", "banner", "images", "latex", "itqe", "copyright", "compression", "qa-universal"]
 
@@ -17,6 +19,7 @@ def strip_inert(text):
     text = FENCE.sub(lambda m: " " * len(m.group()), text)
     text = INLINE.sub(lambda m: " " * len(m.group()), text)
     text = URL.sub(lambda m: " " * len(m.group()), text)
+    text = QUOTED.sub(lambda m: " " * len(m.group()), text)
     return "\n".join(" " * len(line) if line.lstrip().startswith(">") else line for line in text.split("\n"))
 
 def plan(text, available=None):
@@ -28,12 +31,15 @@ def plan(text, available=None):
     else:
         unknown = []
     edges = {}
+    missing_dependencies = set()
     def add(name, stack=()):
         if name in stack:
             raise ValueError("cycle: " + " -> ".join((*stack, name)))
         if name in edges:
             return
-        deps = [x for x in DEPENDENCIES.get(name, []) if available is None or x in available]
+        declared = DEPENDENCIES.get(name, [])
+        missing_dependencies.update(x for x in declared if available is not None and x not in available)
+        deps = [x for x in declared if available is None or x in available]
         for dep in deps:
             add(dep, (*stack, name))
         edges[name] = deps
@@ -51,11 +57,12 @@ def plan(text, available=None):
         ordered.append(chosen)
         pending.remove(chosen)
     return {"requested": selected, "execution_order": ordered, "unknown": unknown,
-            "dependencies": edges, "banner_owner": "banner" if "banner" in edges else None,
+            "dependencies": edges, "missing_dependencies": sorted(missing_dependencies), "blocked": bool(unknown or missing_dependencies), "banner_owner": "banner" if "banner" in edges else None,
             "supplementary_figures_owner": "images" if "images" in edges else None}
 
 def available_skills(root):
-    return {p.parent.name.lower() for p in (Path(root) / "skills").glob("*/SKILL.md")}
+    named, _ = inventory(root)
+    return {ALIASES.get(name, name) for name in named}
 
 def main():
     ap = argparse.ArgumentParser()
