@@ -1,0 +1,14 @@
+interface:
+  display_name: BGImages
+  short_description: Build seamless HOLOVERSE web backgrounds
+  default_prompt: Use $bgimages to plan and apply unique HOLOVERSE backgrounds to
+    every view in this web app.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

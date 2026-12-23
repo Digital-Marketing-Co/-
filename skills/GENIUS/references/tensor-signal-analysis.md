@@ -1,0 +1,27 @@
+# Tensor covariance and signal comparison
+
+Use public, supplied, or otherwise authorized recordings and measurements. Examples include audio recordings, environmental sensors, and public emergency beacon test datasets. Treat the analysis as comparison of recorded signals with known reference classes. Use independently verified evidence for attribution or consequential decisions.
+
+## Research and provenance
+
+Apply /topsecret once as the evidence workflow when requested. Inventory datasets, reference libraries, candidate classes, expected confounders, channels, recording conditions, and missing sources. Trace methods to primary references and check replications and contrary evidence. Maintain a claim-to-source ledger, data hashes where feasible, a method ledger, and a bounded research frontier. Record the accessed scope and stop reason. /topsecret is a workflow name.
+
+## Define the arrays and estimators
+
+1. Represent each recording as a labeled tensor, such as time × frequency × channel × feature. Define units, sample rate, preprocessing, observation axis, pairing rules, masks, and synchronization offset. Preserve channel order and complex phase if meaningful. Keep raw and normalized inputs distinguishable.
+2. For paired, complete observations, unfold only the feature axes. Let centered matrices X and Y have n matched rows. Compute joint covariance Sxy = XᴴY / (n − 1), with n ≥ 2 and conjugate transpose for complex data. Reshape to the original paired feature axes when reporting tensor blocks. Within-set covariance uses X in both positions. For cross-set correlation standardize each feature using the corresponding within-set variance: Rxy = Dx⁻¹ᐟ² Sxy Dy⁻¹ᐟ². Zero variance makes the affected entries undefined. For missing data state how common support was selected and include observation counts. Pairwise deletion can break positive semidefiniteness.
+3. For lagged comparison, pair X(t) with Y(t + lag), center on common support for each lag, and report the sign convention and overlap. Compare standardized feature correlation, rank correlation, or magnitude-squared coherence as appropriate. Document windows, averaging, regularization, and frequency resolution. Preserve complex phase separately when it helps the question. Validate time shifts using timestamps or known markers where possible.
+4. For repeated tensor ensembles compare covariance structure using a normalized Frobenius inner product on compatible blocks. For subspace comparisons use a preregistered regularized canonical correlation or principal angles. Fit centering, scaling, shrinkage, component count, and thresholds on training data only. Explain the weighting when recordings have unequal durations. Avoid treating overlapping windows as independent recordings.
+
+## Rank signals with controls
+
+Predefine candidate classes, frequency bands, lag range, metrics, thresholds, and holdout units. Evaluate with known positives, confusable negatives, noise-only controls, and an unknown class. Include variations in gain, delay, codec, and sensor or recording conditions relevant to the task. Match the null model to dependence across time, frequency, and channels. For example, use recording-level resampling or valid block permutations, and repeat the full lag and candidate search under the null. Correct for multiple comparisons where applicable. Report false-alarm and miss rates on held-out recordings where labels and sample size permit. If only exploratory evidence is available, label it accordingly.
+
+Deliver a ranked candidate table with supporting observations, uncertainty, runner-up margin, plausible alternative explanations, and an abstention when evidence is insufficient. Distinguish detection of a pattern, classification against a reference set, and independently corroborated identification. Verify dimensions, units, lag sign, covariance symmetry where expected, and behavior under identity, known delay, and unrelated noise before drawing conclusions.
+
+## Research-grade multidimensional models
+
+- Specify axis sets, coordinate maps, spaces, shapes, units, observation counts, masks, operators, and estimator assumptions before drawing. Display the estimand and derivation next to the evidence. Distinguish a data tensor, its unfolding, a covariance operator, and an illustrative geometry.
+- Give the reader a view of the actual tensor: aligned small multiples or slices on shared scales, followed by covariance or correlation matrices on a fixed zero-centered scale. Label real coordinates and preserve missingness. For heterogeneous features use separate unit-bearing scales. Use a physical 3D plot only when the coordinates describe that geometry. Explain any embedding, truncation, transform, and loss of information.
+- For paired samples show the joint Gram operator, block orientation, and normalization. Check transpose or Hermitian relations and the positive semidefinite joint covariance under common support. Assess rank and conditioning when a conclusion depends on either. Use within-band centering or another appropriate sensitivity check when pooling strata can distort associations. Keep controls and claim limits adjacent to the plots.
+- Render substantive figures deterministically as vector graphics where possible. Provide independent numeric readings in tables or captions, use accessible perceptual color scales, and distinguish uncertainty from visual depth. Apply the PERFECT technical figure review to quantitative deliverables, including downstream exports.

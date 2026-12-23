@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "skill": "dashboard",
+  "cases": [
+    {
+      "id": "dashboard-sync-01",
+      "prompt": "Build a dashboard from supplied project data.",
+      "assertions": [
+        "Verify data provenance and separate unknown from measured values.",
+        "Provide non-motion and keyboard alternatives for interactive hierarchy."
+      ],
+      "grader": "evidence-based manual or deterministic review; record actual evidence and unresolved gates"
+    }
+  ]
+}

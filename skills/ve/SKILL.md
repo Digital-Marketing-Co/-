@@ -2,7 +2,7 @@
 name: ve
 description: "Use VE, /VE, ve, /VC, or VC to scan repository pushes, repair failing GitHub checks and Vercel builds, verify runtime compatibility, and release only after required checks pass."
 metadata:
-  version: "2.3.0"
+  version: "3.1.0"
   flag: /VE
   aliases: [VE, ve, /VC, VC]
 ---
@@ -49,3 +49,8 @@ Default to Digital-Marketing-Co/1 and the Vercel digital-marketing-co project fo
 3. Monitor Vercel to a terminal state. Verify READY, production domain assignment, deployed SHA, and live smoke tests for changed routes. Diagnose and repair recoverable failures, rerun verification, and continue until the release is complete or further progress depends on a specific external blocker. Report the repair and release evidence with links and identify any outstanding blocker.
 
 Shared QA lives in skills/qa-universal/SKILL.md and tools/perfect-qa/PERFECT_CONTRACT.md.
+
+## VE 3.1.0 — downstream synchronization and exact release evidence
+Preserve the previously specified discover → scanFailures → syncSkills → reconcileBranches → GENIUS → PERFECT → BGImages (when applicable) → security → VQA → QA → releaseGate → merge → finalBuild → deploy → verifyProduction sequence as one bounded workflow, not nested orchestration. Sync only expressly authorized Functions and repositories. Compare source/target versions and hashes, preserve current substantive behaviors, validate prerequisites, and independently verify saved versions. A documented release workflow is not authorization to update unrelated Functions; never run skill installation or production promotion in a verification-only task.
+
+For every candidate keep exact repository, PR head/test-merge SHA, target base, check context, preview ID, required review, combined final SHA, production deployment ID/domain binding, and changed-route smoke evidence. Reconcile them against live provider state, distinguish observed facts from assertions, and invalidate gates if any candidate, base, source policy, or deployment changes. Do not reuse evidence from a different SHA or an unverified previous session. Continue safe independent work when an external prerequisite is blocked. No automatic deployment, billing changes, or relaxation of security without applicable authorization.

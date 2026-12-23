@@ -1,0 +1,14 @@
+interface:
+  display_name: CASE
+  short_description: Transform quoted text into the selected letter case
+  default_prompt: Use $case to transform my quoted text into the specified letter
+    case.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

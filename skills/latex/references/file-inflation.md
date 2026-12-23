@@ -1,5 +1,7 @@
 # File-inflation forensic gate
 
+> Safety note: the historical scanner uses unbounded stream decompression and heuristic indicators. Do not run it on untrusted PDFs; use a trusted bounded parser. Treat hits as evidence for review, not proof of authorship or malicious intent.
+
 Defensive scan only. `scripts/scan_file_inflation.py` reads a finished PDF and exits 1 when the container shows bloat or a hidden instruction. It does not rewrite the file and it does not describe how to plant a payload.
 
 ## What it flags

@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "skill": "doc",
+  "cases": [
+    {
+      "id": "doc-sync-01",
+      "prompt": "Produce a sourced report with mathematics and an editable source.",
+      "assertions": [
+        "Use one intake and verify citations, final files and applicable mathematical rendering.",
+        "Inspect every final page before claiming completion."
+      ],
+      "grader": "evidence-based manual or deterministic review; record actual evidence and unresolved gates"
+    }
+  ]
+}

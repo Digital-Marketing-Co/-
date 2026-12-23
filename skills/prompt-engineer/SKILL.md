@@ -195,3 +195,20 @@ If the user only asked to install or extend the skill, stop. Do not invent a sam
 ## Delivery
 
 Run the single delivery gate in `interop/SKILL.md` after task-specific validation. Preserve verified quotations and technical identifiers; report unresolved defects or blockers accurately.
+
+## Reconciled update — 2026-12-23
+Where an updated safeguard below conflicts with an older procedural default, use the updated safeguard. Preserve all other existing behavior and applicable user instructions.
+
+## Recovered production and release handoff
+
+Use [production and release checks](references/production-release.md) for
+explicit execution, calculator, document or deployment requests. Hand a release
+to VE only when authorized, with the exact candidate SHA, scoped branch or PR,
+target repository and Vercel project, required QA evidence and smoke-test routes.
+Preserve the requested stopping point for specification, build, preview and
+verification work. Keep audit metrics sourced from current verified definitions.
+
+Use [the quality profile](references/quality-profile.md) and the supplied
+evaluation scenarios when relevant. The 521-entry catalog and generator are
+historical compatibility fixtures. Always derive current auditor coverage
+from the live and source evidence required above.

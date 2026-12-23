@@ -106,3 +106,29 @@ When the artifact supports interaction, provide a searchable, filterable, access
 
 ### Non-regression and completion
 Preserve all existing functionality, source material, asset provenance, copyright, math, citations, and document-type-specific requirements. Before editing a production artifact, inventory dependencies and establish a reversible plan. Perform evidence-backed QA and VQA on actual rendered outputs, not only source descriptions. Iterate on defects, re-render and re-test. Mark incomplete or untested work accurately. A skill-file commit confirms only that the specification was updated, not that hundreds of effects were implemented or deployed.
+
+## Reconciled update — 2026-12-23
+Where an updated safeguard below conflicts with an older procedural default, use the updated safeguard. Preserve all other existing behavior and applicable user instructions.
+
+## Technical figure review
+
+For quantitative and multidimensional work, verify each figure against its source arrays and mathematical estimand. Require coordinate labels, units, shared scales for direct comparisons, clear normalization and missing-data encoding, and a caption stating the main reading and inference limits. Pair dense figures with an exact table or accessible numeric summary. Use vector graphics where feasible. Check equations and notation in the delivered export. Reserve editorial imagery for context. Apply these acceptance criteria to each cooperating export or visualization function for the current deliverable.
+
+
+## Recovered holographic infrastructure and numeric controls
+
+Use the [electric-cyan motion profile](references/4629-electric-cyan-motion.md)
+for compatible interactive work. Preserve the approved style, support a static
+reduced-motion fallback, and measure performance before claiming it. When
+asked to design or audit a holographic infrastructure hierarchy, map each
+applicable level to its role, visual treatment, dependencies, deterministic
+fallback, accessibility and verified QA. Track each effect's provenance and
+implementation status. Verify counts from a deduplicated inventory.
+
+For interactive calculators, use an accessible temporary exact-value editor
+for every adjustable value. Support touch, pointer and keyboard activation,
+provide a discoverable single-action edit option, and synchronize validated
+values with controls and computed results. See [release checks](references/release-checks.md).
+
+Use [the task quality profile](references/quality-profile.md) and its scenario
+fixtures in `evals/quality-cases.json` for applicable regression checks.

@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "skill": "shortcode-archive",
+  "cases": [
+    {
+      "id": "shortcode-archive-sync-01",
+      "prompt": "Inspect an archival shortcode without access to the private source.",
+      "assertions": [
+        "Do not fabricate or publish private mappings; report unavailable archive.",
+        "Route normal writes to canonical shortcode only when authorized."
+      ],
+      "grader": "evidence-based manual or deterministic review; record actual evidence and unresolved gates"
+    }
+  ]
+}

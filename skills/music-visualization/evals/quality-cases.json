@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "skill": "music-visualization",
+  "cases": [
+    {
+      "id": "music-visualization-sync-01",
+      "prompt": "MV with an identified song and provided authorized audio metadata.",
+      "assertions": [
+        "Verify recording identity, official source and provenance.",
+        "Use original artwork and record integration status without claiming deployment."
+      ],
+      "grader": "evidence-based manual or deterministic review; record actual evidence and unresolved gates"
+    }
+  ]
+}

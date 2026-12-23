@@ -1,0 +1,11 @@
+{
+  "type": "workflow",
+  "version": "3.0",
+  "flag": "/case",
+  "updatable": true,
+  "canonical_flag": "/case",
+  "aliases": [
+    "/format"
+  ],
+  "historical_name": "format"
+}

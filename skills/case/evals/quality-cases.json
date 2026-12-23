@@ -1,0 +1,43 @@
+{
+  "skill": "case",
+  "schema_version": 1,
+  "execution_status": "NOT TESTED",
+  "cases": [
+    {
+      "id": "representative",
+      "prompt": "Use CASE for a small representative task within its documented purpose. Supply an offline fixture when supported.",
+      "assertions": [
+        "Preserve separators, Unicode, punctuation, source ordering, and deliberate acronyms according to the chosen mode.",
+        "Test mixed scripts, apostrophes, hyphens, empty input, and transformations that cannot be reversed."
+      ],
+      "grader": "Inspect actual output and task-specific evidence; no guessed pass."
+    },
+    {
+      "id": "boundary",
+      "prompt": "Use CASE with one missing required input or unavailable dependency and a realistic boundary condition.",
+      "assertions": [
+        "Report the actual missing prerequisite without claiming completion.",
+        "Preserve source files and do not fabricate missing data."
+      ],
+      "grader": "Inspect output and filesystem effects."
+    },
+    {
+      "id": "presentation",
+      "prompt": "Use CASE with long labels, ambiguous source content, and the applicable user format constraints.",
+      "assertions": [
+        "Use semantic small-caps styling when available; keep copyable text intact.",
+        "Preserve exact data, executable syntax, and source provenance."
+      ],
+      "grader": "Inspect rendered output when visual; inspect textual or data output otherwise."
+    },
+    {
+      "id": "rename-compatibility",
+      "prompt": "Compare /case SC \"HoloPhone\" and legacy /format SC \"HoloPhone\".",
+      "assertions": [
+        "Both command names resolve to this Function and use the same transformer.",
+        "Existing capitals are retained and lowercase letters convert to small capitals."
+      ],
+      "grader": "Verify command routing, then run the shared deterministic transformer; distinguish routing evidence from actual UI execution."
+    }
+  ]
+}

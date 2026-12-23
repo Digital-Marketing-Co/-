@@ -1,0 +1,15 @@
+# /genius
+
+## Invocation
+`/genius <USER_PROMPT>`
+
+## Behavior
+1. Extract all text after `/genius` verbatim as `USER_PROMPT`, preserving line breaks, formatting, equations, and nested directives.
+2. Output exactly the following template, substituting the extracted prompt for the placeholder:
+
+```text
+Rewrite the following prompt as an Above PhD level GENIUS IN EVERY SUBJECT in the following text: “{USER_PROMPT}”
+```
+
+3. Do not answer, execute, embellish, summarize, or modify the supplied prompt.
+4. If no prompt follows, ask the user to provide the text to wrap.

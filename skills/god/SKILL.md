@@ -25,3 +25,20 @@ Honor /disabled and /p as one accessibility-first continuation workflow. Priorit
 
 ## Acceptance
 Every equation has correct accessible rendering and quantitative context when applicable; every applicable route has a traceable audit disposition; every output has an evidence-based QA report; two complete clean passes are required for verified completion.
+
+## Reconciled update — 2026-12-23
+Where an updated safeguard below conflicts with an older procedural default, use the updated safeguard. Preserve all other existing behavior and applicable user instructions.
+
+## Recovered artifact and interoperability checks
+
+Use the [release and accessibility contract](references/release-and-accessibility.md)
+for applicable mathematical artifacts, numeric controls and instruction
+reconciliation. Inventory available functions and collisions before orchestration,
+use one shared evidence ledger, and retain separate structural, functional and
+rendered visual checks. Resolve conflicting aliases by explicit intent.
+Preserve source/output coverage and record blockers without asserting completion.
+
+For document acceptance, optionally run the bundled local artifact inventory,
+coverage and PDF layout/render tools under `scripts/`. Inspect their CLI
+inputs before use and bind results to the final artifact. They complement
+independent visual review and cannot establish export quality alone.

@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "skill": "bgimages",
+  "cases": [
+    {
+      "id": "bgimages-sync-01",
+      "prompt": "Create two distinct backgrounds per view for an accessible application.",
+      "assertions": [
+        "Preserve approved hero video and provide matching poster fallback.",
+        "Record distinct artwork placement and accessibility checks; honor zero paid credits."
+      ],
+      "grader": "evidence-based manual or deterministic review; record actual evidence and unresolved gates"
+    }
+  ]
+}

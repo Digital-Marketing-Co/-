@@ -35,3 +35,26 @@ Use accessible controls, readable contrast, keyboard and mobile-first operation,
 - No unverified C assertions.
 - Security and provenance safeguards present.
 - Verify generated artifacts by actual rendering when relevant.
+
+## Signal comparison and tensor analysis
+
+For cross-tensor correlation, tensor-set covariance, or reference-based signal identification, read [Tensor covariance and signal comparison](references/tensor-signal-analysis.md). When /topsecret is included, use its source ledger and bounded citation workflow with this reference. Report ranked candidates, uncertainty, and validation against controls. Use public, supplied, or otherwise authorized datasets.
+
+For advanced mathematical deliverables, implement the research-grade model guidance in the linked reference and apply PERFECT's technical figure review. Carry these acceptance criteria into downstream functions used to build or export the deliverable.
+
+If the canonical source is temporarily unavailable, use the preserved [exact lowercase wrapper](references/lowercase-wrapper.md).
+
+## Acceptance workflow
+Use [the quality profile](references/quality-profile.md) and applicable
+scenario fixtures in `evals/quality-cases.json`. Track substantive requirements
+against observable acceptance checks. Preserve PDF-first delivery, actual
+first-page artwork and document-native geometry for chapter-document flows
+unless the user requests a different format or treatment.
+
+## GENIUS 4.1.0 — requirements reconciliation and stage evidence
+Before refining an artifact or Function, inventory its current source, earlier approved versions, explicit user constraints, dependencies, and known unresolved defects. Build a requirements matrix: stable ID, original requirement, source/version, current disposition (preserved, missing, superseded with rationale, conflict, blocked), verification method, and evidence. Preserve independent changes and do not silently drop content, citations, accessibility, localization, mathematical notation or previously approved functionality. Recover missing behavior selectively after checking whether a newer implementation already satisfies it. Do not claim an exhaustive history when earlier revisions are inaccessible.
+
+Track distinct lifecycle states: specified, created, integrated, tested, and deployed. A generated prompt, mockup, local file, passing test or preview is not proof of production integration. Verify actual artifacts against each requirement; repair omissions, invalidate dependent checks after changes, and repeat proportionate functional and visual reviews. If all required evidence cannot be obtained, preserve completed work and list exact unresolved gates. Use zero paid inference credits, opt-in visuals where appropriate, and never deploy without an authorized release scope.
+
+## Opt-in Coffee treatment
+Offer the Coffee full-bleed report design for suitable paginated deliverables; apply it only if explicitly selected. Compose Coffee and Perfect once and preserve functional and visual QA.

@@ -22,7 +22,7 @@ SKIP_TITLE_RE = re.compile(
     re.I,
 )
 TAG_RE = re.compile(r"<[^>]+>")
-WORD_RE = re.compile(r"[A-Za-z0-9]+(?:'[A-Za-z0-9]+)?")
+WORD_RE = re.compile(r"[^\W_]+(?:['’][^\W_]+)?", re.UNICODE)
 
 
 def words(text: str) -> list[str]:
@@ -39,17 +39,17 @@ def load_json(path: Path) -> dict:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def paragraphs_of(section: dict) -> list[str]:
+def paragraphs_of(section: dict) -> list[tuple[int, str]]:
     raw = section.get("paragraphs") or []
-    out: list[str] = []
-    for item in raw:
+    out: list[tuple[int, str]] = []
+    for idx, item in enumerate(raw):
         if isinstance(item, str):
-            out.append(item)
+            out.append((idx, item))
         elif isinstance(item, dict):
             if item.get("type") in {"equation", "figure", "table"}:
                 continue
-            out.append(item.get("text") or item.get("html") or "")
-    return [p for p in out if p.strip()]
+            out.append((idx, item.get("text") or item.get("html") or ""))
+    return [(idx, p) for idx, p in out if p.strip()]
 
 
 def plan_section(section: dict) -> dict:
@@ -75,8 +75,8 @@ def plan_section(section: dict) -> dict:
         blurb, rest = paras[:1], []
     else:
         blurb, rest = paras[:2], paras[2:]
-    n_blurb = sum(word_count(p) for p in blurb)
-    counts = [word_count(p) for p in rest]
+    n_blurb = sum(word_count(p) for _, p in blurb)
+    counts = [word_count(p) for _, p in rest]
     n_after = sum(counts)
     slots = n_after // 420
     if slots == 0 and n_after >= 300:
@@ -91,7 +91,7 @@ def plan_section(section: dict) -> dict:
             anchors.append(
                 {
                     "slot": k,
-                    "after_paragraph_index": i + len(blurb),
+                    "after_paragraph_index": rest[i][0],
                     "cumulative_words": running,
                 }
             )
@@ -113,8 +113,16 @@ def plan_section(section: dict) -> dict:
 
 
 def plan_json(data: dict) -> list[dict]:
-    sections = data.get("sections") or []
-    return [plan_section(s) for s in sections]
+    rows = []
+    def visit(sections):
+        for section in sections:
+            row = plan_section(section)
+            rows.append(row)
+            if not row["skip"]:
+                for key in ("sections", "subsections", "children"):
+                    visit(section.get(key) or [])
+    visit(data.get("sections") or [])
+    return rows
 
 
 def plan_pdf(path: Path) -> list[dict]:

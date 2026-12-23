@@ -1,0 +1,14 @@
+interface:
+  display_name: H∞ Hierarchy Function
+  short_description: Recursive, evidence-based hierarchies and graph research
+  default_prompt: Use $hierarchy to recursively research H{topic}, verify evidence,
+    and identify remaining gaps.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true
