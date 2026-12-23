@@ -293,3 +293,12 @@ All visual and research documents emitted by this skill set PDF as the default d
 
 ## Final character integrity gate
 Before delivery run /karma (or python3 /root/.grok/server-skills/karma/scripts/scan_chars.py on the artifact). Fail closed on any mojibake, replacement character, or anomalous glyph. Repair to ASCII-safe or verified UTF-8 and re-scan.
+
+## Reconciled update — 2026-12-23
+Where an updated safeguard below conflicts with an older procedural default, use the updated safeguard. Preserve all other existing behavior and applicable user instructions.
+
+## Repository illustration cadence and placement
+
+For substantive long-form illustrated documents, apply the 420-word mid-section figure plan in [cadence](references/cadence.md). Count each section and subsection independently after its introduction; exclude equation/ITQE/table elements, notes, bibliography, title matter and captions. Add one figure for each full 420-word window (one for 300–419 words when no other slot exists); use the corresponding body paragraph's actual index as its anchor. For short or explicitly restrained deliverables, preserve the requested format and document any not-applicable or resource-limited slots.
+
+Run `python scripts/plan_image_slots.py DRAFT.json` on structured draft sections and review all anchors before generating. PDF heuristic extraction is only a planning estimate; confirm actual headings, paragraph divisions, captions, and words manually. Unicode counts are approximate for languages without whitespace-delimited words. Preserve the existing distinct-image audit, grounded real-place standard, and accessibility. Use original/generated or authorized source images only, never invent documentary evidence, and keep text/captions separate from imagery. Follow user-specified image counts, quality and no-paid-credit constraints.

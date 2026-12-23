@@ -1,6 +1,6 @@
 ---
 name: proceed
-description: Continue the immediately previous unfinished task in this thread without restating the original ask. Trigger on /p, /proceed, proceed, continue, keep going, pick up where we left off, or resume the last work product.
+description: Continue the immediately previous unfinished task in this thread without restating the original ask. Trigger on P, /p, /proceed, proceed, continue, keep going, pick up where we left off, or resume the last work product.
 metadata:
   type: workflow
   version: "1.0"
@@ -25,7 +25,7 @@ Resume the last incomplete job in this conversation. Do not wait for the user to
 2. Do the next concrete step. Prefer finishing the deliverable over explaining what you would do.
 3. Reuse existing artifacts in /home/workdir/artifacts and prior skill outputs. Do not restart from a blank page unless the prior run is unusable.
 4. If the prior run stopped on an error, fix that error and continue.
-5. If the prior run was waiting on a tool, connector, or user choice, take the default that best completes the last stated goal and state the assumption in one line.
+5. For ordinary reversible preferences, use the best safe default and state the assumption. Do not bypass required authorization, consent, access restrictions, or real external blockers.
 
 ## Do not
 
@@ -39,4 +39,4 @@ Resume the last incomplete job in this conversation. Do not wait for the user to
 Say there is no prior unfinished task in this thread and ask what to start. Do not guess a project from memory.
 
 ## Mandatory /disabled composition for P
-Whenever the user sends `P` (case-insensitive), `/p`, or `/proceed`, invoke the accessibility-first operating rules of `skills/disabled/SKILL.md` BEFORE continuing the prior task. Treat this as composed behavior: /disabled accommodations + /proceed continuation, not replacement of the pending task. Do not automatically output the historical fixed quoted phrase unless explicitly requested. Preserve security, consent, and higher-priority constraints.
+Whenever the user sends `P` (case-insensitive), `/p`, `/proceed`, or explicit DPuC continuation, invoke the accessibility-first operating rules of `skills/disabled/SKILL.md` BEFORE continuing the prior task. Treat this as composed behavior: /disabled accommodations + /proceed continuation, not replacement of the pending task. Do not automatically output the historical fixed quoted phrase unless explicitly requested. Preserve security, consent, and higher-priority constraints.

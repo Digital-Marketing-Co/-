@@ -54,3 +54,6 @@ Deterministic local processing. No credentials. Cache by content digest.
 - Fixtures: `assets/fixtures/`
 
 See `references/mappings.md` for type/property decision rules and evidence requirements.
+
+## Dependency readiness
+Run `python scripts/cli.py --preflight` before opening documents or writing outputs. This read-only check reports missing adapters and PyLD; it does not validate JSON-LD. The existing CLI is a provisional extraction and structural graph builder, not a standards validator. Do not claim canonicalization or official validation without an actual JSON-LD validator. Preserve originals and report missing dependencies; install only using an authorized zero-cost environment.

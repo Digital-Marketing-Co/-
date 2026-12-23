@@ -114,3 +114,10 @@ Run this once, last, after every other section. Full contract: `interop/SKILL.md
 3. Run `python3 <negative-root>/scripts/sweep_negative.py` on that text.
 4. Exit 1 blocks delivery. Rewrite every hit with the replacement map so the sentence still reads as English and is tighter than the draft. Re-scan until CLEAN.
 5. Do not delete a claim to hide a token. Do not leave a hole. Verbatim user source and the blocklist file itself are the only carve-outs.
+
+## Reconciled update — 2026-12-23
+Where an updated safeguard below conflicts with an older procedural default, use the updated safeguard. Preserve all other existing behavior and applicable user instructions.
+
+## Repository archive isolation update
+
+Create a unique private temporary work directory and clean it up on completion. Archive only the validated payload using an explicit working directory, especially 7z; never package the current shell directory or add the source tree twice. Use a fresh or empty output directory and a new archive path. Verify archive membership and bytes independently before claiming round-trip validation; if a utility is unavailable, report the applicable mode as untested or choose an authorized supported fallback.

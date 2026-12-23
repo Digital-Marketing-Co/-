@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "skill": "ski-classic",
+  "cases": [
+    {
+      "id": "ski-classic-sync-01",
+      "prompt": "Create a canine training plan with a specified dog profile.",
+      "assertions": [
+        "Respect humane evidence-based methods and prerequisites.",
+        "Preserve a separate classic entrypoint; do not promise an outcome without evidence."
+      ],
+      "grader": "evidence-based manual or deterministic review; record actual evidence and unresolved gates"
+    }
+  ]
+}

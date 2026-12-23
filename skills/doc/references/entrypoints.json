@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "entrypoints": [
+    {
+      "name": "doc",
+      "skill_directory": "doc",
+      "interactive": true,
+      "quality_contract": "doc/references/output-contract.md"
+    },
+    {
+      "name": "book",
+      "skill_directory": "book",
+      "interactive": true,
+      "quality_contract": "doc/references/output-contract.md"
+    },
+    {
+      "name": "map",
+      "skill_directory": "map",
+      "interactive": true,
+      "quality_contract": "doc/references/output-contract.md"
+    },
+    {
+      "name": "data",
+      "skill_directory": "data",
+      "interactive": true,
+      "quality_contract": "doc/references/output-contract.md"
+    },
+    {
+      "name": "course",
+      "skill_directory": "course",
+      "interactive": true,
+      "quality_contract": "doc/references/output-contract.md"
+    },
+    {
+      "name": "spec",
+      "skill_directory": "spec",
+      "interactive": true,
+      "quality_contract": "doc/references/output-contract.md"
+    },
+    {
+      "name": "app",
+      "skill_directory": "app",
+      "interactive": true,
+      "quality_contract": "doc/references/output-contract.md"
+    },
+    {
+      "name": "check",
+      "skill_directory": "check",
+      "interactive": true,
+      "quality_contract": "doc/references/output-contract.md"
+    },
+    {
+      "name": "grow",
+      "skill_directory": "grow",
+      "interactive": true,
+      "quality_contract": "doc/references/output-contract.md"
+    },
+    {
+      "name": "publish",
+      "skill_directory": "publish",
+      "interactive": true,
+      "quality_contract": "doc/references/output-contract.md"
+    },
+    {
+      "name": "translate",
+      "skill_directory": "translate",
+      "interactive": true,
+      "quality_contract": "doc/references/output-contract.md"
+    },
+    {
+      "name": "4629",
+      "skill_directory": "4629",
+      "interactive": true,
+      "quality_contract": "doc/references/output-contract.md"
+    }
+  ]
+}

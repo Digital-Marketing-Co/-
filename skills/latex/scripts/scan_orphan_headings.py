@@ -27,7 +27,7 @@ def page_text(pdf: Path, n: int) -> str:
         text=True,
     )
     if r.returncode != 0:
-        return ""
+        raise ValueError(f"pdftotext failed on page {n}")
     return r.stdout
 
 
@@ -83,7 +83,11 @@ def scan(pdf: Path) -> list[str]:
     if n_pages <= 0:
         return [f"{pdf}: pdfinfo failed"]
     for n in range(1, n_pages + 1):
-        lines = content_lines(page_text(pdf, n))
+        try:
+            lines = content_lines(page_text(pdf, n))
+        except (OSError, ValueError) as exc:
+            hits.append(f"{pdf} p.{n}: extraction failed: {exc}")
+            continue
         if not lines:
             continue
         last = lines[-1]

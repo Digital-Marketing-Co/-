@@ -1,0 +1,13 @@
+interface:
+  display_name: Shortcode Archive
+  short_description: Create prompt shortcuts and discover repeated instructions
+  default_prompt: Use $shortcode-archive to inspect preserved shortcode definitions.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: false

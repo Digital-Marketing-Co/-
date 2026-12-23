@@ -1,6 +1,19 @@
 #!/usr/bin/env python3
+
 """Fail-closed render gate: no raw TeX/KaTeX/AMS on a visible page; intended glyphs only; every display plate has ITQE."""
 from __future__ import annotations
+from pathlib import Path as _SkillPath
+def _resolve_skill(name):
+    base = _SkillPath(__file__).resolve().parents[2]
+    canonical = base / name / 'SKILL.md'
+    if canonical.is_file():
+        return canonical.parent
+    for file in base.glob('skill-*/SKILL.md'):
+        head = file.read_text(encoding='utf-8', errors='replace').splitlines()[:6]
+        if any(line.strip() == f'name: {name}' for line in head):
+            return file.parent
+    raise FileNotFoundError(f'Function not available: {name}')
+
 
 import argparse
 import json
@@ -9,7 +22,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-LATEX_SCAN = Path("/home/workdir/.grok/skills/latex/scripts/scan_raw_tex.py")
+LATEX_SCAN = (_resolve_skill("latex") / "scripts/scan_raw_tex.py")
 ITQE_KEYS = ("identifier", "term", "quantity", "explanation")
 GREEK_SPELL = re.compile(
     r"^(theta|lambda|sigma|tau|phi|varphi|omega|alpha|beta|gamma|delta|epsilon|nabla|pi|mu|nu|xi|psi|chi|eta|zeta|iota|kappa|rho|upsilon)(_[A-Za-z0-9]+)?$",
@@ -77,6 +90,8 @@ def check_equation_objects(obj, pointer: str, hits: list[str]) -> None:
                         hits.append(f"{pointer}/itqe/{i}: blank {key}")
                         continue
                     text = str(val)
+                    if key == "identifier" and re.search(r"(?:[A-Za-z0-9]_|[A-Za-z0-9]\^)(?:$|[A-Za-z0-9]|\{\})", text.strip()):
+                        hits.append(f"{pointer}/itqe/{i}/identifier: malformed or unrendered script")
                     if key == "identifier" and GREEK_SPELL.match(text.strip()):
                         hits.append(f"{pointer}/itqe/{i}/identifier: Latin stand-in {text!r} — print the glyph")
                     if MISSING_GLYPH.search(text):
@@ -114,15 +129,17 @@ def scan_json_file(path: Path) -> list[str]:
     hits: list[str] = []
     try:
         data = json.loads(path.read_text(encoding="utf-8"))
-    except Exception:
-        return hits
+    except (OSError, UnicodeError, json.JSONDecodeError):
+        return [f"{path}: unreadable or invalid JSON"]
     check_equation_objects(data, str(path), hits)
     return hits
 
 
 def walk_json(root: Path) -> list[str]:
     hits: list[str] = []
-    paths = [root] if root.is_file() else list(root.rglob("*.json"))
+    if not root.exists():
+        return [f"{root}: input missing"]
+    paths = [root] if root.is_file() and root.suffix.lower() == ".json" else [] if root.is_file() else list(root.rglob("*.json"))
     skip = {".git", "__pycache__", "node_modules"}
     for p in paths:
         if any(part in skip for part in p.parts):
@@ -140,11 +157,10 @@ def main() -> int:
     args = ap.parse_args()
     root = Path(args.root).resolve()
     pdfs = [Path(p).resolve() for p in args.also_pdf]
-    if root.suffix.lower() == ".pdf":
-        pdfs.append(root)
-        scan_root = root.parent
-    else:
-        scan_root = root
+    if not root.exists() or any(not pdf.is_file() for pdf in pdfs):
+        print("scan_render_gate: FAIL (missing input)")
+        return 1
+    scan_root = root
 
     hits = run_latex_scan(scan_root if scan_root.exists() else root, pdfs)
     hits.extend(walk_json(root if root.suffix.lower() == ".json" else scan_root))

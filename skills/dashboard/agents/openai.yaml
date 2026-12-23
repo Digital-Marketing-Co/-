@@ -1,0 +1,17 @@
+interface:
+  display_name: dashboard
+  short_description: 'Dashboard (Dash, dash, DB, Db, db): an evidence-grounded, interactive,
+
+    holographic-style, multidimensional command center for any project, hierarchy,
+    workflow,
+
+    or dataset.'
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

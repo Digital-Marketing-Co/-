@@ -319,3 +319,16 @@ Never truncate a document, chapter, section, or bibliography for length, token, 
 - Forensic note: record the pre- and post-update sizes, the missing headings, and the skill that last wrote the file.
 - This rule overrides any implicit length limit. Exhaustive expansion is the default.
 
+## Reconciled update — 2026-12-23
+Where an updated safeguard below conflicts with an older procedural default, use the updated safeguard. Preserve all other existing behavior and applicable user instructions.
+
+## Repository rendering safeguards — 2026-11-16
+
+Apply these after the final artifact is exported, without replacing the existing raw-TeX and intended-glyph checks.
+
+- Inventory every math expression, including figures, tables, and captions. Parse each source expression with its real renderer; reject trailing caret/underscore, empty script groups, missing operands, and unbalanced braces. Do not invent missing operands. Preserve immutable original source and use explicit braces for multi-character indices.
+- Render and check every page, native equation object, and applicable HTML/MathML for malformed or clipped scripts and missing glyphs, including author-name diacritics. Raw source in explicitly requested code or literal examples is not a typesetting defect; distinguish that context in manual review.
+- Use the installed ITQE Function first for symbol/operator/index/unit coverage and LaTeX second for correct final rendering. Re-export and repeat both after a repair. Record NOT APPLICABLE only after a verified no-math inventory.
+- Inspect heading/body continuity and review the actual final pages against the accepted outline, equations, references, and requested content. Compare pre/post counts and investigate missing sections; do not treat counts alone as proof. Allow text to wrap and pages to grow; never conceal omitted content.
+- Run the added local heuristic helpers on scoped finished material: `python scripts/scan_orphan_headings.py --pdf FILE` and `python scripts/scan_unrendered_ops.py FILE`. These are review signals; titles, acronyms, literal code, URLs, and units may need human-context classification. Unreadable inputs block assessment. Do not scan unrelated directories or expose private extracted text.
+- Require two independently evidenced complete applicable QA passes on the current revision. Missing tooling or unresolved regressions remain blocked.

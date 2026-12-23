@@ -79,10 +79,12 @@ def scan_file(path: Path) -> list[str]:
     suffix = path.suffix.lower()
     if suffix in SKIP_SUFFIX or suffix in SOURCE_OK:
         return []
+    if suffix == ".pdf":
+        return scan_pdf_pages(path)
     try:
         raw = path.read_text(encoding="utf-8", errors="replace")
-    except Exception:
-        return []
+    except (OSError, UnicodeError):
+        return [f"{path}: read failed"]
     if suffix == ".json":
         try:
             data = json.loads(raw)
@@ -91,8 +93,6 @@ def scan_file(path: Path) -> list[str]:
         hits: list[str] = []
         walk_json_strings(data, "", hits, str(path))
         return hits
-    if suffix == ".pdf":
-        return scan_pdf_pages(path)
     return scan_text(str(path), raw, allow_source=False)
 
 
@@ -130,6 +130,8 @@ def scan_pdf_pages(pdf: Path) -> list[str]:
 
 def walk(root: Path) -> list[str]:
     hits: list[str] = []
+    if not root.exists():
+        return [f"{root}: input missing"]
     paths = [root] if root.is_file() else [p for p in root.rglob("*") if p.is_file()]
     for p in paths:
         if any(part in SKIP_DIR for part in p.parts):

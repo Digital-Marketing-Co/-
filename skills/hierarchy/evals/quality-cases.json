@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "skill": "hierarchy",
+  "cases": [
+    {
+      "id": "hierarchy-sync-01",
+      "prompt": "H∞{Public transit: expand each mode recursively and rank by defined metric}",
+      "assertions": [
+        "Parse balanced payload and ranking metric.",
+        "Preserve evidence labels, deduplicate graph and disclose bounded coverage."
+      ],
+      "grader": "evidence-based manual or deterministic review; record actual evidence and unresolved gates"
+    }
+  ]
+}

@@ -192,7 +192,7 @@ def pack(tree: Path, dest: Path, container: str, profile: str) -> Path:
 def main() -> int:
     ap = argparse.ArgumentParser(prog="compress")
     ap.add_argument("--input", required=True)
-    ap.add_argument("--out", default="/home/workdir/artifacts/compressed-files")
+    ap.add_argument("--out", default="./artifacts/compressed-files")
     ap.add_argument("--container", default="directory")
     ap.add_argument("--profile", default="default")
     args = ap.parse_args()
@@ -208,8 +208,9 @@ def main() -> int:
     originals = work / "input-originals"
     working = work / "working"
     out_tree = Path(args.out)
-    if out_tree.exists() and out_tree.is_dir() and args.container == "directory":
-        pass
+    if out_tree.exists() and (not out_tree.is_dir() or any(out_tree.iterdir())):
+        print("Choose a new or empty output directory to avoid mixing previous data.", file=sys.stderr)
+        return 2
     out_tree.mkdir(parents=True, exist_ok=True)
     payload = out_tree / "payload"
     payload.mkdir(parents=True, exist_ok=True)
@@ -286,6 +287,9 @@ def main() -> int:
             "tar.zst": ".tar.zst",
         }.get(container, ".zip")
         package_path = out_tree.parent / f"compressed-files{ext}"
+        if package_path.exists():
+            print("Archive destination already exists; select a fresh output parent.", file=sys.stderr)
+            return 2
         # pack payload tree
         if container == "zip":
             base = str(package_path)[:-4]
@@ -300,7 +304,7 @@ def main() -> int:
             shutil.make_archive(base, "tar", root_dir=payload)
             package_path = Path(base + ".tar")
         elif container == "7z" and which("7z"):
-            run(["7z", "a", "-mx=9", str(package_path), f"{payload}/."], timeout=300)
+            subprocess.run(["7z", "a", "-mx=9", str(package_path.resolve()), "."], cwd=payload, stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=300, check=True)
         elif container == "tar.zst" and which("zstd"):
             tar_tmp = Path(str(package_path).replace(".tar.zst", ".tar"))
             shutil.make_archive(str(tar_tmp)[:-4], "tar", root_dir=payload)

@@ -4,6 +4,7 @@ Schemata extraction and JSON-LD graph builder.
 Deterministic local processing for document-to-Schema.org conversion.
 """
 import argparse
+import importlib.util
 import hashlib
 import json
 import os
@@ -148,11 +149,18 @@ def build_document_graph(extraction: dict, canonical: str | None = None) -> dict
 
 def main():
     parser = argparse.ArgumentParser(description="Schemata CLI: document to Schema.org JSON-LD")
-    parser.add_argument("inputs", nargs="+", help="Input document paths")
+    parser.add_argument("inputs", nargs="*", help="Input document paths")
     parser.add_argument("-o", "--output", default="./schemata-out", help="Output directory")
     parser.add_argument("--canonical", action="append", default=[], help="canonical=path=url mappings")
     parser.add_argument("--validate-only", action="store_true")
+    parser.add_argument("--preflight", action="store_true", help="Read-only dependency readiness check")
     args = parser.parse_args()
+    if args.preflight:
+        missing = [name for name in ("pdfplumber", "docx", "bs4", "pyld") if importlib.util.find_spec(name) is None]
+        print(json.dumps({"status": "BLOCKED" if missing else "READY", "missing": missing, "note": "Dependency readiness only; not JSON-LD validation."}))
+        return 1 if missing else 0
+    if not args.inputs:
+        parser.error("input documents are required unless using --preflight")
 
     out = Path(args.output)
     out.mkdir(parents=True, exist_ok=True)
@@ -204,4 +212,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

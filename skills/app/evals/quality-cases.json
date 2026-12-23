@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "skill": "app",
+  "cases": [
+    {
+      "id": "app-sync-01",
+      "prompt": "Build an accessible mobile app from an approved feature brief.",
+      "assertions": [
+        "Preserve existing project requirements and reuse intake choices.",
+        "Inspect mobile and keyboard flows; distinguish implemented, tested and deployed."
+      ],
+      "grader": "evidence-based manual or deterministic review; record actual evidence and unresolved gates"
+    }
+  ]
+}
