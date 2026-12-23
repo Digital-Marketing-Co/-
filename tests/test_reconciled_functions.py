@@ -1,5 +1,6 @@
 """Regression checks for the reconciled portable Function implementations."""
 import json
+import hashlib
 import os
 from pathlib import Path
 import subprocess
@@ -40,6 +41,23 @@ class ReconciledFunctions(unittest.TestCase):
             result = subprocess.run([sys.executable, str(SKILLS / "schemata/scripts/cli.py"),
                                      "--preflight", "-o", str(output)], text=True, capture_output=True)
             self.assertIn(result.returncode, (0, 1), result.stderr)
+            report = json.loads(result.stdout)
+            self.assertEqual(report["status"], "BLOCKED" if report["missing"] else "READY")
+            self.assertFalse(output.exists())
+
+    def test_schemata_pinned_vocabulary_and_full_preflight(self):
+        directory = SKILLS / "schemata"
+        ref = directory / "references"
+        provenance = json.loads((ref / "vocabulary-provenance.json").read_text())
+        for name, metadata in provenance.items():
+            self.assertEqual(hashlib.sha256((ref / name).read_bytes()).hexdigest(),
+                             metadata["sha256"])
+        with tempfile.TemporaryDirectory() as tmp:
+            output = Path(tmp) / "output"
+            result = subprocess.run([sys.executable, str(directory / "scripts/schemata.py"),
+                                     "--preflight", "--output", str(output)],
+                                    text=True, capture_output=True)
+            self.assertIn(result.returncode, (0, 2), result.stderr)
             report = json.loads(result.stdout)
             self.assertEqual(report["status"], "BLOCKED" if report["missing"] else "READY")
             self.assertFalse(output.exists())
