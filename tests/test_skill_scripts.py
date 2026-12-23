@@ -21,8 +21,8 @@ def load(skill, script):
     return module
 
 class ForwardFixtures(unittest.TestCase):
-    def test_format_self_test_and_whitespace(self):
-        mod = load('format', 'format_case')
+    def test_case_self_test_and_whitespace(self):
+        mod = load('case', 'format_case')
         self.assertEqual(mod.self_test(), 0)
         # Default mode replaces punctuation; --keep preserves it.
         self.assertEqual(mod.transform_text('  hELLO\nworld!', 'pc'), '  Hello\nWorld ')
