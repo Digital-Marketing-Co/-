@@ -11,3 +11,8 @@ metadata:
 Discover defects in the authorized scope; prioritize security and dependency blockers; reproduce, repair minimally, and verify with independent tests. Preserve legacy aliases and unrelated changes. Invoke VE for dependency issues and the existing universal QA and Perfect contract for acceptance. Never recursively invoke the orchestrator; stop on verified closure or bounded blocker.
 
 Use bounded iterations, evidence-backed acceptance and zero paid inference credits. Shared QA: skills/qa-universal/SKILL.md and tools/perfect-qa/PERFECT_CONTRACT.md.
+
+
+## Shared artifact retrieval gate
+
+For actual linked deliverables produced by an authorized workflow, apply the [global artifact persistence, retrieval and link integrity protocol](../qa-universal/references/artifact-persistence.md) once. Preserve exact original content and applicable Function behavior. Prompt-only transformations retain their existing output contract. Record actual persistence, access and readback evidence separately from proposed changes or local tests; fail closed on unresolved checks. No duplicate workflow, unapproved publishing or automatic deletion.
