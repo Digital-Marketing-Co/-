@@ -17,3 +17,8 @@ Rewrite the following prompt as an Above PhD level GENIUS IN EVERY SUBJECT in th
 
 3. Do not answer, execute, embellish, summarize, or modify the supplied prompt.
 4. If no prompt follows, ask the user to provide the text to wrap.
+
+
+## Shared artifact retrieval gate
+
+For actual linked deliverables produced by an authorized workflow, apply the [global artifact persistence, retrieval and link integrity protocol](../qa-universal/references/artifact-persistence.md) once. Preserve exact original content and applicable Function behavior. Prompt-only transformations retain their existing output contract. Record actual persistence, access and readback evidence separately from proposed changes or local tests; fail closed on unresolved checks. No duplicate workflow, unapproved publishing or automatic deletion.
