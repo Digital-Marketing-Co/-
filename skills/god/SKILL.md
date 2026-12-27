@@ -42,3 +42,8 @@ For document acceptance, optionally run the bundled local artifact inventory,
 coverage and PDF layout/render tools under `scripts/`. Inspect their CLI
 inputs before use and bind results to the final artifact. They complement
 independent visual review and cannot establish export quality alone.
+
+
+## Shared artifact retrieval gate
+
+For actual linked deliverables produced by an authorized workflow, apply the [global artifact persistence, retrieval and link integrity protocol](../qa-universal/references/artifact-persistence.md) once. Preserve exact original content and applicable Function behavior. Prompt-only transformations retain their existing output contract. Record actual persistence, access and readback evidence separately from proposed changes or local tests; fail closed on unresolved checks. No duplicate workflow, unapproved publishing or automatic deletion.
