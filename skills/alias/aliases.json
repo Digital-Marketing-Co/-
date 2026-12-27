@@ -1,6 +1,11 @@
 {
   "schema_version": 1,
   "aliases": {
-    "format": "case"
+    "6429": "perfect",
+    "format": "case",
+    "per": "perfect",
+    "prf": "perfect",
+    "prfc": "perfect",
+    "prfct": "perfect"
   }
 }
