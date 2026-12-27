@@ -94,3 +94,8 @@ For every applicable generated or modified artifact, invoke the canonical shared
 
 ## Hardened local ledger
 Use the v3 local ledger with full-chain verification before batch append, bounded event size and nesting, and sensitive-data redaction. Treat local hashes as tamper evidence, not independent immutability or remote deployment. Use external signed checkpoints only with authorization. See [local ledger](references/local-ledger.md).
+
+
+## Shared artifact retrieval gate
+
+For actual linked deliverables produced by an authorized workflow, apply the [global artifact persistence, retrieval and link integrity protocol](../qa-universal/references/artifact-persistence.md) once. Preserve exact original content and applicable Function behavior. Prompt-only transformations retain their existing output contract. Record actual persistence, access and readback evidence separately from proposed changes or local tests; fail closed on unresolved checks. No duplicate workflow, unapproved publishing or automatic deletion.
