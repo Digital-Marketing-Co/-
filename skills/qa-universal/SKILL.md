@@ -62,3 +62,8 @@ Read `references/year-9629-design-system.md` and `references/document-test-matri
 
 ## Global Function quality policy (2.0.0)
 Apply [the shared quality orchestration policy](references/function-quality-orchestration.md) once across each authorized Function run. This defines historical recovery, authoritative primary-source/PDF preference, source-key citation re-enumeration, one shared interactive interface, PDF-default suitable deliverables, and actual zero-cost quality optimization. Use the local `scripts/quality_optimizer.py` only with reviewed structured records; its deterministic ranker and synthetic self-test are executable, but training on user data or enabling learned weights requires the evidence and approval gate. Do not invent a model or claim every application automatically uses this policy.
+
+
+## Shared artifact retrieval gate
+
+For actual linked deliverables produced by an authorized workflow, apply the [global artifact persistence, retrieval and link integrity protocol](references/artifact-persistence.md) once. Preserve exact original content and applicable Function behavior. Prompt-only transformations retain their existing output contract. Record actual persistence, access and readback evidence separately from proposed changes or local tests; fail closed on unresolved checks. No duplicate workflow, unapproved publishing or automatic deletion.
