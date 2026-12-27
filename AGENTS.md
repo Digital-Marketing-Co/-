@@ -1,5 +1,9 @@
 # Repository instructions
 
+## Mandatory global artifact delivery and retrieval gate (v1.0.0)
+
+Before exposing any artifact or linked deliverable, apply [GLOBAL ARTIFACT PERSISTENCE, RETRIEVAL AND LINK INTEGRITY PROTOCOL](skills/qa-universal/references/artifact-persistence.md). This repository-scoped gate applies to every Function and supported format, including GOD, PERFECT, GENIUS, GLOBAL, OUTPUT, QA/VQA, FixAll, COMPLETE and ERROR-LEARNING, whether implemented here or on a host. Require validated source, authenticated persistent storage, identity/access and retrieval verification, exact-byte comparison where supported, and truthful blocked status. Respect host and platform rules; use only authorized private fallback and never publish personal data or delete files without consent. Do not claim host-wide activation without verification.
+
 The user designates this repository as the canonical source for the newest code of every skill represented under `skills/`. Apply this preference across all skills, not only `/p`.
 
 ## Universal Function quality, evidence, interaction and optimization (mandatory; v2.0.0)
