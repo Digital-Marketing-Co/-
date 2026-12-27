@@ -30,7 +30,7 @@ Do not overwrite bundled host docx, pdf, xlsx, pptx, or ffmpeg skills. The custo
 1. Finish task-specific checks; open and inspect the actual final output. Check text, images, equations, notes, links, page geometry, and applicable accessibility requirements.
 2. Resolve `negative`; scan generated visible prose, captions, filenames, and alt text once. Preserve verified quotations, technical identifiers, executable source, source URLs, and actual proper names when changing them would falsify information. Report wording conflicts rather than corrupting data.
 3. Correct generated prose hits and repeat the scan. A failed or unrun required check must be reported. Do not label untested flows passed.
-4. Save using the host workflow, verify availability, and provide the final file or revision link with remaining limits. Never claim a GitHub push installed a skill on another host.
+4. Apply the [global artifact persistence and retrieval protocol](../qa-universal/references/artifact-persistence.md) exactly once using the host workflow. Confirm persistent storage, object identity, access and readback; compare SHA-256 where supported. Provide only verified links, or accurately labeled temporary/inline fallback and blockers. Never claim a GitHub push installed a skill on another host.
 
 ## Shared table wrapping, uniqueness, and math immutability (v1.1, 2026-10-21)
 
