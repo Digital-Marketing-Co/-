@@ -25,6 +25,10 @@ For substantive interactive outputs, apply one designed interface when supported
 
 Default substantive research, reports, hierarchies, learning materials and other suitable reader-facing deliverables to a complete, accessible PDF plus editable source when useful, unless the user requests a different format or the task is inherently a code, data, application, media, or non-document operation. Offer the useful interactive view once; preserve requested non-PDF artifacts rather than replacing them with a PDF. For simple questions or maintenance actions, prefer the directly useful answer/status and avoid needless empty or duplicative PDFs; honor an explicit PDF request. Cite verified primary sources, render/inspect every page, fix clipping and unreadable material, verify the saved file opens, and persist through the supported file system/library before linking. If persistence or rendering fails, disclose that and give a copyable inline fallback. Do not claim an artifact was saved or an interface ran unless verified.
 
+## 4.1. Global artifact delivery gate
+
+Apply the [artifact persistence, retrieval and link integrity protocol](artifact-persistence.md) once for every artifact, including non-document outputs, with revision-bound evidence. It is mandatory for authorized applicable workflows and extends section 4; temporary links are not persistent storage. Continue only with verified retrieval and access, or disclose a blocker and permitted fallback. Do not claim successful persistent delivery merely from a file-generation, upload or preview result.
+
 ## 5. Local, evidence-gated optimization (QA and VQA)
 
 Optimize in this priority order:
