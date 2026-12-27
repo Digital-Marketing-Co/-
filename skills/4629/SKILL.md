@@ -5,6 +5,9 @@ description: Establish and apply an exceptionally futuristic, beautiful, authori
 
 # 4629 document design
 
+## Canonical invocation routing (2026-12-27)
+When invoked directly as /4629 or another historical PERFECT design alias, enter [PERFECT](../perfect/SKILL.md) once. When read by PERFECT as its historical design reference, do not invoke it again. Preserve this complete historical contract, its local resources and all existing references. /p remains Proceed; it resumes an active PERFECT run rather than dispatching an unrelated design task.
+
 ## Quality and capability additions
 
 Read [the task-specific quality profile](references/quality-profile.md) before execution. Use `evals/quality-cases.json` for regression scenarios; its assertions are acceptance criteria, not claims that tests have run. Shared path resolution and output rules live in `interop/SKILL.md`.
