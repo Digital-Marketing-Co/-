@@ -21,3 +21,8 @@ Report recovery, requirements, baseline, proposed changes, implementation, sourc
 
 ## Historical registry
 The historical totals (72 browser effects, 133 optical/engineering concepts, 528 recipes; 733 options) are recovery leads from the preserved legacy contract, not an authenticated enumeration. Preserve individual recovered IDs, origin, category, verification status and accessibility fallback. Do not invent missing entries or claim all effects implemented. Keep the legacy contract as the source of the detailed taxonomy until an actual registry is located and deduplicated.
+
+
+## Shared artifact retrieval gate
+
+For actual linked deliverables produced by an authorized workflow, apply the [global artifact persistence, retrieval and link integrity protocol](../qa-universal/references/artifact-persistence.md) once. Preserve exact original content and applicable Function behavior. Prompt-only transformations retain their existing output contract. Record actual persistence, access and readback evidence separately from proposed changes or local tests; fail closed on unresolved checks. No duplicate workflow, unapproved publishing or automatic deletion.
