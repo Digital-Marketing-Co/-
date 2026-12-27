@@ -2,6 +2,8 @@
 
 ## Sync log
 
+| 2026-12-27 | perfect | repo-to-hosts | a2504db | Restored canonical entry point, preserved 4629 contract, added offline resolver and revision-bound reporting; seven regression tests passed twice locally. Host activation and historical registry inventory remain unverified. |
+
 | 2026-12-25 | weekday-gather | checked | 50d6813 | Compared 50 installed Grok custom skills against main. Differences remain in compression, images, itqe, latex, proceed, prompt-engineer, format (renamed to case on repository) where repository copy is newer (from 2026-12-23 reconcile commit). No verified newer local skill text to push. No new skill folders. ChatGPT and Grok should use the repository copy for all shared skills. Do not overwrite bundled host skills. |
 
 | 2026-12-24 | weekday-gather | checked | f474304 | Compared 50 installed Grok custom skills against main. Differences detected in compression, images, itqe, latex, proceed, prompt-engineer, format where repository copy is newer (last updated 2026-12-23 reconcile commit). No verified newer local skill text to push. No new skill folders. ChatGPT and Grok should use the repository copy for all shared skills. Do not overwrite bundled host skills. |
