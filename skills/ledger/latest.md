@@ -2,6 +2,8 @@
 
 ## Sync log
 
+| 2026-12-27 | genius | repo-to-hosts | 324569f | Integrate shared artifact retrieval gate into /genius prompt wrapper referencing qa-universal protocol; Grok uses committed copy (newer complete version); ChatGPT must re-upload genius |
+
 | 2026-12-27 | shared artifact delivery | repo-to-hosts | 9c25853 | Added canonical persistence and retrieval protocol and offline adapter guard; integrated root, shared QA, interop, output and relevant Functions. 21 local regression tests passed twice; host-wide dispatch and provider adapters not deployed. |
 
 | 2026-12-27 | perfect | repo-to-hosts | a2504db | Restored canonical entry point, preserved 4629 contract, added offline resolver and revision-bound reporting; seven regression tests passed twice locally. Host activation and historical registry inventory remain unverified. |
