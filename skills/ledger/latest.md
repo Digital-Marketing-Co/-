@@ -2,6 +2,8 @@
 
 ## Sync log
 
+| 2026-12-27 | dodpredidential + HOLOVERSE | repo-to-hosts | see commit | Added DOD aliases, offline scene adapter, unique visual signature reservation and opt-in foreground contract; host activation and rendered site validation separate. |
+
 | 2026-12-27 | genius | repo-to-hosts | 324569f | Integrate shared artifact retrieval gate into /genius prompt wrapper referencing qa-universal protocol; Grok uses committed copy (newer complete version); ChatGPT must re-upload genius |
 
 | 2026-12-27 | shared artifact delivery | repo-to-hosts | 9c25853 | Added canonical persistence and retrieval protocol and offline adapter guard; integrated root, shared QA, interop, output and relevant Functions. 21 local regression tests passed twice; host-wide dispatch and provider adapters not deployed. |
