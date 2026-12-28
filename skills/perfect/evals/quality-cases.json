@@ -1,0 +1,31 @@
+{
+  "skill": "perfect",
+  "schema_version": 1,
+  "execution_status": "NOT TESTED",
+  "cases": [
+    {
+      "id": "alias-routing",
+      "prompt": "Resolve /PERFECT, /4629, /Prfct and /p with payloads.",
+      "assertions": [
+        "Aliases resolve to PERFECT with payload unchanged; /p routes to Proceed."
+      ],
+      "grader": "Run the existing PERFECT resolver regression tests."
+    },
+    {
+      "id": "revision-gate",
+      "prompt": "Submit a report containing stale or missing evidence.",
+      "assertions": [
+        "Stale or missing evidence blocks completion; QA and VQA need distinct inspection records."
+      ],
+      "grader": "Run the existing report tests and inspect revision-bound evidence."
+    },
+    {
+      "id": "visual-gates",
+      "prompt": "Apply PERFECT to a suitable visual deliverable.",
+      "assertions": [
+        "Use the 4629 design contract; verify actual rendered readability, accessibility and non-regression."
+      ],
+      "grader": "Inspect the rendered deliverable and evidence; no simulated pass."
+    }
+  ]
+}

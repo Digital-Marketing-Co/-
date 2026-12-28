@@ -2,6 +2,7 @@
   "schema_version": 1,
   "aliases": {
     "6429": "perfect",
+    "dod": "dodpredidential",
     "format": "case",
     "per": "perfect",
     "prf": "perfect",

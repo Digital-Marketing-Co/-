@@ -38,6 +38,10 @@ Observed in the build session. These are not guarantees for future changes:
 - `index.html` and `guide.html` both returned HTTP 200 from the local server.
 - Re-run `npx tsc --noEmit && npx vitest run && npm run build` after any change. Never claim passes you did not observe.
 
+## Optional DODpredidential extension
+
+For opt-in fictional apparition overlays, resolve [DODpredidential](../dodpredidential/SKILL.md). Use its offline scene adapter and quality checks. Keep the foreground decorative, preserve every scene, and require a separate rendered review before publication. No motion on load, no paid credits, and no real-person likeness or government affiliation.
+
 ## Integration note
 This skill and the standalone build do **not** change the live site. To add HOLOVERSE as `/apps/holoverse` on **digitalmarketingco.org**, do the work in the **managed app conversation** that owns that Next.js codebase. Follow master prompt §5 (Architecture), §15 (Phased Implementation), and §16 (Deployment / Rollback), and keep the `HOLOVERSE_ENABLED` feature flag.
 

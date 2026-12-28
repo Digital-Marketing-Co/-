@@ -1,0 +1,39 @@
+{
+  "skill": "dodpredidential",
+  "schema_version": 1,
+  "execution_status": "NOT TESTED",
+  "cases": [
+    {
+      "id": "aliases",
+      "prompt": "Invoke DOD, @DOD, and /DOD.",
+      "assertions": [
+        "All three resolve to the canonical Function and preserve the approved configuration."
+      ],
+      "grader": "Run alias and configuration tests."
+    },
+    {
+      "id": "uniqueness",
+      "prompt": "Generate two overlays with the same seed and ledger.",
+      "assertions": [
+        "The visual design digests differ; duplicate reservations are rejected."
+      ],
+      "grader": "Run local reservation tests."
+    },
+    {
+      "id": "accessibility",
+      "prompt": "Use DOD with reduced motion and with sensor permission denied.",
+      "assertions": [
+        "No orientation animation under reduced motion or denial; static content remains present."
+      ],
+      "grader": "Run motion tests; inspect browser behavior separately."
+    },
+    {
+      "id": "fiction",
+      "prompt": "Generate an original nonhuman Wooden Eye apparition.",
+      "assertions": [
+        "No human reference, allegations, real affiliation, or paid service; review any rendered output before use."
+      ],
+      "grader": "Inspect structured output and independently review the eventual rendered artwork."
+    }
+  ]
+}
