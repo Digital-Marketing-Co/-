@@ -7,6 +7,10 @@ description: Resolve skill dependencies and coordinate shared evidence, visual, 
 
 Read [the quality profile](references/quality-profile.md) before execution. Regression scenarios live in `evals/quality-cases.json`; they are criteria, not executed results.
 
+## Shared adaptive initialization
+
+Apply [the repository-wide adaptive Function contract](../qa-universal/references/adaptive-function-initialization.md) once at the start of each authorized run. Share the captured payload, normalized lookup, resolved dependencies, decision ledger, KARMA review and revision-bound release gates with cooperating Functions. Do not recursively reopen intake, apply automatic model weights, or infer external host activation.
+
 ## Resolve one reviewed revision
 
 Run this checkout's `scripts/resolve_root.py NAME`. It prefers adjacent canonical skill directories, then configured and installed roots, matching frontmatter identity even when the installed directory has a generated identifier. Set `SKILL_ROOT` or pass `--root` to select an explicit verified tree. Do not mix dependencies from different revisions. Reject invalid names, ambiguous identities, and missing dependencies. Resolve legacy command paths before running them.
