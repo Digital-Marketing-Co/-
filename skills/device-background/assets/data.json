@@ -1,0 +1,1862 @@
+{
+  "schema_version": 1,
+  "function_version": "2.0.0",
+  "snapshot": "2026-12-29",
+  "geo_source": "https://www.iso.org/iso-3166-country-codes.html",
+  "geographies": [
+    {
+      "id": "WORLD",
+      "name": "World",
+      "kind": "aggregate"
+    },
+    {
+      "id": "AF",
+      "name": "Afghanistan",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "AL",
+      "name": "Albania",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "DZ",
+      "name": "Algeria",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "AS",
+      "name": "American Samoa",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "AD",
+      "name": "Andorra",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "AO",
+      "name": "Angola",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "AI",
+      "name": "Anguilla",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "AQ",
+      "name": "Antarctica",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "AG",
+      "name": "Antigua and Barbuda",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "AR",
+      "name": "Argentina",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "AM",
+      "name": "Armenia",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "AW",
+      "name": "Aruba",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "AU",
+      "name": "Australia",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "AT",
+      "name": "Austria",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "AZ",
+      "name": "Azerbaijan",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "BS",
+      "name": "Bahamas",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "BH",
+      "name": "Bahrain",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "BD",
+      "name": "Bangladesh",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "BB",
+      "name": "Barbados",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "BY",
+      "name": "Belarus",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "BE",
+      "name": "Belgium",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "BZ",
+      "name": "Belize",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "BJ",
+      "name": "Benin",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "BM",
+      "name": "Bermuda",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "BT",
+      "name": "Bhutan",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "BO",
+      "name": "Bolivia",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "BQ",
+      "name": "Bonaire, Sint Eustatius and Saba",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "BA",
+      "name": "Bosnia and Herzegovina",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "BW",
+      "name": "Botswana",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "BV",
+      "name": "Bouvet Island",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "BR",
+      "name": "Brazil",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "IO",
+      "name": "British Indian Ocean Territory",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "BN",
+      "name": "Brunei Darussalam",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "BG",
+      "name": "Bulgaria",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "BF",
+      "name": "Burkina Faso",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "BI",
+      "name": "Burundi",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "CV",
+      "name": "Cabo Verde",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "KH",
+      "name": "Cambodia",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "CM",
+      "name": "Cameroon",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "CA",
+      "name": "Canada",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "KY",
+      "name": "Cayman Islands",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "CF",
+      "name": "Central African Republic",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "TD",
+      "name": "Chad",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "CL",
+      "name": "Chile",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "CN",
+      "name": "China",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "CX",
+      "name": "Christmas Island",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "CC",
+      "name": "Cocos (Keeling) Islands",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "CO",
+      "name": "Colombia",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "KM",
+      "name": "Comoros",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "CG",
+      "name": "Congo",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "CD",
+      "name": "Congo, The Democratic Republic of the",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "CK",
+      "name": "Cook Islands",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "CR",
+      "name": "Costa Rica",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "HR",
+      "name": "Croatia",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "CU",
+      "name": "Cuba",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "CW",
+      "name": "Curaçao",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "CY",
+      "name": "Cyprus",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "CZ",
+      "name": "Czechia",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "CI",
+      "name": "Côte d'Ivoire",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "DK",
+      "name": "Denmark",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "DJ",
+      "name": "Djibouti",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "DM",
+      "name": "Dominica",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "DO",
+      "name": "Dominican Republic",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "EC",
+      "name": "Ecuador",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "EG",
+      "name": "Egypt",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "SV",
+      "name": "El Salvador",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "GQ",
+      "name": "Equatorial Guinea",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "ER",
+      "name": "Eritrea",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "EE",
+      "name": "Estonia",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "SZ",
+      "name": "Eswatini",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "ET",
+      "name": "Ethiopia",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "FK",
+      "name": "Falkland Islands (Malvinas)",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "FO",
+      "name": "Faroe Islands",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "FJ",
+      "name": "Fiji",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "FI",
+      "name": "Finland",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "FR",
+      "name": "France",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "GF",
+      "name": "French Guiana",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "PF",
+      "name": "French Polynesia",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "TF",
+      "name": "French Southern Territories",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "GA",
+      "name": "Gabon",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "GM",
+      "name": "Gambia",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "GE",
+      "name": "Georgia",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "DE",
+      "name": "Germany",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "GH",
+      "name": "Ghana",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "GI",
+      "name": "Gibraltar",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "GR",
+      "name": "Greece",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "GL",
+      "name": "Greenland",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "GD",
+      "name": "Grenada",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "GP",
+      "name": "Guadeloupe",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "GU",
+      "name": "Guam",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "GT",
+      "name": "Guatemala",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "GG",
+      "name": "Guernsey",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "GN",
+      "name": "Guinea",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "GW",
+      "name": "Guinea-Bissau",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "GY",
+      "name": "Guyana",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "HT",
+      "name": "Haiti",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "HM",
+      "name": "Heard Island and McDonald Islands",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "VA",
+      "name": "Holy See (Vatican City State)",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "HN",
+      "name": "Honduras",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "HK",
+      "name": "Hong Kong",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "HU",
+      "name": "Hungary",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "IS",
+      "name": "Iceland",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "IN",
+      "name": "India",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "ID",
+      "name": "Indonesia",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "IR",
+      "name": "Iran",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "IQ",
+      "name": "Iraq",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "IE",
+      "name": "Ireland",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "IM",
+      "name": "Isle of Man",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "IL",
+      "name": "Israel",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "IT",
+      "name": "Italy",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "JM",
+      "name": "Jamaica",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "JP",
+      "name": "Japan",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "JE",
+      "name": "Jersey",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "JO",
+      "name": "Jordan",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "KZ",
+      "name": "Kazakhstan",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "KE",
+      "name": "Kenya",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "KI",
+      "name": "Kiribati",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "KW",
+      "name": "Kuwait",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "KG",
+      "name": "Kyrgyzstan",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "LA",
+      "name": "Laos",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "LV",
+      "name": "Latvia",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "LB",
+      "name": "Lebanon",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "LS",
+      "name": "Lesotho",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "LR",
+      "name": "Liberia",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "LY",
+      "name": "Libya",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "LI",
+      "name": "Liechtenstein",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "LT",
+      "name": "Lithuania",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "LU",
+      "name": "Luxembourg",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "MO",
+      "name": "Macao",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "MG",
+      "name": "Madagascar",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "MW",
+      "name": "Malawi",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "MY",
+      "name": "Malaysia",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "MV",
+      "name": "Maldives",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "ML",
+      "name": "Mali",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "MT",
+      "name": "Malta",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "MH",
+      "name": "Marshall Islands",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "MQ",
+      "name": "Martinique",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "MR",
+      "name": "Mauritania",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "MU",
+      "name": "Mauritius",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "YT",
+      "name": "Mayotte",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "MX",
+      "name": "Mexico",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "FM",
+      "name": "Micronesia, Federated States of",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "MD",
+      "name": "Moldova",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "MC",
+      "name": "Monaco",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "MN",
+      "name": "Mongolia",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "ME",
+      "name": "Montenegro",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "MS",
+      "name": "Montserrat",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "MA",
+      "name": "Morocco",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "MZ",
+      "name": "Mozambique",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "MM",
+      "name": "Myanmar",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "NA",
+      "name": "Namibia",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "NR",
+      "name": "Nauru",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "NP",
+      "name": "Nepal",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "NL",
+      "name": "Netherlands",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "NC",
+      "name": "New Caledonia",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "NZ",
+      "name": "New Zealand",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "NI",
+      "name": "Nicaragua",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "NE",
+      "name": "Niger",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "NG",
+      "name": "Nigeria",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "NU",
+      "name": "Niue",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "NF",
+      "name": "Norfolk Island",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "KP",
+      "name": "North Korea",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "MK",
+      "name": "North Macedonia",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "MP",
+      "name": "Northern Mariana Islands",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "NO",
+      "name": "Norway",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "OM",
+      "name": "Oman",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "PK",
+      "name": "Pakistan",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "PW",
+      "name": "Palau",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "PS",
+      "name": "Palestine, State of",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "PA",
+      "name": "Panama",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "PG",
+      "name": "Papua New Guinea",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "PY",
+      "name": "Paraguay",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "PE",
+      "name": "Peru",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "PH",
+      "name": "Philippines",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "PN",
+      "name": "Pitcairn",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "PL",
+      "name": "Poland",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "PT",
+      "name": "Portugal",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "PR",
+      "name": "Puerto Rico",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "QA",
+      "name": "Qatar",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "RO",
+      "name": "Romania",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "RU",
+      "name": "Russian Federation",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "RW",
+      "name": "Rwanda",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "RE",
+      "name": "Réunion",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "BL",
+      "name": "Saint Barthélemy",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "SH",
+      "name": "Saint Helena, Ascension and Tristan da Cunha",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "KN",
+      "name": "Saint Kitts and Nevis",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "LC",
+      "name": "Saint Lucia",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "MF",
+      "name": "Saint Martin (French part)",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "PM",
+      "name": "Saint Pierre and Miquelon",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "VC",
+      "name": "Saint Vincent and the Grenadines",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "WS",
+      "name": "Samoa",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "SM",
+      "name": "San Marino",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "ST",
+      "name": "Sao Tome and Principe",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "SA",
+      "name": "Saudi Arabia",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "SN",
+      "name": "Senegal",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "RS",
+      "name": "Serbia",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "SC",
+      "name": "Seychelles",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "SL",
+      "name": "Sierra Leone",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "SG",
+      "name": "Singapore",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "SX",
+      "name": "Sint Maarten (Dutch part)",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "SK",
+      "name": "Slovakia",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "SI",
+      "name": "Slovenia",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "SB",
+      "name": "Solomon Islands",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "SO",
+      "name": "Somalia",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "ZA",
+      "name": "South Africa",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "GS",
+      "name": "South Georgia and the South Sandwich Islands",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "KR",
+      "name": "South Korea",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "SS",
+      "name": "South Sudan",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "ES",
+      "name": "Spain",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "LK",
+      "name": "Sri Lanka",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "SD",
+      "name": "Sudan",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "SR",
+      "name": "Suriname",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "SJ",
+      "name": "Svalbard and Jan Mayen",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "SE",
+      "name": "Sweden",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "CH",
+      "name": "Switzerland",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "SY",
+      "name": "Syria",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "TW",
+      "name": "Taiwan",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "TJ",
+      "name": "Tajikistan",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "TZ",
+      "name": "Tanzania",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "TH",
+      "name": "Thailand",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "TL",
+      "name": "Timor-Leste",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "TG",
+      "name": "Togo",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "TK",
+      "name": "Tokelau",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "TO",
+      "name": "Tonga",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "TT",
+      "name": "Trinidad and Tobago",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "TN",
+      "name": "Tunisia",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "TM",
+      "name": "Turkmenistan",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "TC",
+      "name": "Turks and Caicos Islands",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "TV",
+      "name": "Tuvalu",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "TR",
+      "name": "Türkiye",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "UG",
+      "name": "Uganda",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "UA",
+      "name": "Ukraine",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "AE",
+      "name": "United Arab Emirates",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "GB",
+      "name": "United Kingdom",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "US",
+      "name": "United States",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "UM",
+      "name": "United States Minor Outlying Islands",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "UY",
+      "name": "Uruguay",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "UZ",
+      "name": "Uzbekistan",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "VU",
+      "name": "Vanuatu",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "VE",
+      "name": "Venezuela",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "VN",
+      "name": "Vietnam",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "VG",
+      "name": "Virgin Islands, British",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "VI",
+      "name": "Virgin Islands, U.S.",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "WF",
+      "name": "Wallis and Futuna",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "EH",
+      "name": "Western Sahara",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "YE",
+      "name": "Yemen",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "ZM",
+      "name": "Zambia",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "ZW",
+      "name": "Zimbabwe",
+      "kind": "ISO entry; sovereignty not implied"
+    },
+    {
+      "id": "AX",
+      "name": "Åland Islands",
+      "kind": "ISO entry; sovereignty not implied"
+    }
+  ],
+  "devices": [
+    {
+      "id": "iphone16promax",
+      "name": "iPhone 16 Pro Max",
+      "category": "mobile",
+      "manufacturer": "Apple",
+      "os": "iOS",
+      "width": 1320,
+      "height": 2868,
+      "capability": "sensor-capable; browser permission required",
+      "source": "https://support.apple.com/en-us/121032"
+    },
+    {
+      "id": "mobile",
+      "name": "Other smartphone / foldable",
+      "category": "mobile",
+      "manufacturer": "",
+      "os": "",
+      "width": null,
+      "height": null,
+      "capability": "verify model and OS",
+      "source": ""
+    },
+    {
+      "id": "desktop",
+      "name": "Desktop / laptop",
+      "category": "desktop",
+      "manufacturer": "",
+      "os": "",
+      "width": null,
+      "height": null,
+      "capability": "manual controls or verified sensors",
+      "source": ""
+    },
+    {
+      "id": "tablet",
+      "name": "Tablet",
+      "category": "tablet",
+      "manufacturer": "",
+      "os": "",
+      "width": null,
+      "height": null,
+      "capability": "verify model and OS",
+      "source": ""
+    },
+    {
+      "id": "tv",
+      "name": "Smart TV",
+      "category": "other",
+      "manufacturer": "",
+      "os": "",
+      "width": null,
+      "height": null,
+      "capability": "static default",
+      "source": ""
+    },
+    {
+      "id": "wearable",
+      "name": "Smartwatch / wearable",
+      "category": "other",
+      "manufacturer": "",
+      "os": "",
+      "width": null,
+      "height": null,
+      "capability": "OS restrictions; static default",
+      "source": ""
+    },
+    {
+      "id": "xr",
+      "name": "AR / VR headset",
+      "category": "other",
+      "manufacturer": "",
+      "os": "",
+      "width": null,
+      "height": null,
+      "capability": "requires compatible spatial tracking integration",
+      "source": ""
+    },
+    {
+      "id": "console",
+      "name": "Gaming console",
+      "category": "other",
+      "manufacturer": "",
+      "os": "",
+      "width": null,
+      "height": null,
+      "capability": "static default",
+      "source": ""
+    },
+    {
+      "id": "auto",
+      "name": "Automotive display",
+      "category": "other",
+      "manufacturer": "",
+      "os": "",
+      "width": null,
+      "height": null,
+      "capability": "static while moving",
+      "source": ""
+    },
+    {
+      "id": "signage",
+      "name": "Digital signage / photo frame",
+      "category": "other",
+      "manufacturer": "",
+      "os": "",
+      "width": null,
+      "height": null,
+      "capability": "static default",
+      "source": ""
+    },
+    {
+      "id": "eink",
+      "name": "E-ink display",
+      "category": "other",
+      "manufacturer": "",
+      "os": "",
+      "width": null,
+      "height": null,
+      "capability": "static default",
+      "source": ""
+    },
+    {
+      "id": "custom",
+      "name": "Other / custom device",
+      "category": "other",
+      "manufacturer": "",
+      "os": "",
+      "width": null,
+      "height": null,
+      "capability": "unknown; verify before enabling",
+      "source": ""
+    }
+  ],
+  "observations": [
+    {
+      "geo": "WORLD",
+      "metric": "web_traffic_share",
+      "period": "2026-11",
+      "scope": "platform-comparison",
+      "subject": "Mobile",
+      "value": 60.9,
+      "unit": "percent",
+      "source": "https://gs.statcounter.com/platform-market-share/desktop-mobile-tablet/worldwide",
+      "retrieved": "2026-12-29",
+      "coverage": "Statcounter measured web traffic for desktop, mobile and tablet; rounded, not devices or population.",
+      "status": "estimate"
+    },
+    {
+      "geo": "WORLD",
+      "metric": "web_traffic_share",
+      "period": "2026-11",
+      "scope": "platform-comparison",
+      "subject": "Desktop",
+      "value": 37.52,
+      "unit": "percent",
+      "source": "https://gs.statcounter.com/platform-market-share/desktop-mobile-tablet/worldwide",
+      "retrieved": "2026-12-29",
+      "coverage": "Statcounter measured web traffic for desktop, mobile and tablet; rounded, not devices or population.",
+      "status": "estimate"
+    },
+    {
+      "geo": "WORLD",
+      "metric": "web_traffic_share",
+      "period": "2026-11",
+      "scope": "platform-comparison",
+      "subject": "Tablet",
+      "value": 1.58,
+      "unit": "percent",
+      "source": "https://gs.statcounter.com/platform-market-share/desktop-mobile-tablet/worldwide",
+      "retrieved": "2026-12-29",
+      "coverage": "Statcounter measured web traffic for desktop, mobile and tablet; rounded, not devices or population.",
+      "status": "estimate"
+    },
+    {
+      "geo": "US",
+      "metric": "web_traffic_share",
+      "period": "2026-11",
+      "scope": "platform-comparison",
+      "subject": "Mobile",
+      "value": 46.64,
+      "unit": "percent",
+      "source": "https://gs.statcounter.com/platform-market-share/desktop-mobile-tablet/united-states-of-america",
+      "retrieved": "2026-12-29",
+      "coverage": "Statcounter measured web traffic for desktop, mobile and tablet; rounded, not devices or population.",
+      "status": "estimate"
+    },
+    {
+      "geo": "US",
+      "metric": "web_traffic_share",
+      "period": "2026-11",
+      "scope": "platform-comparison",
+      "subject": "Desktop",
+      "value": 51.19,
+      "unit": "percent",
+      "source": "https://gs.statcounter.com/platform-market-share/desktop-mobile-tablet/united-states-of-america",
+      "retrieved": "2026-12-29",
+      "coverage": "Statcounter measured web traffic for desktop, mobile and tablet; rounded, not devices or population.",
+      "status": "estimate"
+    },
+    {
+      "geo": "US",
+      "metric": "web_traffic_share",
+      "period": "2026-11",
+      "scope": "platform-comparison",
+      "subject": "Tablet",
+      "value": 2.16,
+      "unit": "percent",
+      "source": "https://gs.statcounter.com/platform-market-share/desktop-mobile-tablet/united-states-of-america",
+      "retrieved": "2026-12-29",
+      "coverage": "Statcounter measured web traffic for desktop, mobile and tablet; rounded, not devices or population.",
+      "status": "estimate"
+    },
+    {
+      "geo": "GB",
+      "metric": "web_traffic_share",
+      "period": "2026-11",
+      "scope": "platform-comparison",
+      "subject": "Mobile",
+      "value": 51.97,
+      "unit": "percent",
+      "source": "https://gs.statcounter.com/platform-market-share/desktop-mobile-tablet/united-kingdom",
+      "retrieved": "2026-12-29",
+      "coverage": "Statcounter measured web traffic for desktop, mobile and tablet; rounded, not devices or population.",
+      "status": "estimate"
+    },
+    {
+      "geo": "GB",
+      "metric": "web_traffic_share",
+      "period": "2026-11",
+      "scope": "platform-comparison",
+      "subject": "Desktop",
+      "value": 43.6,
+      "unit": "percent",
+      "source": "https://gs.statcounter.com/platform-market-share/desktop-mobile-tablet/united-kingdom",
+      "retrieved": "2026-12-29",
+      "coverage": "Statcounter measured web traffic for desktop, mobile and tablet; rounded, not devices or population.",
+      "status": "estimate"
+    },
+    {
+      "geo": "GB",
+      "metric": "web_traffic_share",
+      "period": "2026-11",
+      "scope": "platform-comparison",
+      "subject": "Tablet",
+      "value": 4.42,
+      "unit": "percent",
+      "source": "https://gs.statcounter.com/platform-market-share/desktop-mobile-tablet/united-kingdom",
+      "retrieved": "2026-12-29",
+      "coverage": "Statcounter measured web traffic for desktop, mobile and tablet; rounded, not devices or population.",
+      "status": "estimate"
+    },
+    {
+      "geo": "IN",
+      "metric": "web_traffic_share",
+      "period": "2026-11",
+      "scope": "platform-comparison",
+      "subject": "Mobile",
+      "value": 83.81,
+      "unit": "percent",
+      "source": "https://gs.statcounter.com/platform-market-share/desktop-mobile-tablet/india",
+      "retrieved": "2026-12-29",
+      "coverage": "Statcounter measured web traffic for desktop, mobile and tablet; rounded, not devices or population.",
+      "status": "estimate"
+    },
+    {
+      "geo": "IN",
+      "metric": "web_traffic_share",
+      "period": "2026-11",
+      "scope": "platform-comparison",
+      "subject": "Desktop",
+      "value": 15.58,
+      "unit": "percent",
+      "source": "https://gs.statcounter.com/platform-market-share/desktop-mobile-tablet/india",
+      "retrieved": "2026-12-29",
+      "coverage": "Statcounter measured web traffic for desktop, mobile and tablet; rounded, not devices or population.",
+      "status": "estimate"
+    },
+    {
+      "geo": "IN",
+      "metric": "web_traffic_share",
+      "period": "2026-11",
+      "scope": "platform-comparison",
+      "subject": "Tablet",
+      "value": 0.62,
+      "unit": "percent",
+      "source": "https://gs.statcounter.com/platform-market-share/desktop-mobile-tablet/india",
+      "retrieved": "2026-12-29",
+      "coverage": "Statcounter measured web traffic for desktop, mobile and tablet; rounded, not devices or population.",
+      "status": "estimate"
+    },
+    {
+      "geo": "BR",
+      "metric": "web_traffic_share",
+      "period": "2026-11",
+      "scope": "platform-comparison",
+      "subject": "Mobile",
+      "value": 50.24,
+      "unit": "percent",
+      "source": "https://gs.statcounter.com/platform-market-share/desktop-mobile-tablet/brazil",
+      "retrieved": "2026-12-29",
+      "coverage": "Statcounter measured web traffic for desktop, mobile and tablet; rounded, not devices or population.",
+      "status": "estimate"
+    },
+    {
+      "geo": "BR",
+      "metric": "web_traffic_share",
+      "period": "2026-11",
+      "scope": "platform-comparison",
+      "subject": "Desktop",
+      "value": 49.37,
+      "unit": "percent",
+      "source": "https://gs.statcounter.com/platform-market-share/desktop-mobile-tablet/brazil",
+      "retrieved": "2026-12-29",
+      "coverage": "Statcounter measured web traffic for desktop, mobile and tablet; rounded, not devices or population.",
+      "status": "estimate"
+    },
+    {
+      "geo": "BR",
+      "metric": "web_traffic_share",
+      "period": "2026-11",
+      "scope": "platform-comparison",
+      "subject": "Tablet",
+      "value": 0.39,
+      "unit": "percent",
+      "source": "https://gs.statcounter.com/platform-market-share/desktop-mobile-tablet/brazil",
+      "retrieved": "2026-12-29",
+      "coverage": "Statcounter measured web traffic for desktop, mobile and tablet; rounded, not devices or population.",
+      "status": "estimate"
+    },
+    {
+      "geo": "JP",
+      "metric": "web_traffic_share",
+      "period": "2026-11",
+      "scope": "platform-comparison",
+      "subject": "Mobile",
+      "value": 50.18,
+      "unit": "percent",
+      "source": "https://gs.statcounter.com/platform-market-share/desktop-mobile-tablet/japan",
+      "retrieved": "2026-12-29",
+      "coverage": "Statcounter measured web traffic for desktop, mobile and tablet; rounded, not devices or population.",
+      "status": "estimate"
+    },
+    {
+      "geo": "JP",
+      "metric": "web_traffic_share",
+      "period": "2026-11",
+      "scope": "platform-comparison",
+      "subject": "Desktop",
+      "value": 47.58,
+      "unit": "percent",
+      "source": "https://gs.statcounter.com/platform-market-share/desktop-mobile-tablet/japan",
+      "retrieved": "2026-12-29",
+      "coverage": "Statcounter measured web traffic for desktop, mobile and tablet; rounded, not devices or population.",
+      "status": "estimate"
+    },
+    {
+      "geo": "JP",
+      "metric": "web_traffic_share",
+      "period": "2026-11",
+      "scope": "platform-comparison",
+      "subject": "Tablet",
+      "value": 2.24,
+      "unit": "percent",
+      "source": "https://gs.statcounter.com/platform-market-share/desktop-mobile-tablet/japan",
+      "retrieved": "2026-12-29",
+      "coverage": "Statcounter measured web traffic for desktop, mobile and tablet; rounded, not devices or population.",
+      "status": "estimate"
+    },
+    {
+      "geo": "DE",
+      "metric": "web_traffic_share",
+      "period": "2026-11",
+      "scope": "platform-comparison",
+      "subject": "Mobile",
+      "value": 60,
+      "unit": "percent",
+      "source": "https://gs.statcounter.com/platform-market-share/desktop-mobile-tablet/germany",
+      "retrieved": "2026-12-29",
+      "coverage": "Statcounter measured web traffic for desktop, mobile and tablet; rounded, not devices or population.",
+      "status": "estimate"
+    },
+    {
+      "geo": "DE",
+      "metric": "web_traffic_share",
+      "period": "2026-11",
+      "scope": "platform-comparison",
+      "subject": "Desktop",
+      "value": 38.1,
+      "unit": "percent",
+      "source": "https://gs.statcounter.com/platform-market-share/desktop-mobile-tablet/germany",
+      "retrieved": "2026-12-29",
+      "coverage": "Statcounter measured web traffic for desktop, mobile and tablet; rounded, not devices or population.",
+      "status": "estimate"
+    },
+    {
+      "geo": "DE",
+      "metric": "web_traffic_share",
+      "period": "2026-11",
+      "scope": "platform-comparison",
+      "subject": "Tablet",
+      "value": 1.9,
+      "unit": "percent",
+      "source": "https://gs.statcounter.com/platform-market-share/desktop-mobile-tablet/germany",
+      "retrieved": "2026-12-29",
+      "coverage": "Statcounter measured web traffic for desktop, mobile and tablet; rounded, not devices or population.",
+      "status": "estimate"
+    },
+    {
+      "geo": "US",
+      "metric": "app_usage_rank",
+      "period": "2026-12-15",
+      "scope": "Android top free, all categories",
+      "subject": "Google Chrome",
+      "value": 1,
+      "unit": "rank",
+      "source": "https://www.similarweb.com/top-apps/google/top-free/",
+      "retrieved": "2026-12-29",
+      "coverage": "Similarweb public Android usage rank; top five only, not MAU, downloads or iOS.",
+      "status": "estimate"
+    },
+    {
+      "geo": "US",
+      "metric": "app_usage_rank",
+      "period": "2026-12-15",
+      "scope": "Android top free, all categories",
+      "subject": "Google Messages",
+      "value": 2,
+      "unit": "rank",
+      "source": "https://www.similarweb.com/top-apps/google/top-free/",
+      "retrieved": "2026-12-29",
+      "coverage": "Similarweb public Android usage rank; top five only, not MAU, downloads or iOS.",
+      "status": "estimate"
+    },
+    {
+      "geo": "US",
+      "metric": "app_usage_rank",
+      "period": "2026-12-15",
+      "scope": "Android top free, all categories",
+      "subject": "Google",
+      "value": 3,
+      "unit": "rank",
+      "source": "https://www.similarweb.com/top-apps/google/top-free/",
+      "retrieved": "2026-12-29",
+      "coverage": "Similarweb public Android usage rank; top five only, not MAU, downloads or iOS.",
+      "status": "estimate"
+    },
+    {
+      "geo": "US",
+      "metric": "app_usage_rank",
+      "period": "2026-12-15",
+      "scope": "Android top free, all categories",
+      "subject": "Facebook",
+      "value": 4,
+      "unit": "rank",
+      "source": "https://www.similarweb.com/top-apps/google/top-free/",
+      "retrieved": "2026-12-29",
+      "coverage": "Similarweb public Android usage rank; top five only, not MAU, downloads or iOS.",
+      "status": "estimate"
+    },
+    {
+      "geo": "US",
+      "metric": "app_usage_rank",
+      "period": "2026-12-15",
+      "scope": "Android top free, all categories",
+      "subject": "Samsung One UI Home",
+      "value": 5,
+      "unit": "rank",
+      "source": "https://www.similarweb.com/top-apps/google/top-free/",
+      "retrieved": "2026-12-29",
+      "coverage": "Similarweb public Android usage rank; top five only, not MAU, downloads or iOS.",
+      "status": "estimate"
+    },
+    {
+      "geo": "IN",
+      "metric": "app_usage_rank",
+      "period": "2026-11-09",
+      "scope": "Android top free, all categories",
+      "subject": "WhatsApp",
+      "value": 1,
+      "unit": "rank",
+      "source": "https://www.similarweb.com/top-apps/google/india/top-free/",
+      "retrieved": "2026-12-29",
+      "coverage": "Similarweb public Android usage rank; top five only, not MAU, downloads or iOS.",
+      "status": "estimate"
+    },
+    {
+      "geo": "IN",
+      "metric": "app_usage_rank",
+      "period": "2026-11-09",
+      "scope": "Android top free, all categories",
+      "subject": "YouTube",
+      "value": 2,
+      "unit": "rank",
+      "source": "https://www.similarweb.com/top-apps/google/india/top-free/",
+      "retrieved": "2026-12-29",
+      "coverage": "Similarweb public Android usage rank; top five only, not MAU, downloads or iOS.",
+      "status": "estimate"
+    },
+    {
+      "geo": "IN",
+      "metric": "app_usage_rank",
+      "period": "2026-11-09",
+      "scope": "Android top free, all categories",
+      "subject": "Instagram",
+      "value": 3,
+      "unit": "rank",
+      "source": "https://www.similarweb.com/top-apps/google/india/top-free/",
+      "retrieved": "2026-12-29",
+      "coverage": "Similarweb public Android usage rank; top five only, not MAU, downloads or iOS.",
+      "status": "estimate"
+    },
+    {
+      "geo": "IN",
+      "metric": "app_usage_rank",
+      "period": "2026-11-09",
+      "scope": "Android top free, all categories",
+      "subject": "Facebook",
+      "value": 4,
+      "unit": "rank",
+      "source": "https://www.similarweb.com/top-apps/google/india/top-free/",
+      "retrieved": "2026-12-29",
+      "coverage": "Similarweb public Android usage rank; top five only, not MAU, downloads or iOS.",
+      "status": "estimate"
+    },
+    {
+      "geo": "IN",
+      "metric": "app_usage_rank",
+      "period": "2026-11-09",
+      "scope": "Android top free, all categories",
+      "subject": "Phone by Google",
+      "value": 5,
+      "unit": "rank",
+      "source": "https://www.similarweb.com/top-apps/google/india/top-free/",
+      "retrieved": "2026-12-29",
+      "coverage": "Similarweb public Android usage rank; top five only, not MAU, downloads or iOS.",
+      "status": "estimate"
+    },
+    {
+      "geo": "GB",
+      "metric": "app_usage_rank",
+      "period": "2026-11-09",
+      "scope": "Android top free, all categories",
+      "subject": "Google Chrome",
+      "value": 1,
+      "unit": "rank",
+      "source": "https://www.similarweb.com/top-apps/google/united-kingdom/top-free/",
+      "retrieved": "2026-12-29",
+      "coverage": "Similarweb public Android usage rank; top five only, not MAU, downloads or iOS.",
+      "status": "estimate"
+    },
+    {
+      "geo": "GB",
+      "metric": "app_usage_rank",
+      "period": "2026-11-09",
+      "scope": "Android top free, all categories",
+      "subject": "WhatsApp",
+      "value": 2,
+      "unit": "rank",
+      "source": "https://www.similarweb.com/top-apps/google/united-kingdom/top-free/",
+      "retrieved": "2026-12-29",
+      "coverage": "Similarweb public Android usage rank; top five only, not MAU, downloads or iOS.",
+      "status": "estimate"
+    },
+    {
+      "geo": "GB",
+      "metric": "app_usage_rank",
+      "period": "2026-11-09",
+      "scope": "Android top free, all categories",
+      "subject": "Samsung One UI Home",
+      "value": 3,
+      "unit": "rank",
+      "source": "https://www.similarweb.com/top-apps/google/united-kingdom/top-free/",
+      "retrieved": "2026-12-29",
+      "coverage": "Similarweb public Android usage rank; top five only, not MAU, downloads or iOS.",
+      "status": "estimate"
+    },
+    {
+      "geo": "GB",
+      "metric": "app_usage_rank",
+      "period": "2026-11-09",
+      "scope": "Android top free, all categories",
+      "subject": "Google",
+      "value": 4,
+      "unit": "rank",
+      "source": "https://www.similarweb.com/top-apps/google/united-kingdom/top-free/",
+      "retrieved": "2026-12-29",
+      "coverage": "Similarweb public Android usage rank; top five only, not MAU, downloads or iOS.",
+      "status": "estimate"
+    },
+    {
+      "geo": "GB",
+      "metric": "app_usage_rank",
+      "period": "2026-11-09",
+      "scope": "Android top free, all categories",
+      "subject": "Gmail",
+      "value": 5,
+      "unit": "rank",
+      "source": "https://www.similarweb.com/top-apps/google/united-kingdom/top-free/",
+      "retrieved": "2026-12-29",
+      "coverage": "Similarweb public Android usage rank; top five only, not MAU, downloads or iOS.",
+      "status": "estimate"
+    }
+  ]
+}
