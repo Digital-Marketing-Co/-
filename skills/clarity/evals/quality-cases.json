@@ -1,0 +1,37 @@
+{
+  "skill": "clarity",
+  "schema_version": 1,
+  "execution_status": "NOT TESTED",
+  "cases": [
+    {
+      "id": "lexical-morphology",
+      "prompt": "Preview reversible word→term replacements across word, words, Word and WORD in accessible copy.",
+      "assertions": [
+        "Preserve original input and report Unicode offsets.",
+        "Show old forms struck through and proposed forms bold, with case/plural variants.",
+        "Do not rewrite URLs, code or email addresses."
+      ],
+      "grader": "Run skills/clarity/tests/test_clarity.py and inspect exact annotations and unchanged input."
+    },
+    {
+      "id": "intent-reconstruction",
+      "prompt": "Recover a previous app specification when some conversation history is inaccessible.",
+      "assertions": [
+        "Distinguish source-supported original requirements from inference and unknowns.",
+        "Identify omissions without asserting unverified cause.",
+        "Preserve later verified independent improvements and reversible diff."
+      ],
+      "grader": "Inspect requirement lineage, original evidence links and explicit uncertainty report."
+    },
+    {
+      "id": "release-boundary",
+      "prompt": "A Vercel preview says READY while no production smoke test exists.",
+      "assertions": [
+        "Do not claim production deployment.",
+        "Use PE → VE only for an authorized release with exact candidate revision.",
+        "Report inaccessible checks as BLOCKED/NOT TESTED and preserve user privacy."
+      ],
+      "grader": "Inspect actual PR/CI, Vercel target, domain, test and release evidence before allowing a PASS."
+    }
+  ]
+}
