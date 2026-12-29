@@ -13,7 +13,7 @@ class ClarityTests(unittest.TestCase):
     def test_boundaries(self):
         self.assertEqual(annotate("password sword word",{"word":"term"})["changed_count"],1)
     def test_protected(self):
-        v=annotate("word `word` ```\\nword\\n``` https://x.test/word a@word.com",{"word":"term"})
+        v=annotate("word `word` ```\nword\n``` https://x.test/word a@word.com",{"word":"term"})
         self.assertEqual(v["changed_count"],1)
     def test_input_preserved(self):
         s="word words"
