@@ -5,8 +5,8 @@ import json
 import re
 import sys
 VERSION = "1.0.0"
-WORD = re.compile(r"(?<!\\w)([\\w]+)(?!\\w)", re.UNICODE)
-PROTECTED = re.compile(r"(```[\\s\\S]*?```|`[^`\\n]+`|https?://[^\\s<>]+|\\b[\\w.+-]+@[\\w.-]+\\.[A-Za-z]{2,})")
+WORD = re.compile(r"(?<!\w)([\w]+)(?!\w)", re.UNICODE)
+PROTECTED = re.compile(r"(```[\s\S]*?```|`[^`\n]+`|https?://[^\s<>]+|\b[\w.+-]+@[\w.-]+\.[A-Za-z]{2,})")
 def plural(word):
     if re.search(r"[^aeiou]y$", word, re.I):
         return word[:-1] + "ies"
