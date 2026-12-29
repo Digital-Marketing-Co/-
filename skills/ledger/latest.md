@@ -2,6 +2,8 @@
 
 ## Sync log
 
+| 2026-12-29 | OPTIMIZE100 / COMPLETE100 / CASEINSENSITIVE | repository review | candidate | Shared policy, registry, planner, resolver and regression tests; preserve distinct legacy commands; installer mirror requires independent verification. |
+
 | 2026-12-29 | weekday-gather | checked | pending | Compared 50 installed Grok custom skills against main. Differences remain in compression, images, itqe, latex, prompt-engineer, format (renamed to case on repository) where repository copy is newer (from 2026-12-23 reconcile and subsequent). Proceed matches exactly. No verified newer local skill text to push. No new skill folders. ChatGPT and Grok should use the repository copy for all shared skills. Do not overwrite bundled host skills. Recent repo updates (dodpredidential, perfect, genius, shared artifact delivery) are repo-to-hosts; both hosts should use those committed copies. |
 
 | 2026-12-28 | weekday-gather | checked | pending | Compared 50 installed Grok custom skills against main. Differences remain in compression, images, itqe, latex, proceed, prompt-engineer, format (renamed to case on repository) where repository copy is newer (from 2026-12-23 reconcile and subsequent). No verified newer local skill text to push. No new skill folders. ChatGPT and Grok should use the repository copy for all shared skills. Do not overwrite bundled host skills. Recent repo updates (dodpredidential, perfect, genius, shared artifact delivery) are repo-to-hosts; both hosts should use those committed copies. |

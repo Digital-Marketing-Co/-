@@ -5,6 +5,7 @@ import argparse
 import os
 import re
 import sys
+import unicodedata
 from pathlib import Path
 
 
@@ -16,13 +17,21 @@ def skill_name(directory: Path) -> str | None:
     if not text.startswith('---\n'):
         return None
     frontmatter = text.split('---', 2)[1]
-    match = re.search(r'^name:\s*[\"\']?([a-z0-9-]+)[\"\']?\s*$', frontmatter, re.M)
+    match = re.search(r'^name:\s*[\"\']?([A-Za-z0-9-]+|🎨)[\"\']?\s*$', frontmatter, re.M)
     return match.group(1) if match else None
 
 
 def resolve(name: str, roots: list[Path] | None = None) -> Path:
-    if not re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*', name):
-        raise ValueError('Require a canonical lowercase skill name')
+    name = unicodedata.normalize("NFKC", name)
+    if name[:1] in ("/", "@"):
+        name = name[1:]
+    if name != "🎨" and not re.fullmatch(r'[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*', name):
+        raise ValueError('Require a canonical skill identifier')
+    normalized = name.casefold()
+    qualified = {"genius-wrapper": "genius", "genius-improve": "GENIUS",
+                 "god-master": "God", "god-universal": "god",
+                 "final-directive": "Final", "final-prompt": "final"}
+    target = qualified.get(normalized)
     if roots is None:
         roots = [Path(__file__).resolve().parents[2]]
         if os.environ.get('SKILL_ROOT'):
@@ -41,10 +50,14 @@ def resolve(name: str, roots: list[Path] | None = None) -> Path:
         if root in seen or not root.is_dir():
             continue
         seen.add(root)
-        direct = root / name
-        if skill_name(direct) == name:
-            return direct
-        matches = [p for p in root.iterdir() if p.is_dir() and skill_name(p) == name]
+        matches = []
+        for p in root.iterdir():
+            if not p.is_dir():
+                continue
+            identity = skill_name(p)
+            if identity and (identity == target if target else
+                             unicodedata.normalize("NFKC", identity).casefold() == normalized):
+                matches.append(p)
         if len(matches) > 1:
             raise ValueError(f'Ambiguous installed skill identity: {name}')
         if matches:

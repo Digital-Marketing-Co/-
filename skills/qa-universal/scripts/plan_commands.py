@@ -3,17 +3,18 @@
 import argparse
 import json
 import re
+import sys
 from pathlib import Path
 from function_inventory import inventory
 
-TOKEN = re.compile(r"(?<![\w/@])/(?!/)([A-Za-z][A-Za-z0-9_-]*|4629|6429)(?![\w/-])")
+TOKEN = re.compile(r"(?<![\w/@])[/@](?![/@])([A-Za-z][A-Za-z0-9_-]*|4629|6429)(?![\w/-]|\.\w)")
 URL = re.compile(r"https?://\S+")
 QUOTED = re.compile(r'(?:"[^"\n]*"|“[^”\n]*”|(?<![\w])\'[^\'\n]*\'(?![\w]))')
 INLINE = re.compile(r"`[^`\n]*`")
 FENCE = re.compile(r"```[\s\S]*?```")
 ALIASES = {"banners": "banner", "chapter-banner": "banner", "image": "images", "wca": "wca-ivy-biblio", "ivy-biblio": "wca-ivy-biblio", "academy-ivy-biblio": "wca-ivy-biblio", "qa": "qa-universal", "perfect": "4629", "prfct": "4629", "prf": "4629", "prfc": "4629", "per": "4629", "6429": "4629"}
-DEPENDENCIES = {"images": ["banner"], "atlas": ["banner"], "itqe": ["latex"], "qa-universal": []}
-STAGES = ["atlas", "banner", "images", "latex", "itqe", "copyright", "compression", "qa-universal"]
+DEPENDENCIES = {"images": ["banner"], "atlas": ["banner"], "latex": ["itqe"], "qa-universal": []}
+STAGES = ["atlas", "banner", "images", "itqe", "latex", "copyright", "compression", "qa-universal"]
 
 def strip_inert(text):
     text = FENCE.sub(lambda m: " " * len(m.group()), text)
@@ -69,8 +70,22 @@ def main():
     ap.add_argument("prompt")
     ap.add_argument("--repo-root", type=Path)
     args = ap.parse_args()
-    available = available_skills(args.repo_root) if args.repo_root else None
-    print(json.dumps(plan(args.prompt, available), indent=2))
+    root = args.repo_root or Path(__file__).resolve().parents[3]
+    # A real checkout routes through the shared inventory, not the compatibility
+    # subset used by older Python callers and fixtures.
+    if (root / "scripts/function_orchestration.py").is_file():
+        sys.path.insert(0, str(root / "scripts"))
+        import function_orchestration as orchestrator
+        result = orchestrator.plan(orchestrator.inventory(root), args.prompt)
+        result["unknown"] = [p["token"] for p in result["problems"] if p["status"] == "UNKNOWN"]
+        result["missing_dependencies"] = [p["token"] for p in result["problems"] if p["status"] == "MISSING_DEPENDENCY"]
+        result["banner_owner"] = "banner" if "banner" in result["dependencies"] else None
+        result["supplementary_figures_owner"] = "images" if "images" in result["dependencies"] else None
+    else:
+        available = available_skills(args.repo_root) if args.repo_root else None
+        result = plan(args.prompt, available)
+    print(json.dumps(result, indent=2))
+    return int(result["blocked"])
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

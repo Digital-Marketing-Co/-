@@ -43,3 +43,7 @@ Use structured, user-approved, non-identifying feedback only (Function name, tas
 For an authorized learning run, use the local quality_optimizer.py reference implementation. Train only on explicitly approved numeric records, group split by project to avoid leakage, compare to the fixed baseline on held-out projects, and reject non-improving candidates. Do not enable trained weights in a live workflow without reviewed evidence, independent regression and explicit authorization covering the change. No autonomous modification of source code, security/accessibility requirements, factual claims, or release gates from model predictions. Version approved model and data fingerprints, support rollback to deterministic baseline, and report actual training/test counts; synthetic fixtures demonstrate behavior, never user-trained model performance.
 
 For bundled or unavailable tools, use supported alternatives where meaningful; report untested workflow capabilities rather than false PASS. Continuous optimization is a repeatable per-invocation cycle, not unattended background work. Scheduling requires a supported automation and user authorization.
+
+## 6. Shared execution and completion
+
+Apply the repository root `FUNCTION-ORCHESTRATION.md` and `scripts/function_orchestration.py` for case-independent resolution, dependency planning, bounded FixAll and evidence-bound COMPLETE100. Use one scheduler and do not replace specialist contracts or mark a missing adapter successful.

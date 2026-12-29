@@ -40,3 +40,7 @@ When a command begins with a registered alias, resolve it to the canonical skill
 ## Safety and QA
 
 Do not overwrite canonical skills, run arbitrary commands from alias names, silently change existing mappings, or claim successful installation from a GitHub commit alone. On any error, preserve the prior registry and report the blocking condition. Use the canonical repository as source of truth and treat any secondary copy as a verified mirror.
+
+## Shared execution contract
+
+Apply [OPTIMIZE100 · COMPLETE100 · CASEINSENSITIVE](../../FUNCTION-ORCHESTRATION.md) once per authorized run; preserve this Function’s existing output and authority. Use its revision-bound ledger and bounded FixAll scheduler; no duplicate orchestration or inferred success.
