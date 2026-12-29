@@ -6,6 +6,10 @@ Before exposing any artifact or linked deliverable, apply [GLOBAL ARTIFACT PERSI
 
 The user designates this repository as the canonical source for the newest code of every skill represented under `skills/`. Apply this preference across all skills, not only `/p`.
 
+## CLARITY cross-Function intent and correction review (v1.0.0)
+
+For authorized tasks that replace wording, recover the intended result from accessible prior prompts, or repair unintended outputs in any Function or Skill, use [CLARITY](skills/clarity/SKILL.md) as the shared, reversible change-proposal and requirement-lineage stage. Apply visible strikethrough to original words followed by bold replacements when requested; preserve singular/plural/case and the original source, and protect code, URLs, canonical names and quotes. Record uncertainty rather than fabricating the user's past intent or a root cause. Reuse the existing adaptive initialization and /karma evidence ledger, avoid duplicate QA/UX passes, and never claim host-wide installation, ML training, Git merge or Vercel deployment without actual verification. Scope changes to editable user-controlled assets and retain existing specialist requirements.
+
 ## Universal Function quality, evidence, interaction and optimization (mandatory; v2.0.0)
 
 For every authorized Function invocation, resolve and read `skills/qa-universal/references/function-quality-orchestration.md` once at the same repository revision. Treat this as the shared global project policy; nested Functions reuse the run ID, source registry, decisions, single interactive design phase and accepted QA evidence. No duplicate presentation, intake, interface, artifact conversion or QA wrapper. Preserve specialist requirements and explicit user formats.
