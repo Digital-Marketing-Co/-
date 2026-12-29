@@ -1,5 +1,9 @@
 # Repository instructions
 
+## Shared Function orchestration (mandatory)
+
+Apply [OPTIMIZE100 · COMPLETE100 · CASEINSENSITIVE](FUNCTION-ORCHESTRATION.md) to every authorized Function invocation, once per run. Resolve the live manifest registry, preserve distinct legacy semantics and payload case, follow dependency order, repair bounded failures with FixAll, and require revision-bound acceptance evidence before terminal completion. Never claim host-wide activation, execute unsupported adapters, or incur unauthorized costs. The existing specialist requirements and explicit output contracts remain in force.
+
 ## Mandatory global artifact delivery and retrieval gate (v1.0.0)
 
 Before exposing any artifact or linked deliverable, apply [GLOBAL ARTIFACT PERSISTENCE, RETRIEVAL AND LINK INTEGRITY PROTOCOL](skills/qa-universal/references/artifact-persistence.md). This repository-scoped gate applies to every Function and supported format, including GOD, PERFECT, GENIUS, GLOBAL, OUTPUT, QA/VQA, FixAll, COMPLETE and ERROR-LEARNING, whether implemented here or on a host. Require validated source, authenticated persistent storage, identity/access and retrieval verification, exact-byte comparison where supported, and truthful blocked status. Respect host and platform rules; use only authorized private fallback and never publish personal data or delete files without consent. Do not claim host-wide activation without verification.

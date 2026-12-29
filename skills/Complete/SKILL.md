@@ -11,3 +11,7 @@ Aliases: C, /C, Complete. Do not treat the word Complete in ordinary prose as an
 Complete
 
 Otherwise output INCOMPLETE or BLOCKED with concise unmet criteria, never the word Complete as a success signal.
+
+## Shared execution contract
+
+Apply [OPTIMIZE100 · COMPLETE100 · CASEINSENSITIVE](../../FUNCTION-ORCHESTRATION.md) once per authorized run; preserve this Function’s existing output and authority. Use its revision-bound ledger and bounded FixAll scheduler; no duplicate orchestration or inferred success.

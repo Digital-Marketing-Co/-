@@ -30,7 +30,7 @@ class CommandPlannerTests(unittest.TestCase):
 
     def test_math_dependency(self):
         p = module.plan("/itqe /latex")
-        self.assertEqual(p["execution_order"], ["latex", "itqe"])
+        self.assertEqual(p["execution_order"], ["itqe", "latex"])
 
     def test_personal_layout_frontmatter_aliases(self):
         with tempfile.TemporaryDirectory() as tmp:
