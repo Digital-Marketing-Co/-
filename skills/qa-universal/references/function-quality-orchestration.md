@@ -2,6 +2,10 @@
 
 Apply this shared policy once per authorized Function run. Preserve the specialist's purpose, the user's requested deliverable and all substantive requirements. This is a project policy, not a claim of account-wide interception or runtime capabilities.
 
+## 0. Shared adaptive initialization (v3.0.0)
+
+Apply the [GLOBAL Adaptive Function Initialization Protocol ∞](adaptive-function-initialization.md) once per run, before this quality workflow. Use the shared leading-command initializer for supported repository hosts, capture the verbatim payload, inventory current definitions and aliases, and use one conditional configuration and run identifier. Apply the structured KARMA benefit and risk review and use the existing learning baseline or an evidence-gated optional neural candidate only with approved numeric records. The specialist remains authoritative for execution. Do not claim account-wide instrumentation or a model deployment based on a repository change.
+
 ## 1. Recovery and change provenance
 
 - Inventory the accessible Function catalog, original creation revisions, all available intentional updates, release records, assets, dependencies, current instructions and actual test evidence. Compare requirements at the feature level, not only names, dates or file counts. Review earlier prompts when actually accessible; identify inaccessible conversations, unpublished edits or missing historical data explicitly. Never invent original prompt text.

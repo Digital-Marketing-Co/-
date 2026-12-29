@@ -62,7 +62,7 @@ def plan(text, available=None):
 
 def available_skills(root):
     named, _ = inventory(root)
-    return {ALIASES.get(name, name) for name in named}
+    return {ALIASES.get(name.casefold(), name.casefold()) for name in named}
 
 def main():
     ap = argparse.ArgumentParser()

@@ -3,7 +3,7 @@ from collections import defaultdict
 from pathlib import Path
 import re
 
-NAME = re.compile(r"(?m)^name:\s*(?:'([^'\n]+)'|\"([^\"\n]+)\"|([a-z0-9-]+))\s*$")
+NAME = re.compile(r"(?m)^name:\s*(?:'([^'\n]+)'|\"([^\"\n]+)\"|([A-Za-z0-9-]+|🎨))\s*$")
 
 
 def manifest_name(path):
