@@ -1,0 +1,37 @@
+{
+  "skill": "device-background",
+  "schema_version": 1,
+  "execution_status": "NOT TESTED",
+  "cases": [
+    {
+      "id": "representative",
+      "prompt": "Configure an iPhone 16 Pro Max wallpaper for both orientations using a supplied RGB image and aligned depth; generate a brief, preview and export the neutral crop.",
+      "assertions": [
+        "Mixed-case aliases preserve the payload; default dimensions are 1320 × 2868 and 2868 × 1320.",
+        "The offline configurator prepares a brief rather than claiming to generate new imagery.",
+        "Manual preview is opt-in, keyboard and slider accessible; exported PNG dimensions match the requested orientation."
+      ],
+      "grader": "Run the registry regression, load the generated HTML in a real browser, inspect the portrait and landscape interface, and decode both exported PNG files."
+    },
+    {
+      "id": "boundary",
+      "prompt": "Try invalid dimensions, unsupported or mismatched input, denied or absent sensor permission, and a reduced-motion preference.",
+      "assertions": [
+        "Invalid dimensions and mismatched depth are rejected; the original RGB preview remains available.",
+        "Motion never starts automatically; permission and reduced-motion restrictions preserve a static fallback.",
+        "Unverified native-wallpaper and physical sensor behavior are explicitly distinguished from simulated checks."
+      ],
+      "grader": "Exercise the controls and permission states, inspect status feedback and ensure there are no unexpected JavaScript errors or network data transfers."
+    },
+    {
+      "id": "presentation",
+      "prompt": "Inspect the offline configurator in mobile portrait, landscape and desktop, including sampled and missing GLOBAL observations.",
+      "assertions": [
+        "Controls have accessible labels, focus and usable sizing; the page does not clip or scroll horizontally unintentionally.",
+        "Data coverage and dated source scope are visible; absent data are not represented as zero.",
+        "Static and motion modes are distinguishable; maximum preview displacement stays bounded."
+      ],
+      "grader": "Compare actual rendered screenshots and computed layout, exercise geography selection and manual depth, and record the browser versions and limits."
+    }
+  ]
+}

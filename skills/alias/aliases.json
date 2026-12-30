@@ -2,6 +2,9 @@
   "schema_version": 1,
   "aliases": {
     "6429": "perfect",
+    "dbg": "device-background",
+    "devbg": "device-background",
+    "devicebackground": "device-background",
     "dod": "dodpredidential",
     "format": "case",
     "per": "perfect",

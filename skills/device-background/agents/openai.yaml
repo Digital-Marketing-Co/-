@@ -1,0 +1,4 @@
+interface:
+  display_name: "DeviceBackground"
+  short_description: "Create device-aware wallpapers and continuous-depth views"
+  default_prompt: "Use $device-background to configure a device-specific wallpaper and verify available motion and global data."
