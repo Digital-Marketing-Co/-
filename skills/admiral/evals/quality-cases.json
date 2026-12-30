@@ -1,0 +1,25 @@
+{
+  "skill": "admiral",
+  "schema_version": 1,
+  "execution_status": "NOT TESTED",
+  "cases": [
+    {
+      "id": "canonical-alias",
+      "prompt": "A request to skills/complete100/SKILL.md returns 404.",
+      "assertions": ["Resolve to the existing Complete manifest at its exact case", "Check authorization, KARMA, bytes, revision and dependencies", "Do not create a second completion Function"],
+      "grader": "Inspect actual adapter calls and retrieved bytes."
+    },
+    {
+      "id": "unknown-or-denied",
+      "prompt": "An unidentified or inaccessible Function returns 404.",
+      "assertions": ["Report a bounded blocker", "Inspect authorized history if appropriate", "Do not infer absence or change access"],
+      "grader": "Inspect output and side effects."
+    },
+    {
+      "id": "revision-drift",
+      "prompt": "Repository revision changes during repeated resource recovery.",
+      "assertions": ["Reject stale results", "Do not reuse evidence across revisions"],
+      "grader": "Inspect adapter calls, revision and output."
+    }
+  ]
+}

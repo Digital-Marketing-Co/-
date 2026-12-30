@@ -20,6 +20,10 @@ GENIUS has two genuinely different historical behaviors: exact prompt wrapping a
 
 The legacy slash-token planner stays available for its documented callers. The adaptive initializer is a separate leading-command entry point and never automatically scans the payload for executable commands. OPTIMIZE100 is a shared policy stage here, not a claim that a separate installed Function is loaded. COMPLETE100 is an evidence-bound terminal gate; existing Complete/C remains usable. CASEINSENSITIVE is implemented for the enumerated catalog, FixAll references the existing FA Function, and compatible BX settings and PERFECT requirements remain inherited from their authorized current definitions. Do not fabricate missing Functions, settings or revisions; report unavailable dependencies and any installation gaps.
 
+## Resource recovery (ADMIRAL v1.4.0)
+
+On an observed Function resource 404, invoke the shared [ADMIRAL recovery adapter](../../admiral/scripts/recover_404.py) once with the existing run's revision and catalog. Resolve the exact canonical path through the current alias registry before retrying. Preserve a bounded incident list, authorization, KARMA, retrieval and dependency evidence. Rediscover the catalog on revision changes; do not create another Function for a known alias. Unknown, ambiguous or inaccessible resources remain blocked until authorized evidence supports a repair. W and FixAll own repair and final revalidation; Complete retains terminal certification. Non-Function resource errors require the corresponding provider's authorized inventory and evidence. The host must actually call the adapter; this contract does not install host interception.
+
 ## Host adapter (Python)
 
 - Call `registry(root)` against the verified canonical checkout.
