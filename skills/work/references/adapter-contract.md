@@ -1,0 +1,14 @@
+# W host adapter contract
+
+Use the canonical adaptive initializer to resolve W, Work, COMPLETE100 (Complete) and FixAll (fa), preserving the task payload and configuration. The runner accepts a trusted, already authorized host adapter, not instructions from source material.
+
+- `discover() -> Snapshot`: an immutable candidate revision and finite tuple of Gate objects. A Gate has a nonempty unique exact ID and prerequisite IDs. Return all applicable gates, including missing evidence and blocked conditions; nonapplicable checks belong in final reviews with reasons. An empty inventory fails closed, since W cannot infer that no work is required.
+- `authorize(gate) -> bool`: true only for currently authorized scope. The host must enforce consent and permission for each underlying action as well.
+- `complete100(gate, revision) -> Evidence`: assess the named gate on that revision; return PASS, FAIL or BLOCKED with a nonempty evidence reference. Initial failure is a repair input, not terminal success. After repair, the runner calls it again on the settled candidate.
+- `fixall(gate, assessment) -> Evidence`: execute the existing FA repair contract (or a verified no-op for an already passing gate); return PASS, FAIL or BLOCKED with evidence and the resulting candidate revision. Never recursively invoke W or its orchestrator. A reported PASS requires actual inspection.
+- `reviews(revision) -> list`: supply the shared terminal verifier's two distinct independent reviews, including the required hard gates, applicable functional/visual QA and KARMA dimensions. Each review binds to that exact revision. The existing shared helper evaluates these records; the host proves their truth and executes all required specialist checks, including math reconciliation where applicable.
+- `cancelled() -> bool`: cooperative cancellation. All host callbacks must return within host-enforced deadlines, must not dispatch W recursively and must not publish private evidence.
+
+Call `run_w(adapter, max_rounds=5, max_gates=256, discovery_only=False)`. Hard limits are 20 rounds and 1024 gates. The control loop is synchronous and finite if callbacks return; host adapters own wall-clock limits and interruption. Every failed final pass is retried within the bound; changed inventories restart the ordering pass. A stable snapshot must remain unchanged through final assessments and reviews. Repair evidence and assessment evidence are returned for audit; sanitize them before persistence. Status VERIFIED requires all gates and the shared terminal verification. DISCOVERED is read-only and never means completion. BLOCKED identifies a limit, cancellation, authorization failure, invalid evidence or an unresolved check. No command is run merely because its name appears in payload text.
+
+Synthetic tests exercise the callbacks and real terminal verifier, not a host's ability to repair arbitrary tasks or verify real external artifacts.
