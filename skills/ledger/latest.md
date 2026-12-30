@@ -2,6 +2,8 @@
 
 ## Sync log
 
+| 2026-12-30 | ADMIRAL v1.4.0 resource recovery | Codex review candidate | base 2c19bf8 | Resolve COMPLETE100 via existing Complete alias; add canonical admiral manifest, read-only 404 adapter, shared initialization reference and 20 synthetic regression cases; local cases passed twice. No duplicate completion engine. Repository CI, host dispatch, genuine external runtime execution and any publication remain separate. |
+
 | 2026-12-30 | W v2.0.0 universal completion gates | Codex to repository | base 0983e1c | Preserve outstanding-work discovery and legacy aliases; W now assesses and repairs each authorized gate with COMPLETE100 and FixAll, then checks the final revision and two distinct reviews. Portable host-adapter runner, read-only discovery option, bounded rounds and inventory, cancellation, dependency ordering and rediscovery. 15 local synthetic regression tests passed twice; full host dispatch and external task execution are separate. |
 
 | 2026-12-30 | weekday-gather | checked | pending | Compared 50 installed Grok custom skills against main. Differences remain in compression (scripts), images (scripts), itqe (scripts), latex (scripts and references), interop (SKILL.md missing adaptive section), format (renamed to case on repository) where repository copy is newer (from 2026-12-23 reconcile and 2026-12-29 adaptive initialization). 48 SKILL.md exact match. No verified newer local skill text to push. No new skill folders. ChatGPT and Grok should use the repository copy for all shared skills. Do not overwrite bundled host skills. Recent repo updates are repo-to-hosts; both hosts should use those committed copies. |

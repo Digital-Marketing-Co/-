@@ -1,0 +1,3 @@
+# admiral quality profile
+
+Apply shared adaptive initialization once. Use exact canonical aliases, current revision and byte evidence; require actual authorization, KARMA and dependency checks. Distinguish missing, inaccessible and ambiguous resources. Bound inventory and retrieval, deduplicate authorized reads, reject stale or mismatched evidence, and preserve unrelated records. Delegate mutation and terminal checks to W, FixAll and Complete. No paid inference, blind retry, access change, or unverified release claim. Run the accompanying tests and evidence cases; separately confirm host dispatch and external runtime behavior.
