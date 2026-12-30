@@ -53,3 +53,7 @@ Use structured, user-approved, non-identifying feedback only (Function name, tas
 For an authorized learning run, use the local quality_optimizer.py reference implementation. Train only on explicitly approved numeric records, group split by project to avoid leakage, compare to the fixed baseline on held-out projects, and reject non-improving candidates. Do not enable trained weights in a live workflow without reviewed evidence, independent regression and explicit authorization covering the change. No autonomous modification of source code, security/accessibility requirements, factual claims, or release gates from model predictions. Version approved model and data fingerprints, support rollback to deterministic baseline, and report actual training/test counts; synthetic fixtures demonstrate behavior, never user-trained model performance.
 
 For bundled or unavailable tools, use supported alternatives where meaningful; report untested workflow capabilities rather than false PASS. Continuous optimization is a repeatable per-invocation cycle, not unattended background work. Scheduling requires a supported automation and user authorization.
+
+## 6. Production-only redundant test deferral
+
+Apply the [release test-deferral contract](release-test-deferral.md) for production-ready error-free exact candidates. Preserve the original executed evidence and fresh independent reviews. Prioritize failing and unverified work; invalidate on input, policy, environment, inventory or evidence drift. This never substitutes for new, required or artifact-specific QA.

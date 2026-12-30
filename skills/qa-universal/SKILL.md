@@ -71,3 +71,7 @@ Apply [the shared quality orchestration policy](references/function-quality-orch
 ## Shared artifact retrieval gate
 
 For actual linked deliverables produced by an authorized workflow, apply the [global artifact persistence, retrieval and link integrity protocol](references/artifact-persistence.md) once. Preserve exact original content and applicable Function behavior. Prompt-only transformations retain their existing output contract. Record actual persistence, access and readback evidence separately from proposed changes or local tests; fail closed on unresolved checks. No duplicate workflow, unapproved publishing or automatic deletion.
+
+## Release-specific efficiency
+
+Use the [release test-deferral contract](references/release-test-deferral.md) for already verified clean production candidates; do not defer any initial, failed, stale, required or changed-context test. The shared checker and W runner are the canonical implementations.

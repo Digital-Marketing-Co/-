@@ -53,3 +53,7 @@ The optional neural candidate is `skills/qa-universal/scripts/adaptive_learning.
 Apply this contract through AGENTS.md and the shared quality orchestration contract once per authorized Function invocation; use the [artifact retrieval gate](artifact-persistence.md) for actual linked artifacts, the existing [shared quality policy](function-quality-orchestration.md) and KARMA for QA. Preserve specialist definitions and scripts; no mass replacement of existing manifests. Installation in any personal, provider-managed, or external runtime is a separate step and requires actual host-level verification. The public Git repository contains code and synthetic tests only, not user requests, financial/medical data or learned weights.
 
 Use [the canonical local ledger contract](../../karma/references/local-ledger.md) for the optional local evidence sink. A dedicated neural model may be reviewed only after approved real feedback shows independently measured improvement. Record changes, test output, exact commit and remaining blockers in the sync ledger.
+
+## Release-test deferral handoff
+
+For authorized release work, resolve ADMIRAL/W/VE and the [shared release test-deferral contract](release-test-deferral.md) through the existing run ID, not a new dispatcher. Only a live provider adapter can establish a current clean candidate; an initializer plan by itself is never proof of readiness.

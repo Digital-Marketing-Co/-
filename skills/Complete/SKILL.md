@@ -11,3 +11,7 @@ Aliases: C, /C, Complete. Do not treat the word Complete in ordinary prose as an
 Complete
 
 Otherwise output INCOMPLETE or BLOCKED with concise unmet criteria, never the word Complete as a success signal.
+
+## Shared production-test deferral
+
+Terminal COMPLETE100 may reuse exact-context executed PASS evidence only under the [shared release test-deferral contract](../qa-universal/references/release-test-deferral.md). Preserve every mandatory and changed-context check, authorization, current provider verification, two independent final reviews and applicable artifact QA. Never label a postponed execution as a new test pass.

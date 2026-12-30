@@ -84,3 +84,7 @@ Review semantic HTML, accessible names, headings and image alternatives on every
 - VE confirms the linked GitHub repository, target branch, Vercel project, and production domain. Verify the candidate and combined merge result using their applicable check contexts; a successful build of an older or different revision is not sufficient. Respect required checks, review, conflicts, and branch protections.
 - With release gates satisfied, use the configured merge queue or GitHub auto-merge. If neither is enabled, VE may perform a normal expected-head-SHA PR merge after all gates pass. Never enable settings, force a push, waive a review, or bypass a gate merely to complete a release.
 - Before merging, account for Git-linked production deploys. After merging, verify the resulting target SHA, reuse a matching deployment if one exists, and confirm the live production alias, health, and changed routes. If the head/base changed or any check is unavailable, revalidate or report the blocker; do not promote an unverified revision.
+
+## Revision-bound production test deferral (v1.0.0)
+
+For every Function or Skill handling an authorized production release, apply the [shared release test-deferral contract](skills/qa-universal/references/release-test-deferral.md) once per release candidate through ADMIRAL, W and VE. Reuse actual successful, current exact-context executions only; postpone redundant invocations, not required tests, new revisions, fresh verification, or security/accessibility gates. No inferred host activation or deployment.

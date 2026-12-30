@@ -13,6 +13,9 @@ _SHARED = Path(__file__).resolve().parents[2] / "qa-universal/scripts/adaptive_i
 _spec = spec_from_file_location("w_shared_initializer", _SHARED)
 _shared = module_from_spec(_spec)
 _spec.loader.exec_module(_shared)
+_deferral_spec = spec_from_file_location("shared_release_deferral", _SHARED.with_name("release_test_deferral.py"))
+_deferral = module_from_spec(_deferral_spec)
+_deferral_spec.loader.exec_module(_deferral)
 
 
 @dataclass(frozen=True)
@@ -41,6 +44,12 @@ class Adapter(Protocol):
     def fixall(self, gate: Gate, assessment: Evidence) -> Evidence: ...
     def reviews(self, revision: str) -> list: ...
     def cancelled(self) -> bool: ...
+
+
+class ReadinessAdapter(Adapter, Protocol):
+    """Optional provider-backed read-only extension; existing adapters still work."""
+    def production_context(self, snapshot: Snapshot) -> dict: ...
+    def production_readiness(self, context: dict) -> dict: ...
 
 
 class GateError(Exception):
@@ -88,7 +97,7 @@ def _evidence(value, revision):
 
 
 def run_w(adapter: Adapter, *, max_rounds=5, max_gates=256, discovery_only=False):
-    """Execute every gate's COMPLETE100 and FixAll, then verify the final revision."""
+    """Assess each gate and repair if needed; reuse verified clean release evidence only."""
     if type(max_rounds) is not int or not 1 <= max_rounds <= 20:
         raise ValueError("max_rounds must be 1..20")
     if type(max_gates) is not int or not 1 <= max_gates <= 1024:
@@ -125,6 +134,27 @@ def run_w(adapter: Adapter, *, max_rounds=5, max_gates=256, discovery_only=False
         events.append({"gate": gate.id, "phase": phase, "status": value.status,
                        "revision": value.revision, "evidence": value.evidence})
 
+    def ready_plan(snap, ordered):
+        # Only an opt-in, authorized provider adapter may supply current evidence.
+        get_context = getattr(adapter, "production_context", None)
+        get_readiness = getattr(adapter, "production_readiness", None)
+        if not callable(get_context) or not callable(get_readiness):
+            return None, None
+        check_cancel()
+        try:
+            context = get_context(snap)
+            if not isinstance(context, dict) or context.get("candidate_sha") != snap.revision:
+                return None, None
+            # A host callback must not mutate the context on which evidence depends.
+            from copy import deepcopy
+            bound = deepcopy(context)
+            proof = get_readiness(deepcopy(bound))
+            plan = _deferral.evaluate(bound, proof, [g.id for g in ordered])
+            return bound, plan
+        except Exception:
+            # Unknown evidence does not establish readiness. Run the ordinary path.
+            return None, None
+
     try:
         snap, ordered = discover()
         revision = snap.revision
@@ -137,6 +167,61 @@ def run_w(adapter: Adapter, *, max_rounds=5, max_gates=256, discovery_only=False
             # Confirm authority for the entire current inventory before any repair.
             for gate in ordered:
                 allowed(gate)
+            # Reuse actually executed checks only for the exact verified clean
+            # release snapshot. Fresh independent final reviews remain mandatory.
+            context, plan = ready_plan(snap, ordered)
+            check_cancel()
+            observed, observed_order = discover()
+            if observed != snap:
+                snap, ordered = observed, observed_order
+                revision = snap.revision
+                continue
+            if plan and plan["decision"] == "DEFER_REDUNDANT_RETESTS":
+                reviews = adapter.reviews(revision)
+                terminal = _shared.completion(revision, reviews)
+                observed, observed_order = discover()
+                if observed != snap:
+                    snap, ordered = observed, observed_order
+                    revision = snap.revision
+                    continue
+                for gate in ordered:
+                    allowed(gate)
+                final_context, final_plan = ready_plan(snap, ordered)
+                observed, observed_order = discover()
+                if observed != snap:
+                    snap, ordered = observed, observed_order
+                    revision = snap.revision
+                    continue
+                for gate in ordered:
+                    allowed(gate)
+                observed, observed_order = discover()
+                if observed != snap:
+                    snap, ordered = observed, observed_order
+                    revision = snap.revision
+                    continue
+                if (terminal["status"] == "VERIFIED" and final_context == context
+                        and final_plan and final_plan["decision"] == "DEFER_REDUNDANT_RETESTS"
+                        and final_plan["reused"] == plan["reused"]
+                        and _deferral.reviews_current(context, reviews, final_plan)):
+                    for row in final_plan["reused"]:
+                        events.append({"gate": row["gate_id"], "phase": "COMPLETE100",
+                                       "status": "PASS", "revision": revision,
+                                       "evidence": row["evidence"], "run_id": row["run_id"],
+                                       "execution": "REUSED_EXECUTED_PASS"})
+                        events.append({"gate": row["gate_id"], "phase": "FixAll",
+                                       "status": "PASS", "revision": revision,
+                                       "evidence": row["evidence"],
+                                       "execution": "VERIFIED_NOOP"})
+                        events.append({"gate": row["gate_id"], "phase": "REVALIDATE",
+                                       "status": "PASS", "revision": revision,
+                                       "evidence": row["evidence"],
+                                       "execution": "REUSED_EXECUTED_PASS"})
+                    unresolved = []
+                    report = result("VERIFIED", terminal=terminal)
+                    report["test_deferral"] = final_plan
+                    return report
+                # A missing/changed review, context or proof never clears a gate.
+                # Continue through the original assess/repair/revalidate path.
             changed = False
             repair_failures = set()
             inventory = {gate.id: gate for gate in ordered}

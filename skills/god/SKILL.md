@@ -47,3 +47,7 @@ independent visual review and cannot establish export quality alone.
 ## Shared artifact retrieval gate
 
 For actual linked deliverables produced by an authorized workflow, apply the [global artifact persistence, retrieval and link integrity protocol](../qa-universal/references/artifact-persistence.md) once. Preserve exact original content and applicable Function behavior. Prompt-only transformations retain their existing output contract. Record actual persistence, access and readback evidence separately from proposed changes or local tests; fail closed on unresolved checks. No duplicate workflow, unapproved publishing or automatic deletion.
+
+## Shared production-test deferral
+
+For release-only orchestration, use the [shared release test-deferral contract](../qa-universal/references/release-test-deferral.md). Preserve every mandatory and changed-context check, authorization, current provider verification, two independent final reviews and applicable artifact QA. Never label a postponed execution as a new test pass.

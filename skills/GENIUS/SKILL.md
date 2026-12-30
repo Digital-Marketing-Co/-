@@ -58,3 +58,7 @@ Track distinct lifecycle states: specified, created, integrated, tested, and dep
 
 ## Opt-in Coffee treatment
 Offer the Coffee full-bleed report design for suitable paginated deliverables; apply it only if explicitly selected. Compose Coffee and Perfect once and preserve functional and visual QA.
+
+## Shared production-test deferral
+
+For an already verified production candidate, use the [shared release test-deferral contract](../qa-universal/references/release-test-deferral.md). Preserve every mandatory and changed-context check, authorization, current provider verification, two independent final reviews and applicable artifact QA. Never label a postponed execution as a new test pass.

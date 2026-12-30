@@ -16,3 +16,5 @@ The output reports each incident index, canonical name/path when resolved, resul
 If a confirmed repair requires writing files or changing a deployment, use W's existing scoped FixAll and COMPLETE100 handlers on the verified cause; require updated inventory and revision-bound readback. Preserve prior history and original content. Never use this adapter to bypass 401/403 or to change permissions. External 404s (including domain/project routes) require the appropriate authorized provider's inventory and evidence; the Function adapter does not guess other services' endpoints.
 
 Tests are synthetic except the optional readback fixture described in the release record. No real-data training or live automatic host dispatch is established.
+
+For release gates, use W’s optional provider-backed readiness adapter, not the 404 recovery adapter. See the [shared release test-deferral contract](../../qa-universal/references/release-test-deferral.md). Do not equate repository retrieval with a tested release or provision a second release engine.
