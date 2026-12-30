@@ -2,6 +2,8 @@
 
 ## Sync log
 
+| 2026-12-30 | Case-insensitive canonical migration; T alias | review candidate | base 9b107cc | Renamed God, GENIUS and Final collision paths; retained all source contracts, migrated CI and references, preserved contextual GENIUS modes, and restored T to Textbook. 82 universal, 20 recovery and 23 GOD document tests passed on the local migration candidate. Host installation and external consumer migration remain separate. |
+
 | 2026-12-30 | ADMIRAL v1.6.0; W v2.1.0; VE v3.2.0 | review candidate | base d889baa | Shared production-only test deferral; current exact context, actual PASS records, complete inventory, five-minute readback and 24-hour maximum evidence age; mandatory checks and two independent final reviews retained. 23 new local regression cases, 82 universal QA tests, 61 repository tests, 20 recovery tests and six SyncSkills tests. No provider settings modification, deployed host adapter, scheduled jobs or website release. |
 
 | 2026-12-30 | DeviceBackground 2.0.0 PR #39 gate repair | review candidate | base 23ef2aa | Retain all ledger entries; supply required quality profile and evaluation cases, add a scoped browser test and evidence workflow, and separate incompatible observation cohorts and preserve reported app ranks. Local structural audit, 12 registry tests, 61 publication regressions and 59 universal QA tests passed. Browser runner and physical device verification remain separate; no site deployment. |

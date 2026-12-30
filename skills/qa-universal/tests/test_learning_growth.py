@@ -127,7 +127,7 @@ class LearningGrowthTests(unittest.TestCase):
     def test_shared_initializer_inheritance(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
-            for name in ("admiral", "god", "genius", "GENIUS", "perfect", "pe", "Complete", "work", "fa"):
+            for name in ("admiral", "god", "genius", "genius-refine", "perfect", "pe", "Complete", "work", "fa"):
                 p = root / "skills" / name / "SKILL.md"
                 p.parent.mkdir(parents=True)
                 p.write_text("---\nname: "+name+"\n---\n")

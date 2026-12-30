@@ -13,19 +13,19 @@ import uuid
 from collections import defaultdict
 from pathlib import Path
 
-VERSION = "3.0.0"
+VERSION = "3.1.0"
 ROOT = Path(__file__).resolve().parents[3]
 NAME = re.compile(r"(?m)^name:[ \t]*(?:'([^'\n]+)'|\"([^\"\n]+)\"|([^\s#]+))[ \t]*$")
 IDENT = re.compile(r"(?:[A-Za-z0-9][A-Za-z0-9_-]*|🎨)\Z")
 COMMAND = re.compile(r"\s*([/@]?)([A-Za-z0-9][A-Za-z0-9_-]*|🎨)(?=\s|\{|$|×)")
 # The checked legacy contracts establish these shortcuts. Registry entries override
 # nothing: conflicts fail, rather than allowing an alias to shadow a canonical name.
-SHORTCUTS = {"p": "proceed", "d": "disabled", "g": "god", "gs": "GENIUS",
-             "genius-wrap": "genius", "genius-refine": "GENIUS", "f": "final",
+SHORTCUTS = {"p": "proceed", "d": "disabled", "g": "god", "gs": "genius-refine",
+             "genius-wrap": "genius", "genius-refine": "genius-refine", "f": "final",
              "c": "Complete", "complete100": "Complete", "w": "work",
              "fixall": "fa", "qa": "qa-universal", "4629": "perfect"}
-COLLISIONS = {"god": ("god", "God"), "final": ("final", "Final"),
-              "genius": ("genius", "GENIUS")}
+COMPANIONS = {"god": "god-master", "god-master": "god",
+              "final": "final-directive", "final-directive": "final"}
 STAGES = ("INPUT", "SEMANTIC_ANALYSIS", "FUNCTION_DISCOVERY", "ADAPTIVE_CONFIGURATION",
           "KARMA", "OPTIMIZE100", "EXECUTION", "QA", "VQA", "FIXALL", "COMPLETE100",
           "VERIFIED_OUTPUT")
@@ -129,26 +129,14 @@ def registry(root=ROOT):
             if alias in raw_aliases:
                 raise ValueError(f"unresolved registry alias: {key}")
             continue
-        # Equivalent legacy Final/God entries are shared references; GENIUS remains
-        # a distinct mode and is not collapsed through an implicit alias.
-        family = target.casefold()
-        if family in ("god","final") and set(by_key.get(family, ())) == set(COLLISIONS[family]):
-            target = COLLISIONS[family][0]
         if key in aliases and aliases[key] != target:
             raise ValueError(f"alias collision: {key}")
         if key in by_key and target not in by_key[key] and (key, target) != ("4629", "perfect"):
             raise ValueError(f"alias shadows canonical identity: {key}")
         aliases[key] = target
-    unresolved = {}
-    known_collisions = {}
-    for key, values in by_key.items():
-        if len(values) > 1:
-            if set(values) == set(COLLISIONS.get(key, ())):
-                known_collisions[key] = list(COLLISIONS[key])
-            else:
-                unresolved[key] = sorted(values)
+    unresolved = {key: sorted(values) for key, values in by_key.items() if len(values) > 1}
     return {"version": VERSION, "functions": names, "engines": engines,
-            "keys": dict(by_key), "aliases": aliases, "known_collisions": known_collisions,
+            "keys": dict(by_key), "aliases": aliases, "known_collisions": {},
             "unresolved_collisions": unresolved}
 
 def resolve(identifier, catalog, *, context="single", payload="", genius_mode=None, expansion_mode=None):
@@ -163,7 +151,7 @@ def resolve(identifier, catalog, *, context="single", payload="", genius_mode=No
         return {"status": "POLICY", "stage": "OPTIMIZE100"}
     if key in catalog["unresolved_collisions"]:
         return {"status": "BLOCKED", "choices": catalog["unresolved_collisions"][key]}
-    if key == "genius" and key in catalog["known_collisions"]:
+    if key == "genius" and all(n in catalog["functions"] for n in ("genius", "genius-refine")):
         # Both legacy behaviors exist, so casing cannot decide what to execute.
         # Unambiguous aliases preserve exact wrapping and interactive refinement.
         if genius_mode not in (None, "wrap", "refine"):
@@ -171,20 +159,18 @@ def resolve(identifier, catalog, *, context="single", payload="", genius_mode=No
         if genius_mode == "wrap":
             name = "genius"
         elif genius_mode == "refine" or context == "chain" or not payload.strip():
-            name = "GENIUS"
+            name = "genius-refine"
         else:
             return {"status": "NEEDS_INPUT", "choices": ["wrap", "refine"], "field": "genius_mode"}
     elif key in catalog["aliases"]:
         name = catalog["aliases"][key]
-    elif key in catalog["known_collisions"]:
-        name = COLLISIONS[key][0]
     elif key in catalog["keys"]:
         name = catalog["keys"][key][0]
     else:
         return {"status": "NOT_AVAILABLE", "choices": []}
     # Equivalent companion contracts are read once, not executed a second time.
-    companions = [x for x in catalog["known_collisions"].get(name.casefold(), [])
-                  if x != name and name.casefold() != "genius"]
+    companion = COMPANIONS.get(name)
+    companions = [companion] if companion in catalog["functions"] else []
     if name == "perfect" and "4629" in catalog["functions"]:
         companions.append("4629")
     return {"status": "RESOLVED", "name": name, "path": catalog["functions"][name]["path"],
@@ -389,7 +375,10 @@ def initialize(text, catalog, *, fields=None, explicit=None, preferences=None,
     hits = [resolve(name, catalog, context="chain" if len(commands)>1 else "single",
                     payload=payload, genius_mode=genius_mode,
                     expansion_mode=expansion_mode) for name in commands]
-    selected = list(dict.fromkeys(x["name"] for x in hits if x["status"] == "RESOLVED"))
+    selected = []
+    for hit in hits:
+        if hit["status"] == "RESOLVED" and hit["name"] not in selected and COMPANIONS.get(hit["name"]) not in selected:
+            selected.append(hit["name"])
     declarations = []
     if fields is None:
         for name in selected:

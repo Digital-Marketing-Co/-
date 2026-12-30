@@ -2,7 +2,7 @@ name: God Document QA
 on:
   push:
     paths:
-      - 'skills/God/**'
+      - 'skills/god-master/**'
       - 'skills/latex/**'
       - 'skills/itqe/**'
       - 'skills/@itqe/**'
@@ -20,7 +20,7 @@ on:
       - '.github/workflows/god-document-qa.yml'
   pull_request:
     paths:
-      - 'skills/God/**'
+      - 'skills/god-master/**'
       - 'skills/latex/**'
       - 'skills/itqe/**'
       - 'skills/@itqe/**'
@@ -50,9 +50,9 @@ jobs:
         run: python -m pip install "PyMuPDF>=1.24,<2" "python-docx>=1.1,<2"
       - name: Run two complete regression passes
         env:
-          PYTHONPATH: skills/God/scripts
+          PYTHONPATH: skills/god-master/scripts
         run: |
-          python -m unittest discover -s skills/God/tests -p 'test_*.py' -v
-          python -m unittest discover -s skills/God/tests -p 'test_*.py' -v
+          python -m unittest discover -s skills/god-master/tests -p 'test_*.py' -v
+          python -m unittest discover -s skills/god-master/tests -p 'test_*.py' -v
       - name: Verify Python syntax
-        run: python -m compileall -q skills/God/scripts skills/God/tests
+        run: python -m compileall -q skills/god-master/scripts skills/god-master/tests

@@ -5,7 +5,7 @@ description: Wrap supplied prompt text with the exact above-PhD interdisciplinar
 # /genius
 
 ## Invocation
-`/genius <USER_PROMPT>`
+`/genius-wrap <USER_PROMPT>` (case-insensitive explicit wrapper mode; direct legacy wrapper hosts may still accept `/genius`).
 
 ## Behavior
 1. Extract all text after `/genius` verbatim as `USER_PROMPT`, preserving line breaks, formatting, equations, and nested directives.

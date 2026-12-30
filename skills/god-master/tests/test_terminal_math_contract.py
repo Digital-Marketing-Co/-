@@ -7,7 +7,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
 CONSUMERS = (
-    "skills/God/SKILL.md",
+    "skills/god-master/SKILL.md",
     "skills/pe/SKILL.md",
     "skills/4629/SKILL.md",
     "skills/Complete/SKILL.md",

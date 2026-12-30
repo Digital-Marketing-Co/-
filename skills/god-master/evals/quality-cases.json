@@ -5,7 +5,7 @@
       "id": "god-authority",
       "prompt": "/God /expound",
       "assertions": [
-        "canonical skills/God/SKILL.md authority"
+        "canonical skills/god-master/SKILL.md authority"
       ],
       "grader": "Check observed output against the assertion and record evidence-backed PASS, FAIL, BLOCKED, or NOT TESTED."
     },
@@ -26,6 +26,6 @@
       "grader": "Check observed output against the assertion and record evidence-backed PASS, FAIL, BLOCKED, or NOT TESTED."
     }
   ],
-  "skill": "God",
+  "skill": "god-master",
   "schema_version": 1
 }
