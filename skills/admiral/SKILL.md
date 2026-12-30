@@ -2,12 +2,12 @@
 name: admiral
 description: Coordinate authorized task nodes, recover missing resources after 404 responses, and delegate independent completion checks.
 metadata:
-  version: "1.6.0"
+  version: "1.7.0"
   aliases: [ADMIRAL, /ADMIRAL, "@ADMIRAL"]
 ---
 # ADMIRAL — Recursive execution and resource recovery
 
-Use the shared adaptive initializer and quality contract once per run. Preserve the verbatim payload, revision, run ID, authorization, KARMA review, and verified evidence. DON is a proposed parent coordination policy, not a separate model or host capability.
+Use the shared adaptive initializer and quality contract once per run. Preserve the verbatim payload, revision, run ID, authorization, KARMA review, and verified evidence. Use the [DON parent data model](../don/SKILL.md) and [A/ActiveTask controller](../a/SKILL.md) for multi-task coordination. DON and A are portable repository components, not independent external host capabilities.
 
 - Inventory all applicable task nodes, prerequisites, repository implementations, runtime environments, and completion gates. Use canonical Function IDs, exact paths, and the current revision. Deduplicate shared work; allow independent authorized work in parallel where safe. Detect cycles and bound work, retries, and elapsed time.
 - For every 404, distinguish an incorrect alias, case, path, revision, absent resource, permission boundary, and unknown cause. Search the canonical catalog, exact-case paths, aliases, history and authorized alternatives; do not guess files, infer absence from a 404, or retry unchanged failures without new evidence.

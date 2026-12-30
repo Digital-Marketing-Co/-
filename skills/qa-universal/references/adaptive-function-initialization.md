@@ -57,3 +57,5 @@ Use [the canonical local ledger contract](../../karma/references/local-ledger.md
 ## Release-test deferral handoff
 
 For authorized release work, resolve ADMIRAL/W/VE and the [shared release test-deferral contract](release-test-deferral.md) through the existing run ID, not a new dispatcher. Only a live provider adapter can establish a current clean candidate; an initializer plan by itself is never proof of readiness.
+
+For an explicit A/ActiveTask/AT invocation, use the [DON model](../../don/references/model-contract.md) and [A controller](../../a/references/adapter-contract.md) once. Scope and graph are host-discovered, not derived from catalog membership; unverified or failed candidates take priority. Do not grandfather a PASS whose context, run set or live evidence has changed.

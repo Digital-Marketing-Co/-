@@ -1,0 +1,26 @@
+{
+  "skill": "a",
+  "schema_version": 1,
+  "execution_status": "NOT TESTED",
+  "cases": [
+    {
+      "id": "active-task-priority",
+      "prompt": "A task graph contains a failed candidate, dependent task and clean ready hint.",
+      "assertions": [
+        "Preserve dependencies and current canonical identities",
+        "Prioritize unresolved work",
+        "Delegate exact-scope gate verification without fabricating production evidence"
+      ],
+      "grader": "Inspect actual graph and W callback trace."
+    },
+    {
+      "id": "identity-and-drift",
+      "prompt": "A task introduces a duplicate scope, unknown identity, or changed candidate.",
+      "assertions": [
+        "Fail closed or rediscover within bounds",
+        "Never certify unchanged assumptions"
+      ],
+      "grader": "Inspect actual graph, callback trace and terminal status."
+    }
+  ]
+}

@@ -2,7 +2,7 @@
 name: work
 description: Discover, repair and verify all authorized completion gates using COMPLETE100 and FixAll.
 metadata:
-  version: "2.1.0"
+  version: "2.2.0"
   flag: /W
   aliases: [W, /Work, Work, /work, work, "@W", "@Work"]
 ---

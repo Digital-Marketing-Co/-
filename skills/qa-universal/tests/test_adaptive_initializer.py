@@ -158,6 +158,14 @@ class AdaptiveInitializationTests(unittest.TestCase):
         missing=dict(gates);del missing["privacy"]
         self.assertEqual(ai.completion("rev-a",[a,{**b,"gates":missing}])["status"],"BLOCKED")
 
+    def test_terminal_invalid_review_is_not_pass(self):
+        self.assertEqual(ai.completion("rev",[None,{}])["status"],"BLOCKED")
+        gates={k:{"status":"PASS","evidence":"fixture"} for k in
+               (*ai.HARD_GATES,"functional_qa","visual_qa",*ai.KARMA_DIMENSIONS)}
+        one={"revision":"rev","review_id":"one","gates":gates}
+        two={"revision":"rev","review_id":"two","gates":{**gates,"privacy":{"status":"PASS","evidence":" "}}}
+        self.assertEqual(ai.completion("rev",[one,two])["status"],"BLOCKED")
+
     def test_private_karma_sink(self):
         p=ai.initialize("/God private raw argument",self.catalog)
         with tempfile.TemporaryDirectory() as tmp:

@@ -442,8 +442,10 @@ def completion(revision, passes):
     if not isinstance(passes, list) or len(passes) < 2:
         return {"status": "BLOCKED", "reason": "two complete reviews required"}
     final = passes[-2:]
+    if not all(isinstance(p, dict) and isinstance(p.get("gates"), dict) for p in final):
+        return {"status": "BLOCKED", "reason": "malformed review evidence"}
     ids = [p.get("review_id") for p in final]
-    if not all(isinstance(x,str) and x for x in ids) or len(set(ids)) != 2:
+    if not all(isinstance(x,str) and x.strip() for x in ids) or len(set(ids)) != 2:
         return {"status": "BLOCKED", "reason": "distinct review identifiers required"}
     for review in final:
         if review.get("revision") != revision:
@@ -451,7 +453,8 @@ def completion(revision, passes):
         for key in (*HARD_GATES, "functional_qa", "visual_qa", *KARMA_DIMENSIONS):
             gate = review.get("gates", {}).get(key, {})
             eligible = ("PASS",) if key in HARD_GATES and key != "artifact_persistence" else ("PASS", "NOT_APPLICABLE")
-            if gate.get("status") not in eligible or not gate.get("evidence"):
+            if (not isinstance(gate, dict) or gate.get("status") not in eligible
+                    or not isinstance(gate.get("evidence"), str) or not gate["evidence"].strip()):
                 return {"status": "BLOCKED", "reason": f"unverified gate: {key}"}
     return {"status": "VERIFIED", "revision": revision, "review_ids": ids}
 

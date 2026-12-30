@@ -3,7 +3,7 @@ import copy
 import time
 import unittest
 
-from test_release_test_deferral import identity, evidence
+from test_release_test_deferral import identity, evidence, policy
 from test_w_completion import Host
 from completion_gates import run_w
 
@@ -31,6 +31,7 @@ class ReadyHost(Host):
         for row in result:
             row["release_context"] = copy.deepcopy(self.context)
             row["reviewed_at"] = self.now
+            row["release_evidence_sha256"] = policy.evaluate(self.context, self.proof, tuple(g.id for g in self.gates), now=self.now).get("release_evidence_sha256")
         return result
 
 
@@ -82,6 +83,33 @@ class WReleaseDeferralTests(unittest.TestCase):
         r = run_w(host)
         self.assertEqual(r["status"],"VERIFIED")
         self.assertNotIn("test_deferral",r)
+        self.assertTrue(host.trace)
+
+    def test_review_without_run_fingerprint_falls_back(self):
+        host = ReadyHost()
+        original = host.reviews
+        def legacy(revision):
+            reviews = original(revision)
+            for review in reviews:
+                review.pop("release_evidence_sha256")
+            return reviews
+        host.reviews = legacy
+        report = run_w(host)
+        self.assertEqual(report["status"],"VERIFIED")
+        self.assertNotIn("test_deferral",report)
+        self.assertTrue(host.trace)
+
+    def test_context_drift_during_provider_readback_falls_back(self):
+        host=ReadyHost()
+        original=host.production_readiness
+        def drift(context):
+            proof=original(context)
+            host.context["deployment_context"]="new-runtime"
+            return proof
+        host.production_readiness=drift
+        report=run_w(host)
+        self.assertEqual(report["status"],"VERIFIED")
+        self.assertNotIn("test_deferral",report)
         self.assertTrue(host.trace)
 
     def test_discovery_only_never_invokes_provider(self):

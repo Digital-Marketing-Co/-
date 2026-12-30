@@ -109,7 +109,7 @@ class DeferralTests(unittest.TestCase):
             self.blocked("MISSING_RUN_EVIDENCE")
 
     def test_readbacks_cannot_be_old_or_future(self):
-        for observed in (NOW-301, NOW+1, None):
+        for observed in (NOW-301, NOW-300, NOW+1, None):
             self.proof["observed_at"] = observed
             self.blocked("STALE_PROVIDER_READBACK")
 
@@ -129,8 +129,8 @@ class DeferralTests(unittest.TestCase):
 
     def test_two_reviews_must_match_full_context_and_freshness(self):
         p = self.decide()
-        reviews = [{"release_context":copy.deepcopy(self.context),"reviewed_at":NOW},
-                   {"release_context":copy.deepcopy(self.context),"reviewed_at":NOW}]
+        reviews = [{"release_context":copy.deepcopy(self.context),"reviewed_at":NOW,"release_evidence_sha256":p["release_evidence_sha256"]},
+                   {"release_context":copy.deepcopy(self.context),"reviewed_at":NOW,"release_evidence_sha256":p["release_evidence_sha256"]}]
         self.assertTrue(policy.reviews_current(self.context,reviews,p,now=NOW))
         reviews[1]["release_context"]["configuration_sha256"] = "0"*64
         self.assertFalse(policy.reviews_current(self.context,reviews,p,now=NOW))
@@ -140,10 +140,38 @@ class DeferralTests(unittest.TestCase):
 
     def test_malformed_or_expired_reuse_plan_cannot_validate_reviews(self):
         plan = self.decide()
-        reviews = [{"release_context": self.context, "reviewed_at": NOW}] * 2
+        reviews = [{"release_context": self.context, "reviewed_at": NOW, "release_evidence_sha256":plan["release_evidence_sha256"]}] * 2
         for p in ({**plan, "reused": [{}]}, {**plan, "defer_until": NOW},
                   {**plan, "defer_until": None}, {**plan, "reused": "invalid"}):
             self.assertFalse(policy.reviews_current(self.context, reviews, p, now=NOW))
+
+    def test_live_readback_deadline_and_exact_run_review(self):
+        first=self.decide()
+        self.assertEqual(first["recheck_at"],NOW+300)
+        reviews=[{"release_context":self.context,"reviewed_at":NOW,"release_evidence_sha256":first["release_evidence_sha256"]}]*2
+        self.assertTrue(policy.reviews_current(self.context,reviews,first,now=NOW+299))
+        self.assertFalse(policy.reviews_current(self.context,reviews,first,now=NOW+300))
+        wrong=[{**r,"release_evidence_sha256":"0"*64} for r in reviews]
+        self.assertFalse(policy.reviews_current(self.context,wrong,first,now=NOW))
+        old=[{**r,"reviewed_at":NOW-1} for r in reviews]
+        self.assertFalse(policy.reviews_current(self.context,old,first,now=NOW))
+        self.proof["observed_at"]=NOW+5
+        final=self.decide(now=NOW+5)
+        self.assertTrue(policy.reviews_current(self.context,reviews,final,initial_plan=first,now=NOW+5))
+        self.proof["gates"][0]["run_id"]="new-run"
+        changed=self.decide(now=NOW+5)
+        self.assertFalse(policy.reviews_current(self.context,reviews,changed,initial_plan=first,now=NOW+5))
+
+    def test_final_readback_cannot_extend_initial_test_expiry(self):
+        self.proof["gates"][0]["valid_until"]=NOW+10
+        first=self.decide()
+        reviews=[{"release_context":self.context,"reviewed_at":NOW,
+                  "release_evidence_sha256":first["release_evidence_sha256"]}]*2
+        self.proof["gates"][0]["valid_until"]=NOW+1000
+        self.proof["observed_at"]=NOW+11
+        final=self.decide(now=NOW+11)
+        self.assertFalse(policy.reviews_current(self.context,reviews,final,
+                                                initial_plan=first,now=NOW+11))
 
     def test_invalid_or_empty_current_context(self):
         for bad in ({}, None, {**self.context,"head_sha":"not-a-sha"}):

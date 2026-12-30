@@ -149,6 +149,8 @@ def run_w(adapter: Adapter, *, max_rounds=5, max_gates=256, discovery_only=False
             from copy import deepcopy
             bound = deepcopy(context)
             proof = get_readiness(deepcopy(bound))
+            if get_context(snap) != bound:
+                return None, None
             plan = _deferral.evaluate(bound, proof, [g.id for g in ordered])
             return bound, plan
         except Exception:
@@ -199,10 +201,23 @@ def run_w(adapter: Adapter, *, max_rounds=5, max_gates=256, discovery_only=False
                     snap, ordered = observed, observed_order
                     revision = snap.revision
                     continue
+                # A same-SHA environment/configuration change is invisible to
+                # Snapshot.revision. Check it after the authorization callbacks.
+                try:
+                    terminal_context = adapter.production_context(snap)
+                except Exception:
+                    terminal_context = None
+                observed, observed_order = discover()
+                if observed != snap:
+                    snap, ordered = observed, observed_order
+                    revision = snap.revision
+                    continue
                 if (terminal["status"] == "VERIFIED" and final_context == context
+                        and terminal_context == context
                         and final_plan and final_plan["decision"] == "DEFER_REDUNDANT_RETESTS"
                         and final_plan["reused"] == plan["reused"]
-                        and _deferral.reviews_current(context, reviews, final_plan)):
+                        and _deferral.reviews_current(context, reviews, final_plan,
+                                                      initial_plan=plan)):
                     for row in final_plan["reused"]:
                         events.append({"gate": row["gate_id"], "phase": "COMPLETE100",
                                        "status": "PASS", "revision": revision,
@@ -218,6 +233,10 @@ def run_w(adapter: Adapter, *, max_rounds=5, max_gates=256, discovery_only=False
                                        "execution": "REUSED_EXECUTED_PASS"})
                     unresolved = []
                     report = result("VERIFIED", terminal=terminal)
+                    # A provider may shorten evidence validity. Never extend an
+                    # earlier test-evidence expiry during the same decision.
+                    final_plan["defer_until"] = min(plan["defer_until"], final_plan["defer_until"])
+                    final_plan["recheck_at"] = min(final_plan["recheck_at"], final_plan["defer_until"])
                     report["test_deferral"] = final_plan
                     return report
                 # A missing/changed review, context or proof never clears a gate.

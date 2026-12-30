@@ -18,3 +18,5 @@ If a confirmed repair requires writing files or changing a deployment, use W's e
 Tests are synthetic except the optional readback fixture described in the release record. No real-data training or live automatic host dispatch is established.
 
 For release gates, use W’s optional provider-backed readiness adapter, not the 404 recovery adapter. See the [shared release test-deferral contract](../../qa-universal/references/release-test-deferral.md). Do not equate repository retrieval with a tested release or provision a second release engine.
+
+For multiple authorized tasks, A uses the DON data model and delegates resource recovery to this adapter and completion to W. A’s ready label is not release evidence. The shared policy requires the latest exact-run fingerprint, independent context-bound reviews and the live readback deadline before reusing an executed PASS; provider mapping and authorization remain host responsibilities.

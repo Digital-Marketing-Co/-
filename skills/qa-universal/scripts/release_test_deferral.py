@@ -1,10 +1,12 @@
 """Validate a live, revision-bound release evidence snapshot; never run or waive tests."""
 from __future__ import annotations
 
+import hashlib
+import json
 import re
 import time
 
-VERSION = "1.0.0"
+VERSION = "1.1.0"
 MAX_READBACK_AGE = 300
 MAX_PASS_AGE = 86400
 MAX_GATES = 1024
@@ -35,6 +37,13 @@ def _context(value):
                                                      "configuration_sha256")))
 
 
+def _fingerprint(context, reused):
+    """Bind review evidence to the exact context and executed run set."""
+    raw = json.dumps({"context": context, "runs": sorted(reused, key=lambda r: r["gate_id"])},
+                     sort_keys=True, separators=(",", ":"), ensure_ascii=True)
+    return hashlib.sha256(raw.encode("utf-8")).hexdigest()
+
+
 def evaluate(current, proof, gate_ids, *, now=None):
     """Return a conservative plan; input truth must come from authorized provider readback.
 
@@ -48,7 +57,7 @@ def evaluate(current, proof, gate_ids, *, now=None):
 
     def run(reason):
         return {"version": VERSION, "decision": "RUN_REQUIRED", "reason": reason,
-                "defer_until": None, "reused": []}
+                "defer_until": None, "recheck_at": None, "reused": []}
 
     if not _time(now) or not _context(current):
         return run("INVALID_CURRENT_CONTEXT")
@@ -65,7 +74,7 @@ def evaluate(current, proof, gate_ids, *, now=None):
     if not _text(proof.get("provider_evidence")):
         return run("MISSING_PROVIDER_EVIDENCE")
     observed = proof.get("observed_at")
-    if not _time(observed) or observed > now or now - observed > MAX_READBACK_AGE:
+    if not _time(observed) or observed > now or now - observed >= MAX_READBACK_AGE:
         return run("STALE_PROVIDER_READBACK")
     rows = proof.get("gates")
     if not isinstance(rows, (list, tuple)) or len(rows) != len(gate_ids):
@@ -91,28 +100,59 @@ def evaluate(current, proof, gate_ids, *, now=None):
                 or now >= expires or now - passed >= MAX_PASS_AGE):
             return run("EXPIRED_OR_INVALID_PASS")
     deadline = min(min(r["valid_until"], r["passed_at"] + MAX_PASS_AGE) for r in rows)
+    reused = [{"gate_id": g, "run_id": by_id[g]["run_id"],
+               "evidence": by_id[g]["evidence"], "passed_at": by_id[g]["passed_at"]}
+              for g in gate_ids]
     return {"version": VERSION, "decision": "DEFER_REDUNDANT_RETESTS", "reason": "CURRENT_CLEAN_BUILD",
-            "defer_until": deadline,
-            "reused": [{"gate_id": g, "run_id": by_id[g]["run_id"],
-                        "evidence": by_id[g]["evidence"], "passed_at": by_id[g]["passed_at"]}
-                       for g in gate_ids]}
+            "defer_until": deadline, "recheck_at": min(deadline, observed + MAX_READBACK_AGE),
+            "observed_at": observed, "provider_evidence": proof["provider_evidence"],
+            "release_evidence_sha256": _fingerprint(current, reused), "reused": reused}
 
 
-def reviews_current(context, reviews, plan, *, now=None):
-    """Additional full-context freshness check; use the existing terminal verifier too."""
+def _valid_plan(context, plan, now):
+    if (not isinstance(plan, dict) or plan.get("version") != VERSION
+            or plan.get("decision") != "DEFER_REDUNDANT_RETESTS"
+            or not _time(plan.get("observed_at")) or not _text(plan.get("provider_evidence"))
+            or not _time(plan.get("defer_until")) or not _time(plan.get("recheck_at"))
+            or not plan["observed_at"] <= now < plan["recheck_at"]
+            or plan["recheck_at"] != min(plan["defer_until"], plan["observed_at"] + MAX_READBACK_AGE)):
+        return False
+    rows = plan.get("reused")
+    if not isinstance(rows, list) or not 0 < len(rows) <= MAX_GATES:
+        return False
+    if not all(isinstance(r, dict) and set(r) == {"gate_id", "run_id", "evidence", "passed_at"}
+               and all(_text(r[k]) for k in ("gate_id", "run_id", "evidence"))
+               and _time(r["passed_at"]) and r["passed_at"] <= plan["observed_at"]
+               and now - r["passed_at"] < MAX_PASS_AGE for r in rows):
+        return False
+    if len({r["gate_id"] for r in rows}) != len(rows):
+        return False
+    return plan.get("release_evidence_sha256") == _fingerprint(context, rows)
+
+
+def reviews_current(context, reviews, plan, *, initial_plan=None, now=None):
+    """Check current readback and bind independent reviews to the actual run set.
+
+    If the provider was reread after review, the first snapshot anchors the review
+    timestamp; the second must be current and show exactly the same executions.
+    The shared COMPLETE100 verifier remains required.
+    """
     if now is None:
         now = int(time.time())
-    if (not _context(context) or not _time(now) or not isinstance(reviews, list)
-            or len(reviews) < 2 or not isinstance(plan, dict)
-            or plan.get("decision") != "DEFER_REDUNDANT_RETESTS"
-            or not isinstance(plan.get("reused"), list) or not plan["reused"]
-            or not all(isinstance(row, dict) and _time(row.get("passed_at"))
-                       for row in plan["reused"])
-            or not _time(plan.get("defer_until")) or now >= plan["defer_until"]):
+    if not _context(context) or not _time(now) or not _valid_plan(context, plan, now):
+        return False
+    first = plan if initial_plan is None else initial_plan
+    if (not isinstance(first, dict) or not _time(first.get("observed_at"))
+            or first["observed_at"] > plan["observed_at"]
+            or not _valid_plan(context, first, first["observed_at"])
+            or now >= first["defer_until"]
+            or first["release_evidence_sha256"] != plan["release_evidence_sha256"]
+            or not isinstance(reviews, list) or len(reviews) < 2):
         return False
     latest_pass = max(row["passed_at"] for row in plan["reused"])
     return all(isinstance(review, dict) and review.get("release_context") == context
+               and review.get("release_evidence_sha256") == plan["release_evidence_sha256"]
                and _time(review.get("reviewed_at"))
-               and latest_pass <= review["reviewed_at"] <= now
-               and now - review["reviewed_at"] < MAX_PASS_AGE
+               and max(latest_pass, first["observed_at"]) <= review["reviewed_at"] <= now
+               and now - review["reviewed_at"] <= MAX_READBACK_AGE
                for review in reviews[-2:])

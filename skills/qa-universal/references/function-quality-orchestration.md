@@ -57,3 +57,5 @@ For bundled or unavailable tools, use supported alternatives where meaningful; r
 ## 6. Production-only redundant test deferral
 
 Apply the [release test-deferral contract](release-test-deferral.md) for production-ready error-free exact candidates. Preserve the original executed evidence and fresh independent reviews. Prioritize failing and unverified work; invalidate on input, policy, environment, inventory or evidence drift. This never substitutes for new, required or artifact-specific QA.
+
+For multiple active tasks, use [A](../../a/SKILL.md) over the [DON model](../../don/SKILL.md) to prioritize unresolved work, then delegate to ADMIRAL/W/COMPLETE100. The single release-test deferral contract binds each final review to the exact executed checks and separate live-readback expiration.
