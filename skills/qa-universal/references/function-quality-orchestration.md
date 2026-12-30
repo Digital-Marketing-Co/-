@@ -35,6 +35,8 @@ Apply the [artifact persistence, retrieval and link integrity protocol](artifact
 
 ## 5. Local, evidence-gated optimization (QA and VQA)
 
+Use the [shared growth contract](learning-growth-contract.md) to measure approved, unique, relevant samples and independent project coverage for both existing learners. The initializer scopes this plan once per invocation; keep fixed scoring until a separately authorized, held-out review establishes that a candidate is better. Capabilities described in the catalog do not establish runtime access.
+
 Optimize in this priority order:
 1. Hard gates: correctness, source/claim integrity, safety, user scope, accessibility, output validity, private-data protection. Reject any failure; no weighted score can override it.
 2. Completeness: required units, source coverage, functional and citation correctness, regression evidence.

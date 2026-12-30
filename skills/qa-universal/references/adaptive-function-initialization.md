@@ -24,6 +24,10 @@ The legacy slash-token planner stays available for its documented callers. The a
 
 On an observed Function resource 404, invoke the shared [ADMIRAL recovery adapter](../../admiral/scripts/recover_404.py) once with the existing run's revision and catalog. Resolve the exact canonical path through the current alias registry before retrying. Preserve a bounded incident list, authorization, KARMA, retrieval and dependency evidence. Rediscover the catalog on revision changes; do not create another Function for a known alias. Unknown, ambiguous or inaccessible resources remain blocked until authorized evidence supports a repair. W and FixAll own repair and final revalidation; Complete retains terminal certification. Non-Function resource errors require the corresponding provider's authorized inventory and evidence. The host must actually call the adapter; this contract does not install host interception.
 
+## GLOBAL data growth (v1.0.0)
+
+Every call to the shared initializer now emits one task-local learning plan. See [learning growth contract](learning-growth-contract.md) for approved structured intake, cohort coverage, model review, and evidence-gated capability discovery. Host-supplied learning records are distinct from the original payload and are not inspected without a passing KARMA review and a planned invocation. No model training, data acquisition, or capability activation occurs during initialization.
+
 ## Host adapter (Python)
 
 - Call `registry(root)` against the verified canonical checkout.
