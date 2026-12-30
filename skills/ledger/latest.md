@@ -2,7 +2,7 @@
 
 ## Sync log
 
-| 2026-12-30 | Case-insensitive canonical migration; T alias | review candidate | base 9b107cc | Renamed God, GENIUS and Final collision paths; retained all source contracts, migrated CI and references, preserved contextual GENIUS modes, and restored T to Textbook. 82 universal, 20 recovery and 23 GOD document tests passed on the local migration candidate. Host installation and external consumer migration remain separate. |
+| 2026-12-30 | ActiveTask A/AT v1.0.0; GLOBAL initializer v3.2.0 | review candidate | base f0ae117 | DON parent data object preserves full catalog and initializer record; bounded dynamic task DAG, W gate adapters, revision-bound independent hierarchy verification. 92 universal tests (including 10 A tests) passed twice; 20 ADMIRAL and 23 GOD tests passed on the candidate. No installed host, actual external task execution, paid inference or deployment claimed. |
 
 | 2026-12-30 | ADMIRAL v1.6.0; W v2.1.0; VE v3.2.0 | review candidate | base d889baa | Shared production-only test deferral; current exact context, actual PASS records, complete inventory, five-minute readback and 24-hour maximum evidence age; mandatory checks and two independent final reviews retained. 23 new local regression cases, 82 universal QA tests, 61 repository tests, 20 recovery tests and six SyncSkills tests. No provider settings modification, deployed host adapter, scheduled jobs or website release. |
 

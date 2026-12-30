@@ -88,3 +88,7 @@ Review semantic HTML, accessible names, headings and image alternatives on every
 ## Revision-bound production test deferral (v1.0.0)
 
 For every Function or Skill handling an authorized production release, apply the [shared release test-deferral contract](skills/qa-universal/references/release-test-deferral.md) once per release candidate through ADMIRAL, W and VE. Reuse actual successful, current exact-context executions only; postpone redundant invocations, not required tests, new revisions, fresh verification, or security/accessibility gates. No inferred host activation or deployment.
+
+## DON → ActiveTask (A / AT) global task coordination
+
+After validating unique case-insensitive canonical identities, use [ActiveTask](skills/active-task/SKILL.md) as the shared task-local coordination contract. It inherits the full existing DON catalog, initializer and dynamic snapshot model; W owns each task's gates, FixAll and COMPLETE100. Apply through the shared initializer to all current and future Functions. Only authorized host adapters may execute tasks; independently certify the unchanged hierarchy. Do not claim installed host activation from repository changes.

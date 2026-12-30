@@ -11,7 +11,7 @@ URL = re.compile(r"https?://\S+")
 QUOTED = re.compile(r'(?:"[^"\n]*"|“[^”\n]*”|(?<![\w])\'[^\'\n]*\'(?![\w]))')
 INLINE = re.compile(r"`[^`\n]*`")
 FENCE = re.compile(r"```[\s\S]*?```")
-ALIASES = {"t": "textbook", "gs": "genius-refine", "genius-wrap": "genius", "banners": "banner", "chapter-banner": "banner", "image": "images", "wca": "wca-ivy-biblio", "ivy-biblio": "wca-ivy-biblio", "academy-ivy-biblio": "wca-ivy-biblio", "qa": "qa-universal", "perfect": "4629", "prfct": "4629", "prf": "4629", "prfc": "4629", "per": "4629", "6429": "4629"}
+ALIASES = {"a": "active-task", "at": "active-task", "activetask":"active-task", "t": "textbook", "gs": "genius-refine", "genius-wrap": "genius", "banners": "banner", "chapter-banner": "banner", "image": "images", "wca": "wca-ivy-biblio", "ivy-biblio": "wca-ivy-biblio", "academy-ivy-biblio": "wca-ivy-biblio", "qa": "qa-universal", "perfect": "4629", "prfct": "4629", "prf": "4629", "prfc": "4629", "per": "4629", "6429": "4629"}
 DEPENDENCIES = {"images": ["banner"], "atlas": ["banner"], "itqe": ["latex"], "qa-universal": []}
 STAGES = ["atlas", "banner", "images", "latex", "itqe", "copyright", "compression", "qa-universal"]
 

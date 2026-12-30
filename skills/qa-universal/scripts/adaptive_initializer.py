@@ -13,7 +13,7 @@ import uuid
 from collections import defaultdict
 from pathlib import Path
 
-VERSION = "3.1.0"
+VERSION = "3.2.0"
 ROOT = Path(__file__).resolve().parents[3]
 NAME = re.compile(r"(?m)^name:[ \t]*(?:'([^'\n]+)'|\"([^\"\n]+)\"|([^\s#]+))[ \t]*$")
 IDENT = re.compile(r"(?:[A-Za-z0-9][A-Za-z0-9_-]*|🎨)\Z")
@@ -422,6 +422,8 @@ def initialize(text, catalog, *, fields=None, explicit=None, preferences=None,
             "suggested_functions": [] if "genius" in selected else _dedup_suggestions(payload, catalog, selected),
             "configuration": config, "karma": review, "stages": list(STAGES),
             "learning": learning,
+            "active_task": {"policy": "DON/ActiveTask", "available": "active-task" in catalog["functions"],
+                            "requested": "active-task" in selected, "host_execution": "NOT RUN"},
             "executed": False}
 
 def completion(revision, passes):
