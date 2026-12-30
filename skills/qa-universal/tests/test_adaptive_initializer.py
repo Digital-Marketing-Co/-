@@ -20,13 +20,15 @@ class AdaptiveInitializationTests(unittest.TestCase):
         self.assertEqual(len(self.catalog["functions"]),len(list((ROOT/"skills").rglob("SKILL.md"))))
         self.assertEqual(len(self.catalog["engines"]),len(list((ROOT/"engines").rglob("ENGINE.md"))))
         self.assertFalse(self.catalog["unresolved_collisions"])
+        self.assertFalse(self.catalog["known_collisions"])
+        self.assertEqual(len(self.catalog["functions"]),len({n.casefold() for n in self.catalog["functions"]}))
         for entry in self.catalog["functions"].values():
             self.assertEqual(entry["sha256"], hashlib.sha256((ROOT/entry["path"]).read_bytes()).hexdigest())
 
     def test_every_identity_has_case_insensitive_route(self):
         for name in self.catalog["functions"]:
             with self.subTest(name=name):
-                mode = "wrap" if name == "genius" else "refine" if name == "GENIUS" else None
+                mode = "wrap" if name == "genius" else "refine" if name == "genius-refine" else None
                 for spelling in (name.lower(), name.upper(), name.swapcase()):
                     match = ai.resolve("/"+spelling,self.catalog,genius_mode=mode)
                     self.assertEqual(match["status"],"RESOLVED")
@@ -43,13 +45,13 @@ class AdaptiveInitializationTests(unittest.TestCase):
 
     def test_chain_and_dedup(self):
         p = ai.initialize("GOD × GeNiUs × PERFECT × OPTIMIZE100 × /god {brief}",self.catalog)
-        self.assertEqual(p["selected_functions"],["god","GENIUS","perfect"])
+        self.assertEqual(p["selected_functions"],["god","genius-refine","perfect"])
         self.assertEqual(p["payload"]," {brief}")
         self.assertEqual(tuple(p["stages"]),ai.STAGES)
         self.assertEqual(p["resolved"][3]["stage"],"OPTIMIZE100")
 
     def test_legacy_aliases(self):
-        for alias,target in {"@p":"proceed","/d":"disabled","/6429":"perfect","/format":"case","/fixall":"fa","/GS":"GENIUS","/DoD":"dodpredidential","/c":"Complete","/Db":"dashboard","/VC":"ve","/compress":"compression"}.items():
+        for alias,target in {"@p":"proceed","/d":"disabled","/6429":"perfect","/format":"case","/fixall":"fa","/GS":"genius-refine","/DoD":"dodpredidential","/c":"Complete","/Db":"dashboard","/VC":"ve","/compress":"compression","@T":"textbook"}.items():
             with self.subTest(alias=alias):
                 self.assertEqual(ai.resolve(alias,self.catalog)["name"],target)
 
@@ -63,7 +65,7 @@ class AdaptiveInitializationTests(unittest.TestCase):
         self.assertEqual(p2["payload"]," keep this exact")
         self.assertEqual(p2["run_id"],p["run_id"])
         self.assertFalse(p2["configuration"]["interactive"])
-        self.assertEqual(ai.initialize("/GENIUS",self.catalog)["selected_functions"],["GENIUS"])
+        self.assertEqual(ai.initialize("/GENIUS",self.catalog)["selected_functions"],["genius-refine"])
         self.assertEqual(ai.initialize("/GENIUS-WRAP /PE",self.catalog)["suggested_functions"],[])
 
     def test_expansion_alias_collision(self):
@@ -131,7 +133,7 @@ class AdaptiveInitializationTests(unittest.TestCase):
             self.assertEqual(p["configuration"]["resolved"]["orientation"],{"value":"landscape","source":"explicit"})
             self.assertEqual(p["configuration"]["resolved"]["motion"]["value"],False)
         with self.assertRaises(ValueError): ai.initialize("/parallax {orientation=landscape, motion=false}",self.catalog,explicit={"orientation":"portrait"})
-        self.assertEqual(ai.initialize('/GENIUS {"genius_mode":"refine"}',self.catalog)["selected_functions"],["GENIUS"])
+        self.assertEqual(ai.initialize('/GENIUS {"genius_mode":"refine"}',self.catalog)["selected_functions"],["genius-refine"])
 
     def test_dependency_graph_order_and_cycle(self):
         p=ai.initialize("/LaTeX × /ITQE math",self.catalog)

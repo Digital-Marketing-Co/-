@@ -5,7 +5,7 @@ description: Write and visually verify a doctoral-level textbook PDF about the s
 # Textbook
 
 ## Invocation and delivery
-Treat all text after `/textbook` as the subject and constraints. Example: `/textbook differential geometry and tensor calculus`. Use supplied source material when present. If no subject is supplied, ask for the subject; creating or editing this package does not itself request a textbook. Default to English, doctoral depth with a prerequisite bridge, US Letter portrait, and author credit Michael Aaron Loftus. Respect explicit author instructions and distinguish author credit from institutional affiliation or credentials.
+At an explicit command position, `T`, `/T`, `@T`, `textbook`, `/textbook`, and `@textbook` resolve case-insensitively to Textbook. Preserve all following text verbatim as the subject and constraints; do not reinterpret ordinary variables or prose. Example: `/textbook differential geometry and tensor calculus`. Use supplied source material when present. If no subject is supplied, ask for the subject; creating or editing this package does not itself request a textbook. Default to English, doctoral depth with a prerequisite bridge, US Letter portrait, and author credit Michael Aaron Loftus. Respect explicit author instructions and distinguish author credit from institutional affiliation or credentials.
 
 Deliver an actual, searchable PDF, editable source, evidence matrix, image inventory, and QA report. Save through the available persistent file service; return the finished PDF for preview/download. Do not call an outline or sample the finished textbook. Keep intermediate checkpoints so continuation resumes completed work.
 

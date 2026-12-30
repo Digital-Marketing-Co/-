@@ -6,6 +6,10 @@ Apply this shared policy once per authorized Function run. Preserve the speciali
 
 Apply the [GLOBAL Adaptive Function Initialization Protocol ∞](adaptive-function-initialization.md) once per run, before this quality workflow. Use the shared leading-command initializer for supported repository hosts, capture the verbatim payload, inventory current definitions and aliases, and use one conditional configuration and run identifier. Apply the structured KARMA benefit and risk review and use the existing learning baseline or an evidence-gated optional neural candidate only with approved numeric records. The specialist remains authoritative for execution. Do not claim account-wide instrumentation or a model deployment based on a repository change.
 
+## 0a. DON → ActiveTask global coordination
+
+For all authorized current and future Functions, use the shared [ActiveTask policy](../../active-task/SKILL.md) to enumerate tasks, dependency edges, exact revisions, required gates and dynamic task-local data. A and AT are explicit command-position aliases. Preserve the entire initializer plan as DON's parent data model. A host with approved task and W adapters may execute the authorized task inventory; otherwise report planning only. No duplicate dispatch, self-invocation, bypass of prerequisite checks, or new external authorization. Canonical collision repair and validation precede activation.
+
 ## 1. Recovery and change provenance
 
 - Inventory the accessible Function catalog, original creation revisions, all available intentional updates, release records, assets, dependencies, current instructions and actual test evidence. Compare requirements at the feature level, not only names, dates or file counts. Review earlier prompts when actually accessible; identify inaccessible conversations, unpublished edits or missing historical data explicitly. Never invent original prompt text.

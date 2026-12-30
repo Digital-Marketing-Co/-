@@ -10,7 +10,7 @@ import yaml
 
 
 # Published directory names retained for existing host and workflow integrations.
-LEGACY_SKILL_NAMES = frozenset({"Complete", "EX", "GlobalReset", "God", "QUANTA", "ResearchPlus", "Final", "GENIUS", "GoOn", "🎨", "QAIR"})
+LEGACY_SKILL_NAMES = frozenset({"Complete", "EX", "GlobalReset", "QUANTA", "ResearchPlus", "GoOn", "🎨", "QAIR"})
 
 
 def audit(root: Path) -> dict:
@@ -20,6 +20,7 @@ def audit(root: Path) -> dict:
     if not files:
         errors.append('No canonical skills found')
     names = set()
+    folded = set()
     for path in files:
         relative = str(path.relative_to(root))
         text = path.read_text(encoding='utf-8')
@@ -34,6 +35,9 @@ def audit(root: Path) -> dict:
                 raise ValueError('Invalid canonical name')
             if name != path.parent.name or name in names:
                 raise ValueError('Name differs from directory or repeats an identity')
+            if name.casefold() in folded:
+                raise ValueError("Case-colliding canonical identity")
+            folded.add(name.casefold())
             names.add(name)
             if name != name.lower() and name not in LEGACY_SKILL_NAMES:
                 errors.append(f'{relative}: new canonical skill identities must use lowercase')

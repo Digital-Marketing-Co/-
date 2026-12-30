@@ -1,5 +1,5 @@
 ---
-name: GENIUS
+name: genius-refine
 description: Interactive, evidence-first improvement of the latest substantive output, preserving original intent and existing /genius prompt-wrapper behavior.
 ---
 # GENIUS v4.1 — Adaptive interactive improvement
@@ -8,7 +8,7 @@ description: Interactive, evidence-first improvement of the latest substantive o
 Genius improve last output and let’s perfect it!
 
 ## Invocation
-Explicit `GENIUS`, `/GENIUS`, `GS`, or `/GS` invokes this skill. Ordinary mentions of “genius” do not. Existing lowercase `/genius <USER_PROMPT>` remains the separate verbatim prompt-wrapping skill at `skills/genius/SKILL.md`; do not change its behavior.
+Explicit `GENIUS-REFINE`, `/GENIUS-REFINE`, `GS`, or `/GS` invokes this skill regardless of case. Ordinary mentions of “genius” do not. A bare GENIUS in a command chain selects refinement; a standalone GENIUS with a nonempty payload requires mode selection. `GENIUS-WRAP` selects the separate verbatim prompt-wrapping skill at `skills/genius/SKILL.md`; its output behavior is unchanged.
 
 ## Workflow
 1. Reconstruct the latest substantive output, original request, constraints, and authorized resources. Ask only for essential missing information.

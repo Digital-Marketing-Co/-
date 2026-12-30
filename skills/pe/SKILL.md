@@ -38,7 +38,7 @@ Before generating or editing documents load `skills/references/document-error-pr
 When an interactive futuristic design is requested, use `skills/references/4629-electric-cyan-motion.md` through /4629 and the canonical collision/QA rulebook. Reuse the same component and motion tokens across compatible skills rather than duplicate divergent animation definitions. Route tested rendering/performance/accessibility defects through /karma; describe deterministic regression improvements honestly, with no claim of ML training without actual model evaluation.
 
 ## /God master QA orchestration
-When /God is invoked, follow `skills/God/SKILL.md` for dependency ordering, scoped skill invocation, complete artifact manifests and evidence-backed release. /pe remains task executor; avoid cyclical calls or redundant QA layers. Never claim full completion without actual tests.
+When /God is invoked, follow `skills/god-master/SKILL.md` for dependency ordering, scoped skill invocation, complete artifact manifests and evidence-backed release. /pe remains task executor; avoid cyclical calls or redundant QA layers. Never claim full completion without actual tests.
 
 ## Automatic document maximization and omission-prevention
 When documents or /disabled /p exhaustive requests are in scope, execute `skills/references/document-maximization-coverage.md` as the canonical coverage-and-expansion contract. Build a requirement-to-output traceability matrix, preserve entire source and final ending, expand substantive gaps, check dependencies, and run post-export two-pass QA. The user's /p authorizes continuation of safe non-destructive stages, never unsupported claims, infinite loops or production cutovers.

@@ -7,7 +7,7 @@ metadata:
 ---
 # ADMIRAL — Recursive execution and resource recovery
 
-Use the shared adaptive initializer and quality contract once per run. Preserve the verbatim payload, revision, run ID, authorization, KARMA review, and verified evidence. DON is a proposed parent coordination policy, not a separate model or host capability.
+Use the shared adaptive initializer and quality contract once per run. Preserve the verbatim payload, revision, run ID, authorization, KARMA review, and verified evidence. DON is the parent coordination policy, represented by the portable [ActiveTask data object](../active-task/SKILL.md), not a separate model or installed host capability.
 
 - Inventory all applicable task nodes, prerequisites, repository implementations, runtime environments, and completion gates. Use canonical Function IDs, exact paths, and the current revision. Deduplicate shared work; allow independent authorized work in parallel where safe. Detect cycles and bound work, retries, and elapsed time.
 - For every 404, distinguish an incorrect alias, case, path, revision, absent resource, permission boundary, and unknown cause. Search the canonical catalog, exact-case paths, aliases, history and authorized alternatives; do not guess files, infer absence from a 404, or retry unchanged failures without new evidence.

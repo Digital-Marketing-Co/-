@@ -1,9 +1,10 @@
 ---
-name: Final
+name: final-directive
 description: Bounded, evidence-driven improvement of supplied prompts and specifications with verified completion gates.
 metadata:
   version: "4.0.0"
-  aliases: ["/Final", "/final", "F", "f", "/F", "/f"]
+  aliases: ["/final-directive"]
+  legacy_commands: ["/Final", "/final", "F", "f", "/F", "/f"]
 ---
 # /Final v4.0.0
 
