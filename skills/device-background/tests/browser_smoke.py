@@ -1,0 +1,113 @@
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from PIL import Image
+from playwright.sync_api import sync_playwright, expect
+import argparse
+import re
+parser=argparse.ArgumentParser(description="Offline configurator browser smoke test; requires Playwright and Pillow.")
+parser.add_argument("--browser-executable")
+parser.add_argument("--screenshots",type=Path,default=Path("browser-evidence"))
+args=parser.parse_args()
+args.screenshots.mkdir(parents=True,exist_ok=True)
+root=Path(__file__).resolve().parents[1]
+url=(root/"assets/configurator.html").as_uri()
+with TemporaryDirectory() as td, sync_playwright() as pw:
+    path=Path(td)
+    rgb=Image.new('RGB',(120,180))
+    depth=Image.new('L',(120,180))
+    for y in range(180):
+        for x in range(120):
+            rgb.putpixel((x,y),(x*2,y*255//179,120))
+            depth.putpixel((x,y),int(255*x/119))
+    rgb.save(path/'rgb.png');depth.save(path/'depth.png')
+    Image.new('L',(80,80)).save(path/'wrong.png')
+    browser=pw.chromium.launch(executable_path=args.browser_executable,headless=True,args=['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader'])
+    print('Browser:',browser.version,flush=True)
+    context=browser.new_context(viewport={'width':440,'height':956},device_scale_factor=1,accept_downloads=True)
+    page=context.new_page()
+    external=[];errors=[]
+    page.on('request',lambda r:external.append(r.url) if r.url.startswith(('http:','https:')) else None)
+    page.on('pageerror',lambda e:errors.append(str(e)))
+    page.goto(url)
+    expect(page.locator('#width')).to_have_value('1320')
+    expect(page.locator('#height')).to_have_value('2868')
+    expect(page.locator('#brief')).to_have_value(re.compile('1320 × 2868'))
+    for width,height in [(440,956),(956,440),(1280,900),(320,568)]:
+        page.set_viewport_size({'width':width,'height':height})
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'),(width,height)
+        assert page.locator('#make').bounding_box()['height']>=44
+        page.screenshot(path=str(args.screenshots/f'{width}x{height}.png'),full_page=True)
+    page.set_viewport_size({'width':440,'height':956})
+    page.locator('#width').fill('0')
+    page.locator('#make').click()
+    expect(page.locator('#formStatus')).to_contain_text('Enter integer dimensions')
+    page.locator('#width').fill('1320')
+    page.locator('#geo').select_option('AF')
+    expect(page.locator('#traffic')).to_contain_text('No retrieved')
+    expect(page.locator('#apps')).to_contain_text('unavailable')
+    page.locator('#geo').select_option('WORLD')
+    expect(page.locator('#traffic')).to_contain_text('Observed web traffic')
+    page.locator('#rgb').set_input_files(str(path/'rgb.png'))
+    expect(page.locator('#viewerStatus')).to_contain_text('RGB loaded')
+    page.locator('#manual').click()
+    expect(page.locator('#viewerStatus')).to_contain_text('matching depth map')
+    page.locator('#depth').set_input_files(str(path/'wrong.png'))
+    expect(page.locator('#viewerStatus')).to_contain_text('exactly match RGB')
+    expect(page.locator('#sourceImage')).to_be_visible()
+    page.locator('#depth').set_input_files(str(path/'depth.png'))
+    expect(page.locator('#viewerStatus')).to_contain_text('Aligned dimensions verified')
+    page.locator('#manual').click()
+    expect(page.locator('#viewerStatus')).to_contain_text('Manual depth enabled')
+    expect(page.locator('#glCanvas')).to_be_visible()
+    page.locator('#stage').focus()
+    page.keyboard.press('ArrowRight')
+    expect(page.locator('#panX')).to_have_value('10')
+    page.locator('#panX').focus()
+    page.keyboard.press('End')
+    expect(page.locator('#panX')).to_have_value('100')
+    page.locator('#panY').focus()
+    page.keyboard.press('Home')
+    expect(page.locator('#panY')).to_have_value('-100')
+    page.wait_for_timeout(400)
+    assert page.evaluate('gl.getError() === gl.NO_ERROR')
+    page.screenshot(path=str(args.screenshots/'motion.png'),full_page=True)
+    page.locator('#reset').click()
+    expect(page.locator('#panX')).to_have_value('0')
+    page.locator('#stop').click()
+    expect(page.locator('#sourceImage')).to_be_visible()
+    for btn,dims in [('downloadPortrait',(1320,2868)),('downloadLandscape',(2868,1320))]:
+        with page.expect_download() as di:page.locator('#'+btn).click()
+        with Image.open(di.value.path()) as im:assert im.size==dims
+    # secure file origin and simulated denied orientation permission.
+    page.evaluate("""Object.defineProperty(window,'DeviceOrientationEvent',{configurable:true,value:class {static requestPermission(){return Promise.resolve('denied')}}})""")
+    page.locator('#gyro').click()
+    expect(page.locator('#viewerStatus')).to_contain_text('Permission denied')
+    expect(page.locator('#sourceImage')).to_be_visible()
+    page.evaluate("""Object.defineProperty(window,'DeviceOrientationEvent',{configurable:true,value:undefined})""")
+    page.locator('#gyro').click()
+    expect(page.locator('#viewerStatus')).to_contain_text('orientation unavailable')
+    page.evaluate("""Object.defineProperty(window,'DeviceOrientationEvent',{configurable:true,value:class {static requestPermission(){return Promise.resolve('granted')}}})""")
+    page.locator('#gyro').click()
+    expect(page.locator('#viewerStatus')).to_contain_text('Waiting for usable sensor readings')
+    page.evaluate("""for(const angles of [[0,0,0],[0,12,8]]){const e=new Event('deviceorientation');for(const [i,k] of ['alpha','beta','gamma'].entries())Object.defineProperty(e,k,{value:angles[i]});dispatchEvent(e)}""")
+    expect(page.locator('#viewerStatus')).to_contain_text('neutral calibrated')
+    expect(page.locator('#glCanvas')).to_be_visible()
+    page.emulate_media(reduced_motion='reduce')
+    expect(page.locator('#sourceImage')).to_be_visible()
+    page.locator('#manual').click()
+    expect(page.locator('#viewerStatus')).to_contain_text('Reduced-motion preference')
+    expect(page.locator('#sourceImage')).to_be_visible()
+    # A future registry refresh may contain several periods and sparse ranks.
+    # Check that the presentation neither merges comparisons nor relabels ranks.
+    page.evaluate("""DATA.observations.push({...DATA.observations.find(o=>o.geo==='WORLD'&&o.metric==='web_traffic_share'),period:'2026-10',value:45});globalView();""")
+    expect(page.locator('#traffic .observation-group')).to_have_count(2)
+    expect(page.locator('#traffic .observation-group').first).to_contain_text('2026-11')
+    expect(page.locator('#traffic .observation-group').last).to_contain_text('2026-10')
+    page.locator('#geo').select_option('US')
+    page.evaluate("""DATA.observations.push({...DATA.observations.find(o=>o.geo==='US'&&o.metric==='app_usage_rank'),period:'2026-10',value:7});globalView();""")
+    expect(page.locator('#apps .observation-group')).to_have_count(2)
+    assert page.locator('#apps .observation-group').last.locator('li').get_attribute('value')=='7'
+    assert not errors,errors
+    assert not external,external
+    print('PASS: mobile/desktop layout, validation, missing data, depth matching, WebGL manual keyboard/extremes, recenter, both PNG dimensions, simulated denied/missing sensor, reduced motion, no page errors or HTTP requests',flush=True)
+    browser.close()

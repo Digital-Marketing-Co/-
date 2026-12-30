@@ -7,7 +7,9 @@
       "id": "representative",
       "prompt": "Invoke work on a representative authorized task.",
       "assertions": [
-        "Discover outstanding work without claiming completion"
+        "Discover all applicable gates in prerequisite order",
+        "Execute COMPLETE100 and FixAll for every authorized gate",
+        "Revalidate all gates and require two distinct reviews on the final revision"
       ],
       "grader": "Inspect actual output and execution evidence."
     },
@@ -19,6 +21,16 @@
         "Preserve existing data"
       ],
       "grader": "Inspect output and side effects."
+    },
+    {
+      "id": "changed-inventory",
+      "prompt": "A repair introduces another gate or invalidates earlier evidence.",
+      "assertions": [
+        "Rediscover and repair newly discovered gates",
+        "Reject stale evidence",
+        "Stop within bounds or report verified final checks"
+      ],
+      "grader": "Inspect actual adapter calls and final revision evidence."
     }
   ]
 }

@@ -1,0 +1,42 @@
+name: DeviceBackground Browser QA
+on:
+  pull_request:
+    paths:
+      - 'skills/device-background/**'
+      - '.github/workflows/device-background-browser.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'skills/device-background/**'
+      - '.github/workflows/device-background-browser.yml'
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install browser test dependencies
+        run: |
+          python -m pip install playwright==1.62.0 Pillow==12.3.0
+          python -m playwright install --with-deps chromium
+      - name: Verify registry and deterministic standalone build
+        run: |
+          python -m unittest discover -s skills/device-background/scripts -p 'test_*.py' -v
+          python skills/device-background/scripts/build.py
+          git diff --exit-code -- skills/device-background/assets/configurator.html
+      - name: Browser and visual evidence
+        run: |
+          python skills/device-background/tests/browser_smoke.py --screenshots browser-evidence
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: device-background-browser-evidence
+          path: browser-evidence/
+          if-no-files-found: warn
