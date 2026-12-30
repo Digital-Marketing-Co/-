@@ -365,7 +365,8 @@ def dependency_plan(selected, catalog, declared=None):
 
 def initialize(text, catalog, *, fields=None, explicit=None, preferences=None,
                genius_mode=None, expansion_mode=None, request_preview=False, findings=None, run_id=None,
-               dependencies=None):
+               dependencies=None, learning_records=None, learning_task="general",
+               capability_evidence=None):
     """Return a task-local plan; no network, execution, save, or model inference."""
     commands, payload = capture(text)
     explicit = dict(explicit or {})
@@ -417,12 +418,21 @@ def initialize(text, catalog, *, fields=None, explicit=None, preferences=None,
               else "NEEDS_INPUT" if config["questions"] or pending
               else "PLANNED")
     rid = str(uuid.UUID(run_id)) if run_id else str(uuid.uuid4())
+    # One task-local extension for every caller, never a second dispatch or trainer.
+    from importlib.util import spec_from_file_location, module_from_spec
+    spec = spec_from_file_location("canonical_learning_growth", Path(__file__).parent / "learning_growth.py")
+    growth = module_from_spec(spec)
+    spec.loader.exec_module(growth)
+    learning = growth.plan(learning_records, task_class=learning_task,
+                           capabilities=capability_evidence,
+                           karma_pass=review["status"] == "PASS" and status == "PLANNED"
+                           and "genius" not in selected)
     return {"version": VERSION, "run_id": rid, "status": status,
             "commands": commands, "payload": payload, "resolved": hits,
             "selected_functions": selected, "dependency_plan": dependency_plan(selected, catalog, dependencies),
             "suggested_functions": [] if "genius" in selected else _dedup_suggestions(payload, catalog, selected),
             "configuration": config, "karma": review, "stages": list(STAGES),
-            "learning": {"status": "DETERMINISTIC_BASELINE", "paid_inference": False},
+            "learning": learning,
             "executed": False}
 
 def completion(revision, passes):

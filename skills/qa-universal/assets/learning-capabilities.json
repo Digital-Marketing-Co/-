@@ -1,0 +1,205 @@
+{
+  "schema_version": 1,
+  "catalog_version": "1.0.0",
+  "groups": [
+    {
+      "id": "data-acquisition",
+      "kind": "method-reference",
+      "entries": [
+        "source-provenance",
+        "data-licensing",
+        "explicit-consent",
+        "schema-validation",
+        "deduplication",
+        "conflict-quarantine",
+        "active-learning",
+        "stratified-sampling",
+        "class-balancing",
+        "coverage-gaps",
+        "data-versioning",
+        "synthetic-fixtures",
+        "data-augmentation",
+        "weak-supervision",
+        "human-review"
+      ],
+      "sources": []
+    },
+    {
+      "id": "representation",
+      "kind": "method-reference",
+      "entries": [
+        "numeric-features",
+        "normalization",
+        "embeddings",
+        "tokenization",
+        "feature-selection",
+        "dimensionality-reduction",
+        "multimodal-fusion",
+        "retrieval-augmented-generation"
+      ],
+      "sources": []
+    },
+    {
+      "id": "learning-methods",
+      "kind": "method-reference",
+      "entries": [
+        "supervised-learning",
+        "unsupervised-learning",
+        "semi-supervised-learning",
+        "self-supervised-learning",
+        "reinforcement-learning",
+        "transfer-learning",
+        "continual-learning",
+        "few-shot-learning",
+        "federated-learning",
+        "contrastive-learning",
+        "ensemble-learning"
+      ],
+      "sources": []
+    },
+    {
+      "id": "neural-architectures",
+      "kind": "method-reference",
+      "entries": [
+        "feed-forward-network",
+        "convolutional-network",
+        "recurrent-network",
+        "lstm",
+        "gru",
+        "transformer",
+        "attention",
+        "graph-neural-network",
+        "autoencoder",
+        "variational-autoencoder",
+        "diffusion-model",
+        "generative-adversarial-network",
+        "mixture-of-experts",
+        "multimodal-network"
+      ],
+      "sources": []
+    },
+    {
+      "id": "classical-methods",
+      "kind": "method-reference",
+      "entries": [
+        "logistic-regression",
+        "linear-regression",
+        "decision-tree",
+        "random-forest",
+        "gradient-boosting",
+        "support-vector-machine",
+        "k-nearest-neighbor",
+        "clustering",
+        "anomaly-detection",
+        "bayesian-models",
+        "time-series-models"
+      ],
+      "sources": []
+    },
+    {
+      "id": "training",
+      "kind": "method-reference",
+      "entries": [
+        "gradient-descent",
+        "backpropagation",
+        "regularization",
+        "dropout",
+        "early-stopping",
+        "hyperparameter-search",
+        "batching",
+        "learning-rate-schedule",
+        "loss-functions",
+        "checkpointing"
+      ],
+      "sources": []
+    },
+    {
+      "id": "evaluation",
+      "kind": "method-reference",
+      "entries": [
+        "project-group-holdout",
+        "precision-recall",
+        "log-loss",
+        "calibration",
+        "confusion-matrix",
+        "fairness-review",
+        "adversarial-testing",
+        "distribution-drift",
+        "ablation",
+        "baseline-comparison",
+        "uncertainty-estimation",
+        "data-leakage-check",
+        "regression-tests"
+      ],
+      "sources": []
+    },
+    {
+      "id": "deployment",
+      "kind": "method-reference",
+      "entries": [
+        "model-versioning",
+        "model-review",
+        "rollback",
+        "monitoring",
+        "quantization",
+        "distillation",
+        "adaptive-routing",
+        "hardware-acceleration",
+        "resource-budget",
+        "privacy-preserving-processing",
+        "security-review",
+        "human-approval"
+      ],
+      "sources": []
+    },
+    {
+      "id": "chatgpt-capabilities",
+      "kind": "documented-product",
+      "entries": [
+        "natural-language",
+        "web-search",
+        "deep-research",
+        "file-uploads",
+        "document-analysis",
+        "data-analysis",
+        "code-execution",
+        "image-understanding",
+        "image-generation",
+        "image-editing",
+        "video-understanding",
+        "audio-analysis",
+        "voice",
+        "projects",
+        "canvas",
+        "scheduled-tasks",
+        "memory-settings",
+        "custom-gpts",
+        "connected-apps",
+        "plugin-discovery",
+        "interactive-experiences",
+        "authorized-write-actions"
+      ],
+      "sources": [
+        "https://help.openai.com/en/articles/9260256-chatgpt-capabilities-overview",
+        "https://help.openai.com/en/articles/10169521-projects-in-chatgpt",
+        "https://help.openai.com/en/articles/11487775-connectors-in-chatgpt"
+      ]
+    },
+    {
+      "id": "local-implementations",
+      "kind": "local-reference",
+      "entries": [
+        "qa-fixed-baseline",
+        "qa-logistic-learner",
+        "qa-feedforward-candidate",
+        "qa-data-intake",
+        "function-capability-registry"
+      ],
+      "sources": [
+        "skills/qa-universal/scripts/quality_optimizer.py",
+        "skills/qa-universal/scripts/adaptive_learning.py",
+        "skills/qa-universal/scripts/learning_growth.py"
+      ]
+    }
+  ]
+}
