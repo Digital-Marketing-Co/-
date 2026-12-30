@@ -31,6 +31,16 @@
         "Stop within bounds or report verified final checks"
       ],
       "grader": "Inspect actual adapter calls and final revision evidence."
+    },
+    {
+      "id": "production-test-deferral",
+      "prompt": "An unchanged production-ready candidate has complete current executed passing evidence, then one input or required gate changes.",
+      "assertions": [
+        "Reuse only actual current executed PASS evidence on the exact clean context",
+        "Retain fresh provider readback and two distinct final reviews",
+        "Restore ordinary gate execution for missing, stale, failed or changed checks"
+      ],
+      "grader": "Inspect actual adapter calls, current gate inventory, provider runs, review evidence and fallback."
     }
   ]
 }

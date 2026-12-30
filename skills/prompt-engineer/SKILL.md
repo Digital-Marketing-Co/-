@@ -212,3 +212,7 @@ Use [the quality profile](references/quality-profile.md) and the supplied
 evaluation scenarios when relevant. The 521-entry catalog and generator are
 historical compatibility fixtures. Always derive current auditor coverage
 from the live and source evidence required above.
+
+## Shared production-test deferral
+
+When handing authorized release work to ADMIRAL/W/VE, apply the [shared release test-deferral contract](../qa-universal/references/release-test-deferral.md). Preserve every mandatory and changed-context check, authorization, current provider verification, two independent final reviews and applicable artifact QA. Never label a postponed execution as a new test pass.

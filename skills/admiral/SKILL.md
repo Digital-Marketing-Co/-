@@ -2,7 +2,7 @@
 name: admiral
 description: Coordinate authorized task nodes, recover missing resources after 404 responses, and delegate independent completion checks.
 metadata:
-  version: "1.5.0"
+  version: "1.6.0"
   aliases: [ADMIRAL, /ADMIRAL, "@ADMIRAL"]
 ---
 # ADMIRAL — Recursive execution and resource recovery
@@ -14,6 +14,7 @@ Use the shared adaptive initializer and quality contract once per run. Preserve 
 - For Function definitions use the [recovery adapter](scripts/recover_404.py) and the existing canonical resolver. It checks access and KARMA before retrieval, verifies revision, exact path, byte digest and known companion resources, and requires host dependency evidence. Repeated reads share a revision-bound cache. Unknown or inaccessible definitions remain blocked pending authorized history review.
 - For confirmed defects, delegate targeted repair and revalidation to the existing W and FixAll handlers. Do not create duplicate completion, error repair, or release engines. COMPLETE100 routes to Complete and independently certifies the final revision with the existing shared verifier. New definitions require verified absence in the applicable catalog, user authorization, regression coverage, and normal repository review.
 - Reduce latency by using measured dependency order, cached valid results, incremental checks, bounded batching, and useful partial outputs. Never skip KARMA, authorization, privacy, security, accessibility, or other required checks. SENTINEL is a proposed prediction stage; reuse KARMA's existing evidence ledger and deterministic checks until an approved, tested model exists. Do not claim host-wide installation, neural training, continuous monitoring, or a release without evidence.
+- On production-ready, error-free builds, invoke the [shared release test-deferral contract](../qa-universal/references/release-test-deferral.md) through W: postpone only duplicate test executions backed by current, exact-candidate, actually executed passing evidence for the complete gate inventory. Prioritize unfinished or failing builds; keep independent final reviews, live readback, authorization and every mandatory check. Any drift, expiration, new runtime, missing evidence or provider-required rerun restores normal execution. Never defer validation of this policy change itself.
 - Use the [shared learning growth contract](../qa-universal/references/learning-growth-contract.md) for each applicable task cohort: identify missing independent observations, prevent duplicates and label conflicts, and validate host capability evidence. Read the task-local initializer report rather than creating a second learner, collector, or dispatcher. Explicit training approval and passing KARMA checks remain mandatory.
 - Keep immutable repository references: functions = https://GitHub.com/Digital-Marketing-Co/-; REPO1 = https://GitHub.com/Digital-Marketing-Co/1; production domain = https://WebDevelopment.tv; Vercel project = webdevelopment-tv; branch = main. Resolve identifiers case-insensitively, not URLs, paths, or payloads.
 - For authorized external releases, use the existing PE-to-VE handoff, exact candidate SHA, applicable required checks, normal merge rules, and independent runtime verification. A repository change is not a website release.

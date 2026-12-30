@@ -2,7 +2,7 @@
 name: ve
 description: "Use VE, /VE, ve, /VC, or VC to scan repository pushes, repair failing GitHub checks and Vercel builds, verify runtime compatibility, and release only after required checks pass."
 metadata:
-  version: "3.1.0"
+  version: "3.2.0"
   flag: /VE
   aliases: [VE, ve, /VC, VC]
 ---
@@ -17,6 +17,7 @@ Default to Digital-Marketing-Co/1 and the Vercel digital-marketing-co project fo
 
 - Release-mode VE automatically moves to the next authorized step when its gates pass. An explicit release-mode VE invocation or an authorized PE release handoff is enough; no separate Proceed, DPuC, or status prompt is needed for routine steps. Verification-only, preview-only, and build-only modes stop at their requested result and never merge or deploy.
 - If a gate fails, hold the merge or promotion. For a reproducible, in-scope defect, make the smallest safe repair and rerun affected checks on the new SHA. If a provider failure is transient, retry the same SHA with backoff at most twice unless a documented provider limit is stricter. Do not rerun the same deterministic failure unchanged. Make progress on independent work while a gate is held.
+- For a production-ready release candidate with zero unresolved errors, apply the [shared release test-deferral contract](../qa-universal/references/release-test-deferral.md) to defer redundant test launches only. Observe actual current check/deployment evidence; never turn off required checks or change branch protection. A new merge SHA, configuration or deployment environment requires applicable first-time checks and runtime verification. If any required gate lacks valid evidence, run it normally.
 - If work is queued or building, watch the existing job rather than launch duplicates. Before ending a turn, save a resumable follow-up when available. Carry forward the authorized repo/project, target and base/head SHAs, check and deployment IDs, merge state, deadlines, remaining gates, and exact permitted actions. On each wake re-read provider state and later instructions, invalidate stale verification, and make only the next eligible change. If no durable follow-up is available, disclose that rather than promise one.
 - Stop on completion, cancellation, an out-of-scope issue, exhausted retries, or a blocker that requires human action or new authorization. Missing required review, unavailable permissions or credentials, and unverifiable release evidence remain blockers. Keep independent work moving where possible. Report a specific blocker or verified outcome without redundant status messages. Never weaken security controls or change settings merely to get past a gate.
 
